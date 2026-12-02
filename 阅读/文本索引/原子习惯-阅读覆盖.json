@@ -1,0 +1,471 @@
+{
+ "book": "原子习惯：细微改变带来巨大成就的实证法则",
+ "author": "詹姆斯·克利尔（James Clear）",
+ "translator": "蔡世伟",
+ "publisher": "方智出版社（台湾），2019年6月电子版",
+ "isbn": "9789861755267",
+ "source_file": "资料/原子习惯_细微改变带来巨大成就的实证法则_=_Atomic_Habits_z_library_sk,_1lib_sk,.epub",
+ "sha256": "77b6427f6aabe3968adad32249ef6524c8b05e18999cddab1edd7b051e4b81a8",
+ "read_date": "2026-12-02",
+ "reading": "54个spine文档按阅读顺序读完全部文字（推荐序3篇、前言、20章、结语、附录、范本1—5、商业与教养运用手册、版权页）",
+ "images_viewed": "正文图33张（含未被spine引用的p122.jpg）、插页16张（部名页、各法则小结表、速查表、追踪月历、封底）、4个公式/字符小图；作者照与logo未作内容核查",
+ "extraction_notes": [
+  "第20章CBE算例结果0.879、第18—20章部名中的A+原为图片字符，已看图补全",
+  "文本中重复的img01.png是项目符号方块",
+  "图片文件名中的数字疑似对应印刷页码，未与纸书核对，笔记不作页码引用"
+ ],
+ "not_verified": "书中引用的研究、统计、人物故事未逐一回查原始文献",
+ "spine": [
+  {
+   "idx": 0,
+   "path": "item/xhtml/p-cover.xhtml",
+   "chars": 4,
+   "images": [
+    "cover.jpg"
+   ]
+  },
+  {
+   "idx": 1,
+   "path": "item/xhtml/p-titlepage.xhtml",
+   "chars": 33,
+   "images": [
+    "logo.png"
+   ]
+  },
+  {
+   "idx": 2,
+   "path": "item/xhtml/p-001.xhtml",
+   "chars": 492,
+   "images": [
+    "writer.jpg"
+   ]
+  },
+  {
+   "idx": 3,
+   "path": "item/xhtml/p-toc-001.xhtml",
+   "chars": 597,
+   "images": [
+    "img_A+g.png"
+   ]
+  },
+  {
+   "idx": 4,
+   "path": "item/xhtml/p-fmatter-002.xhtml",
+   "chars": 4,
+   "images": [
+    "kuchie-002.jpg"
+   ]
+  },
+  {
+   "idx": 5,
+   "path": "item/xhtml/p-002.xhtml",
+   "chars": 1409,
+   "images": [],
+   "label": "推荐序（艾尔文）"
+  },
+  {
+   "idx": 6,
+   "path": "item/xhtml/p-003.xhtml",
+   "chars": 1200,
+   "images": [],
+   "label": "推荐序（温美玉）"
+  },
+  {
+   "idx": 7,
+   "path": "item/xhtml/p-004.xhtml",
+   "chars": 423,
+   "images": [],
+   "label": "推荐序（谢文宪）"
+  },
+  {
+   "idx": 8,
+   "path": "item/xhtml/p-fmatter-001.xhtml",
+   "chars": 4,
+   "images": [
+    "kuchie-001.jpg"
+   ]
+  },
+  {
+   "idx": 9,
+   "path": "item/xhtml/p-005.xhtml",
+   "chars": 5224,
+   "images": [],
+   "label": "前言"
+  },
+  {
+   "idx": 10,
+   "path": "item/xhtml/p-fmatter-003.xhtml",
+   "chars": 4,
+   "images": [
+    "kuchie-003.jpg"
+   ]
+  },
+  {
+   "idx": 11,
+   "path": "item/xhtml/p-006.xhtml",
+   "chars": 6706,
+   "images": [
+    "p031.jpg",
+    "p034.jpg",
+    "p038.jpg"
+   ],
+   "label": "第1章"
+  },
+  {
+   "idx": 12,
+   "path": "item/xhtml/p-007.xhtml",
+   "chars": 6500,
+   "images": [
+    "p047.jpg",
+    "p048.jpg"
+   ],
+   "label": "第2章"
+  },
+  {
+   "idx": 13,
+   "path": "item/xhtml/p-008.xhtml",
+   "chars": 5120,
+   "images": [
+    "p067.jpg",
+    "p069.jpg",
+    "p070.jpg",
+    "p071.jpg",
+    "p073-1.jpg",
+    "p073-2.jpg"
+   ],
+   "label": "第3章"
+  },
+  {
+   "idx": 14,
+   "path": "item/xhtml/p-fmatter-004.xhtml",
+   "chars": 4,
+   "images": [
+    "kuchie-004.jpg"
+   ]
+  },
+  {
+   "idx": 15,
+   "path": "item/xhtml/p-009.xhtml",
+   "chars": 4255,
+   "images": [],
+   "label": "第4章"
+  },
+  {
+   "idx": 16,
+   "path": "item/xhtml/p-010.xhtml",
+   "chars": 4786,
+   "images": [
+    "p096.jpg"
+   ],
+   "label": "第5章"
+  },
+  {
+   "idx": 17,
+   "path": "item/xhtml/p-011.xhtml",
+   "chars": 4890,
+   "images": [
+    "p104.jpg"
+   ],
+   "label": "第6章"
+  },
+  {
+   "idx": 18,
+   "path": "item/xhtml/p-012.xhtml",
+   "chars": 2465,
+   "images": [],
+   "label": "第7章"
+  },
+  {
+   "idx": 19,
+   "path": "item/xhtml/p-fmatter-005.xhtml",
+   "chars": 4,
+   "images": [
+    "kuchie-005.jpg"
+   ]
+  },
+  {
+   "idx": 20,
+   "path": "item/xhtml/p-fmatter-006.xhtml",
+   "chars": 4,
+   "images": [
+    "kuchie-006.jpg"
+   ]
+  },
+  {
+   "idx": 21,
+   "path": "item/xhtml/p-013.xhtml",
+   "chars": 5303,
+   "images": [
+    "p132.jpg"
+   ],
+   "label": "第8章"
+  },
+  {
+   "idx": 22,
+   "path": "item/xhtml/p-014.xhtml",
+   "chars": 5064,
+   "images": [
+    "p146.jpg"
+   ],
+   "label": "第9章"
+  },
+  {
+   "idx": 23,
+   "path": "item/xhtml/p-015.xhtml",
+   "chars": 4676,
+   "images": [],
+   "label": "第10章"
+  },
+  {
+   "idx": 24,
+   "path": "item/xhtml/p-fmatter-007.xhtml",
+   "chars": 4,
+   "images": [
+    "kuchie-007.jpg"
+   ]
+  },
+  {
+   "idx": 25,
+   "path": "item/xhtml/p-fmatter-008.xhtml",
+   "chars": 4,
+   "images": [
+    "kuchie-008.jpg"
+   ]
+  },
+  {
+   "idx": 26,
+   "path": "item/xhtml/p-016.xhtml",
+   "chars": 2663,
+   "images": [
+    "p170.jpg",
+    "p171.jpg"
+   ],
+   "label": "第11章"
+  },
+  {
+   "idx": 27,
+   "path": "item/xhtml/p-017.xhtml",
+   "chars": 4846,
+   "images": [
+    "p175.jpg"
+   ],
+   "label": "第12章"
+  },
+  {
+   "idx": 28,
+   "path": "item/xhtml/p-018.xhtml",
+   "chars": 3545,
+   "images": [
+    "p187.jpg",
+    "p190.jpg",
+    "p193.jpg"
+   ],
+   "label": "第13章"
+  },
+  {
+   "idx": 29,
+   "path": "item/xhtml/p-019.xhtml",
+   "chars": 3597,
+   "images": [
+    "p199.jpg"
+   ],
+   "label": "第14章"
+  },
+  {
+   "idx": 30,
+   "path": "item/xhtml/p-fmatter-009.xhtml",
+   "chars": 4,
+   "images": [
+    "kuchie-009.jpg"
+   ]
+  },
+  {
+   "idx": 31,
+   "path": "item/xhtml/p-fmatter-010.xhtml",
+   "chars": 4,
+   "images": [
+    "kuchie-010.jpg"
+   ]
+  },
+  {
+   "idx": 32,
+   "path": "item/xhtml/p-fmatter-011.xhtml",
+   "chars": 4,
+   "images": [
+    "kuchie-011.jpg"
+   ]
+  },
+  {
+   "idx": 33,
+   "path": "item/xhtml/p-020.xhtml",
+   "chars": 6018,
+   "images": [],
+   "label": "第15章"
+  },
+  {
+   "idx": 34,
+   "path": "item/xhtml/p-021.xhtml",
+   "chars": 5293,
+   "images": [],
+   "label": "第16章"
+  },
+  {
+   "idx": 35,
+   "path": "item/xhtml/p-022.xhtml",
+   "chars": 3192,
+   "images": [],
+   "label": "第17章"
+  },
+  {
+   "idx": 36,
+   "path": "item/xhtml/p-fmatter-012.xhtml",
+   "chars": 4,
+   "images": [
+    "kuchie-012.jpg"
+   ]
+  },
+  {
+   "idx": 37,
+   "path": "item/xhtml/p-fmatter-013.xhtml",
+   "chars": 4,
+   "images": [
+    "kuchie-013.jpg"
+   ]
+  },
+  {
+   "idx": 38,
+   "path": "item/xhtml/p-fmatter-014.xhtml",
+   "chars": 4,
+   "images": [
+    "kuchie-014.jpg"
+   ]
+  },
+  {
+   "idx": 39,
+   "path": "item/xhtml/p-023.xhtml",
+   "chars": 6049,
+   "images": [
+    "img_A+.png"
+   ],
+   "label": "第18章"
+  },
+  {
+   "idx": 40,
+   "path": "item/xhtml/p-024.xhtml",
+   "chars": 4495,
+   "images": [
+    "p263.jpg"
+   ],
+   "label": "第19章"
+  },
+  {
+   "idx": 41,
+   "path": "item/xhtml/p-025.xhtml",
+   "chars": 5210,
+   "images": [
+    "img_0879.png",
+    "img_879.png",
+    "img_A+.png",
+    "p272.jpg"
+   ],
+   "label": "第20章"
+  },
+  {
+   "idx": 42,
+   "path": "item/xhtml/p-026.xhtml",
+   "chars": 1256,
+   "images": [
+    "p287.jpg"
+   ],
+   "label": "结语"
+  },
+  {
+   "idx": 43,
+   "path": "item/xhtml/p-027.xhtml",
+   "chars": 3134,
+   "images": [
+    "p289.jpg"
+   ],
+   "label": "附录"
+  },
+  {
+   "idx": 44,
+   "path": "item/xhtml/p-028.xhtml",
+   "chars": 527,
+   "images": [
+    "ex01.jpg"
+   ],
+   "label": "范本1 习惯记分卡"
+  },
+  {
+   "idx": 45,
+   "path": "item/xhtml/p-029.xhtml",
+   "chars": 517,
+   "images": [],
+   "label": "范本2 执行意向"
+  },
+  {
+   "idx": 46,
+   "path": "item/xhtml/p-030.xhtml",
+   "chars": 470,
+   "images": [],
+   "label": "范本3 习惯堆叠"
+  },
+  {
+   "idx": 47,
+   "path": "item/xhtml/p-031.xhtml",
+   "chars": 484,
+   "images": [],
+   "label": "范本4（本版标题误作习惯堆叠，内容为习惯追踪）"
+  },
+  {
+   "idx": 48,
+   "path": "item/xhtml/p-fmatter-015.xhtml",
+   "chars": 4,
+   "images": [
+    "kuchie-015.jpg"
+   ]
+  },
+  {
+   "idx": 49,
+   "path": "item/xhtml/p-032.xhtml",
+   "chars": 3270,
+   "images": [],
+   "label": "范本5 习惯契约"
+  },
+  {
+   "idx": 50,
+   "path": "item/xhtml/p-033.xhtml",
+   "chars": 6094,
+   "images": [
+    "i003.jpg"
+   ],
+   "label": "商业运用手册"
+  },
+  {
+   "idx": 51,
+   "path": "item/xhtml/p-034.xhtml",
+   "chars": 4417,
+   "images": [
+    "i003.jpg"
+   ],
+   "label": "教养运用手册"
+  },
+  {
+   "idx": 52,
+   "path": "item/xhtml/p-colophon.xhtml",
+   "chars": 833,
+   "images": [
+    "logo.png"
+   ]
+  },
+  {
+   "idx": 53,
+   "path": "item/xhtml/p-fmatter-016.xhtml",
+   "chars": 4,
+   "images": [
+    "kuchie-016.jpg"
+   ]
+  }
+ ]
+}
