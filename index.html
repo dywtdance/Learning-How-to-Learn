@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f4ef">
 <meta name="color-scheme" content="light">
-<meta name="description" content="把《原子习惯》的练习变成每天能用的小工具：打卡、习惯设计、计分卡、身份与每周复盘。数据只存在本机。">
+<meta name="description" content="把练习变成每天能用的小工具：打卡、习惯设计、计分卡、精力盘点、书架做法、身份与每周复盘。数据只存在本机。">
 <title>学会学习 · 习惯本</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -46,7 +46,7 @@ h1,h2,h3,.serif{font-family:var(--serif);letter-spacing:.01em}
 .topnav button{border:0;background:transparent;padding:10px 14px;border-radius:999px;min-height:44px;color:var(--ink2);font-size:15px}
 .topnav button[aria-current=page]{background:var(--accent-soft);color:var(--accent-d);font-weight:600}
 .gear{margin-left:auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.7);display:grid;place-items:center;color:var(--ink2)}
-@media(min-width:900px){.topnav{display:flex}.gear{margin-left:8px}}
+@media(min-width:900px){.topnav{display:flex;flex-wrap:wrap;justify-content:flex-end}.topnav button{padding:8px 12px}.gear{margin-left:8px}}
 
 main{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:22px 16px calc(110px + env(safe-area-inset-bottom))}
 .view{animation:fade .28s var(--ease)}
@@ -239,9 +239,62 @@ input::placeholder,textarea::placeholder{color:#8a827a}
 .list-btn .arr{color:var(--muted)}
 footer.site{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:10px 18px calc(120px + env(safe-area-inset-bottom));color:var(--muted);font-size:12.5px;text-align:center;line-height:1.7}
 
+/* energy */
+.nowcard{display:flex;flex-direction:column;gap:10px}
+.enpick{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.enpick button{min-height:52px;border-radius:14px;border:1.5px solid var(--line2);background:#fff;font-weight:700;font-size:18px;color:var(--ink)}
+.enpick button small{display:block;font-weight:500;font-size:12px;color:var(--muted)}
+.enpick button[aria-pressed=true][data-e=up]{background:var(--accent);border-color:var(--accent);color:#fff}
+.enpick button[aria-pressed=true][data-e=up] small{color:#fff}
+.enpick button[aria-pressed=true][data-e=flat]{background:#efe4cf;border-color:#c9b48a;color:var(--ink)}
+.enpick button[aria-pressed=true][data-e=down]{background:#f1d9d1;border-color:#e2c3b9;color:#1c1917}
+.enpick button[aria-pressed=true] small{color:inherit}
+.eg-scroll{overflow:auto;max-height:460px;border-radius:12px}
+.eg,.heat{display:grid;grid-template-columns:46px repeat(7,minmax(0,1fr));gap:3px;align-items:stretch}
+.eg .hd,.heat .hd{font-size:12px;color:var(--ink2);text-align:center;padding:4px 0;position:sticky;top:0;background:#fff}
+.eg .hr,.heat .hr{font-size:11px;color:var(--ink2);text-align:right;padding:4px 4px 0 0;line-height:1.2}
+.eg button{min-height:36px;border-radius:7px;border:1px solid transparent;background:#efebe3;color:var(--ink);font-size:12px;padding:2px;line-height:1.2;overflow:hidden}
+.eg button.up{background:#2f6b4f;color:#fff;border-color:#2f6b4f}
+.eg button.flat{background:#efe4cf;color:#1c1917}
+.eg button.down{background:#f1d9d1;color:#1c1917}
+.eg button.cur{outline:2px solid var(--ochre);outline-offset:1px}
+.heat i{display:flex;align-items:center;justify-content:center;min-height:32px;border-radius:7px;background:#efebe3;color:var(--ink2);font-style:normal;font-size:12px;font-weight:700}
+.heat i.up{background:#2f6b4f;color:#fff}
+.heat i.flat{background:#efe4cf;color:#1c1917}
+.heat i.down{background:#f1d9d1;color:#1c1917}
+.heat i.hi{box-shadow:inset 0 0 0 2px #163828}
+.heat i.lo{box-shadow:inset 0 0 0 2px #6b2e1e}
+.legend{display:flex;flex-wrap:wrap;gap:8px 12px;margin:8px 0 0}
+.legend span{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink2)}
+.swatch{width:14px;height:14px;border-radius:4px;display:inline-block}
+.slotlist{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.slotlist .line{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.slotlist .line:last-child{border-bottom:0}
+
+/* shelf */
+.stagebar{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none}
+.stagebar::-webkit-scrollbar{display:none}
+.stagebar button{flex:none;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line2);background:#fff;color:var(--ink2);font-size:14.5px}
+.stagebar button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.book{margin:0 0 16px}
+.book h2{margin:0 0 4px;font-size:22px}
+.pcard{padding:14px 14px 12px;border-top:1px solid var(--line)}
+.pcard:first-of-type{border-top:0}
+.pcard h3{margin:8px 0 4px;font-size:17px;line-height:1.45}
+.pcard .why{margin:0 0 8px;color:var(--ink2);font-size:14.5px}
+.toolcard textarea{min-height:72px}
+.rec{padding:12px 0;border-top:1px solid var(--line)}
+.rec p{margin:4px 0}
+.hops{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:380px){.hops{grid-template-columns:1fr}}
+.hops button{min-height:64px;text-align:left;padding:10px 12px;border-radius:13px;border:1.5px solid var(--line2);background:#fff}
+.hops button b{display:block;font-family:var(--serif);font-size:16px}
+.hops button small{color:var(--muted);font-size:12.5px}
+
 /* bottom nav */
-.tabbar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:6px;border-radius:22px;background:rgba(255,253,249,.78);backdrop-filter:saturate(1.5) blur(20px);-webkit-backdrop-filter:saturate(1.5) blur(20px);border:1px solid rgba(255,255,255,.8);box-shadow:0 10px 30px -10px rgba(60,45,25,.28),inset 0 1px 0 rgba(255,255,255,.9)}
-.tabbar button{border:0;background:transparent;min-height:54px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);font-size:11.5px;padding:4px 0}
+.tabbar{position:fixed;left:6px;right:6px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:30;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;padding:4px;border-radius:22px;background:rgba(255,253,249,.78);backdrop-filter:saturate(1.5) blur(20px);-webkit-backdrop-filter:saturate(1.5) blur(20px);border:1px solid rgba(255,255,255,.8);box-shadow:0 10px 30px -10px rgba(60,45,25,.28),inset 0 1px 0 rgba(255,255,255,.9)}
+.tabbar button{border:0;background:transparent;min-height:50px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--muted);font-size:10.5px;padding:4px 0;line-height:1.15}
+.tabbar button span{white-space:nowrap}
 .tabbar button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tabbar button[aria-current=page]{color:var(--accent-d);background:var(--accent-soft);font-weight:600}
 @media(min-width:900px){.tabbar{display:none}main{padding-bottom:60px}footer.site{padding-bottom:40px}}
@@ -278,7 +331,7 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:18px 0}
 
 <main id="main" tabindex="-1"></main>
 
-<footer class="site">基于 James Clear《原子习惯》及其 Workbook 的练习结构整理，个人学习用途<br>所有记录只保存在这台设备的浏览器里，不会上传。</footer>
+<footer class="site">基于 James Clear《原子习惯》及其 Workbook 的练习结构整理，个人学习用途。精力盘点和书架做法是我们自己的中文表述。<br>所有记录只保存在这台设备的浏览器里，不会上传。</footer>
 
 <nav class="tabbar" id="tabbar" aria-label="主导航"></nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -306,7 +359,7 @@ var WD=['一','二','三','四','五','六','日'];
 function fmtDate(s){var d=parseYmd(s);return (d.getMonth()+1)+'月'+d.getDate()+'日 · 周'+WD[dow(s)]}
 
 /* ---------- state ---------- */
-function defaults(){return {app:APP,version:1,habits:[],logs:{},scorecards:[],reviews:{},identity:{statement:'',items:[]},settings:{}};}
+function defaults(){return {app:APP,version:1,habits:[],logs:{},scorecards:[],reviews:{},identity:{statement:'',items:[]},settings:{},energy:{weeks:{}},shelf:{cards:[],feynman:[],thoughts:[],draft:{}}};}
 var state=load();
 function load(){
   try{var raw=localStorage.getItem(KEY);if(!raw)return defaults();var o=JSON.parse(raw);return normalize(o);}catch(e){return defaults();}
@@ -318,7 +371,47 @@ function normalize(o){
   d.scorecards=Array.isArray(o.scorecards)?o.scorecards:[];
   d.reviews=(o.reviews&&typeof o.reviews==='object')?o.reviews:{};
   if(o.identity&&typeof o.identity==='object'){d.identity.statement=String(o.identity.statement||'');d.identity.items=Array.isArray(o.identity.items)?o.identity.items.map(String):[];}
+  if(o.settings&&typeof o.settings==='object')d.settings=o.settings;
+  d.energy=normEnergy(o.energy);
+  d.shelf=normShelf(o.shelf);
   return d;
+}
+function normEnergy(e){
+  var out={weeks:{}};
+  if(!e||typeof e!=='object'||!e.weeks||typeof e.weeks!=='object')return out;
+  Object.keys(e.weeks).forEach(function(wk){
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(wk))return;
+    var src=e.weeks[wk]; if(!src||typeof src!=='object')return;
+    var cells={};
+    if(src.cells&&typeof src.cells==='object'){
+      Object.keys(src.cells).forEach(function(k){
+        if(!/^([0-6])-([0-9]|1[0-9]|2[0-3])$/.test(k))return;
+        var c=src.cells[k]; if(!c||typeof c!=='object')return;
+        var en=c.e==='up'||c.e==='down'||c.e==='flat'?c.e:'';
+        var word=String(c.w==null?'':c.w).slice(0,8);
+        if(!en&&!word)return;
+        cells[k]={w:word,e:en};
+      });
+    }
+    var a=src.alloc&&typeof src.alloc==='object'?src.alloc:{};
+    out.weeks[wk]={cells:cells,alloc:{main:String(a.main||'').slice(0,800),occupy:String(a.occupy||'').slice(0,800),wantBest:String(a.wantBest||'').slice(0,800),wantRest:String(a.wantRest||'').slice(0,800)}};
+  });
+  return out;
+}
+function blankDraft(){return {fy:{topic:'',explain:'',stuck:'',next:''},card:{claim:'',rel:'',source:''},th:{situation:'',thought:'',response:''}};}
+function normShelf(s){
+  var out={cards:[],feynman:[],thoughts:[],draft:blankDraft()};
+  if(!s||typeof s!=='object')return out;
+  function take(a,fn){if(!Array.isArray(a))return [];return a.filter(function(x){return x&&typeof x==='object'&&x.id}).map(fn);}
+  out.cards=take(s.cards,function(x){return {id:String(x.id),day:String(x.day||''),claim:String(x.claim||'').slice(0,500),rel:String(x.rel||'').slice(0,300),source:String(x.source||'').slice(0,160)};});
+  out.feynman=take(s.feynman,function(x){return {id:String(x.id),day:String(x.day||''),topic:String(x.topic||'').slice(0,160),explain:String(x.explain||'').slice(0,1000),stuck:String(x.stuck||'').slice(0,500),next:String(x.next||'').slice(0,300)};});
+  out.thoughts=take(s.thoughts,function(x){return {id:String(x.id),day:String(x.day||''),situation:String(x.situation||'').slice(0,500),thought:String(x.thought||'').slice(0,500),response:String(x.response||'').slice(0,500)};});
+  var d=s.draft&&typeof s.draft==='object'?s.draft:{};
+  ['fy','card','th'].forEach(function(k){
+    var src=d[k]&&typeof d[k]==='object'?d[k]:{};
+    Object.keys(out.draft[k]).forEach(function(f){out.draft[k][f]=String(src[f]||'').slice(0,1000);});
+  });
+  return out;
 }
 function normHabit(h){
   h.type=h.type==='break'?'break':'build';
@@ -383,7 +476,9 @@ var TABS=[
  {id:'design',label:'设计',icon:'<svg viewBox="0 0 24 24"><path d="M4 20h4l10-10-4-4L4 16v4z"/><path d="m12.5 7.5 4 4"/></svg>'},
  {id:'score',label:'计分卡',icon:'<svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h1M4 12h1M4 18h1"/></svg>'},
  {id:'review',label:'复盘',icon:'<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>'},
- {id:'identity',label:'身份',icon:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"/></svg>'}
+ {id:'identity',label:'身份',icon:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"/></svg>'},
+ {id:'energy',label:'精力',icon:'<svg viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7z"/></svg>'},
+ {id:'shelf',label:'书架',icon:'<svg viewBox="0 0 24 24"><path d="M5 4.5h4.2v15H5zM14.8 4.5H19v15h-4.2z"/><path d="M4 19.5h16"/></svg>'}
 ];
 var route='today';
 function renderNav(){
@@ -401,7 +496,7 @@ $('#gear').addEventListener('click',function(){go('settings')});
 function render(){
   renderNav();
   var m=$('#main');
-  var fn={today:viewToday,design:viewDesign,score:viewScore,review:viewReview,identity:viewIdentity,settings:viewSettings}[route]||viewToday;
+  var fn={today:viewToday,design:viewDesign,score:viewScore,review:viewReview,identity:viewIdentity,energy:viewEnergy,shelf:viewShelf,settings:viewSettings}[route]||viewToday;
   m.innerHTML='<div class="view">'+fn()+'</div>';
 }
 
@@ -444,6 +539,7 @@ function habitCard(h,t){
   var chips='';
   chips+='<span class="chip'+(h.type==='break'?' ochre':' green')+'">'+(h.type==='break'?'戒除':'养成')+(h.freq==='weekly'?' · 每周':'')+'</span>';
   chips+='<span class="chip">连续 '+st+(h.freq==='weekly'?' 周':' 天')+'</span>';
+  if(h.remind)chips+='<span class="chip ochre">提醒 '+esc(h.remind)+'</span>';
   var html='<article class="'+cls+'" data-habit="'+h.id+'"><span class="burst" aria-hidden="true"></span><div class="h-head"><div class="h-title"><h3>'+esc(h.name)+'</h3><div class="h-meta">'+chips+'</div></div>'+
     '<button class="iconbtn" data-edit="'+h.id+'" aria-label="编辑'+esc(h.name)+'的设计卡"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10-10-4-4L4 16v4z"/><path d="m12.5 7.5 4 4"/></svg></button></div>';
   if(h.min)html+='<p class="minline"><b>最小版</b><span>'+esc(h.min)+'</span></p>';
@@ -543,6 +639,7 @@ function viewDesign(){
   if(!brk)html+='<div class="card pad"><div class="lbl">为挫折做好准备</div>'+fld(h,'obstacle','可能遇到的障碍','什么情况最容易让你中断')+fld(h,'obstaclePlan','克服障碍的计划','提前想好那时怎么做，例如第二天只做最小版本',true)+'</div>';
   html+='<div class="card pad" style="margin-top:14px"><div class="lbl">习惯设置</div><div class="two"><div class="field"><label for="hname">名称</label><input id="hname" type="text" data-hfield="name" data-id="'+h.id+'" value="'+esc(h.name)+'"></div>'+
     '<div class="field"><label for="hmin">最小版本（显示在今日）</label><input id="hmin" type="text" data-hfield="min" data-id="'+h.id+'" value="'+esc(h.min)+'"></div></div>'+
+    '<div class="field"><label for="hremind">提醒时段</label><input id="hremind" type="text" data-hfield="remind" data-id="'+h.id+'" value="'+esc(h.remind||'')+'" placeholder="例如：周三 9–10 点"></div>'+
     '<div class="field"><span class="lbl">频率</span><div class="segline"><button data-freq="daily" data-id="'+h.id+'" aria-pressed="'+(h.freq==='daily')+'">每天</button><button data-freq="weekly" data-id="'+h.id+'" aria-pressed="'+(h.freq==='weekly')+'">每周</button></div></div>'+
     '<div class="row"><button class="btn" data-archive="'+h.id+'">归档这个习惯</button><button class="btn danger" data-delhabit="'+h.id+'">删除</button></div></div>';
   return html;
@@ -671,15 +768,427 @@ function voteDots(hs,total){
 function viewSettings(){
   var archived=state.habits.filter(function(h){return h.archived});
   var html='<p class="eyebrow">设置与数据</p><h1 class="page">你的记录，只在这里</h1><p class="sub">所有数据只保存在这台设备的浏览器里，不会上传到任何地方。换手机或清理浏览器前，请先导出备份。</p>';
-  html+='<div class="card"><button class="list-btn" data-act="export"><span>导出备份（JSON）<small>保存一个文件，用来换设备或备份</small></span><span class="arr">›</span></button>'+
+  html+='<div class="card"><button class="list-btn" data-act="export"><span>导出备份（JSON）<small>含打卡、精力、书架。换设备前先导出</small></span><span class="arr">›</span></button>'+
     '<button class="list-btn" data-act="import"><span>导入备份（JSON）<small>会替换当前记录，导入前会请你确认</small></span><span class="arr">›</span></button>'+
     '<button class="list-btn" data-act="templates"><span>从学习模板添加习惯<small>每天读 10 页 · 每天回顾一张学习卡片 · 每周写一篇学习笔记</small></span><span class="arr">›</span></button>'+
     '<button class="list-btn" data-act="reset"><span style="color:#8a3d2a">清空全部记录<small>删除所有习惯、打卡、计分卡和复盘，无法撤销</small></span><span class="arr">›</span></button></div>'+
     '<input type="file" id="importFile" accept="application/json,.json" class="sr" aria-label="选择备份文件">';
   if(archived.length){html+='<h2 class="section-title">已归档的习惯</h2><div class="card">'+archived.map(function(h){return '<div class="list-btn" style="cursor:default"><span>'+esc(h.name)+'</span><span class="row"><button class="btn" data-unarchive="'+h.id+'">恢复</button><button class="btn danger" data-delhabit="'+h.id+'">删除</button></span></div>'}).join('')+'</div>';}
-  html+='<h2 class="section-title">怎么用</h2><div class="card pad small" style="color:var(--ink2)"><p style="margin-top:0"><b>H0 基线</b>：先在「计分卡」记下实际做了什么。<b>H1 设计</b>：在「设计」里写一句执行意图、一个两分钟版本、一处环境调整。<b>H2 执行</b>：每天在「今日」点一下。<b>H3 复查</b>：第 7 天左右在「复盘」找断点。<b>H4 回顾</b>：第 14 天左右决定继续、缩小或调整。</p><p style="margin-bottom:0">打卡满 14 天不等于学会。如果习惯是学习本身，学会没有还要看能不能回想、解释和做出来。</p></div>';
+  html+='<h2 class="section-title">怎么用</h2><div class="card pad small" style="color:var(--ink2)"><p style="margin-top:0"><b>H0 基线</b>：先在「计分卡」记下实际做了什么。<b>H1 设计</b>：在「设计」里写一句执行意图、一个两分钟版本、一处环境调整。<b>H2 执行</b>：每天在「今日」点一下。<b>H3 复查</b>：第 7 天左右在「复盘」找断点。<b>H4 回顾</b>：第 14 天左右决定继续、缩小或调整。</p><p><b>精力</b>：按小时记一个词和精力升降，用来找黄金时段。<b>书架</b>：沿同一条 H0–H4，把各本笔记里能做的事收成卡片。</p><p style="margin-bottom:0">打卡满 14 天不等于学会。如果习惯是学习本身，学会没有还要看能不能回想、解释和做出来。换设备前请导出备份，精力和书架笔记也在同一份文件里。</p></div>';
   html+='<h2 class="section-title">添加到主屏幕</h2><div class="card pad small" style="color:var(--ink2)"><p style="margin:0">在 iPhone 的 Safari 打开本页，点底部「分享」按钮，选「添加到主屏幕」，就能像 App 一样打开，离线也能用。</p></div>';
   return html;
+}
+
+
+/* ================= 精力 ================= */
+var energyWeek=null, showNight=false, pendingSlot='';
+function hourNow(){return new Date().getHours()}
+function eEnsure(wk){
+  if(!state.energy||!state.energy.weeks)state.energy={weeks:{}};
+  if(!state.energy.weeks[wk])state.energy.weeks[wk]={cells:{},alloc:{main:'',occupy:'',wantBest:'',wantRest:''}};
+  var w=state.energy.weeks[wk];
+  if(!w.cells)w.cells={};
+  if(!w.alloc)w.alloc={main:'',occupy:'',wantBest:'',wantRest:''};
+  return w;
+}
+function pruneWeek(wk){
+  var w=state.energy.weeks[wk]; if(!w)return;
+  var has=w.cells&&Object.keys(w.cells).length;
+  var a=w.alloc||{};
+  var hasA=['main','occupy','wantBest','wantRest'].some(function(k){return String(a[k]||'').trim()});
+  if(!has&&!hasA)delete state.energy.weeks[wk];
+}
+function eCell(wk,key){var w=state.energy.weeks[wk];return (w&&w.cells&&w.cells[key])||null}
+function slotLabel(di,hour){return '周'+WD[di]+' '+hour+'–'+(hour+1)+' 点'}
+function energyEntries(){
+  var out=[];
+  var weeks=state.energy&&state.energy.weeks||{};
+  Object.keys(weeks).forEach(function(wk){
+    var cells=weeks[wk].cells||{};
+    Object.keys(cells).forEach(function(k){
+      var c=cells[k]; if(!c||(c.e!=='up'&&c.e!=='down'&&c.e!=='flat'))return;
+      var p=k.split('-');
+      out.push({week:wk,dow:+p[0],hour:+p[1],w:c.w||'',e:c.e,day:addDays(wk,+p[0])});
+    });
+  });
+  return out;
+}
+function energyAgg(entries){
+  var map={};
+  entries.forEach(function(en){
+    var k=en.dow+'-'+en.hour;
+    if(!map[k])map[k]={k:k,dow:en.dow,hour:en.hour,up:0,down:0,flat:0,n:0};
+    map[k][en.e]++; map[k].n++;
+  });
+  Object.keys(map).forEach(function(k){map[k].score=map[k].n?(map[k].up-map[k].down)/map[k].n:0});
+  return map;
+}
+function goldenOf(map){
+  var hours={};
+  Object.keys(map).forEach(function(k){
+    var a=map[k];
+    if(!hours[a.hour])hours[a.hour]={hour:a.hour,up:0,down:0,flat:0,n:0};
+    var h=hours[a.hour];
+    h.up+=a.up; h.down+=a.down; h.flat+=a.flat; h.n+=a.n;
+  });
+  var rows=Object.keys(hours).map(function(k){var h=hours[k]; h.score=h.n?(h.up-h.down)/h.n:0; return h;});
+  var high=rows.filter(function(r){return r.up>0&&r.score>0}).sort(function(a,b){return b.up-a.up||b.score-a.score||a.hour-b.hour});
+  var low=rows.filter(function(r){return r.down>0&&r.score<0}).sort(function(a,b){return b.down-a.down||a.score-b.score||a.hour-b.hour});
+  return {high:high.slice(0,3),low:low.slice(0,3)};
+}
+function distinctDays(entries){var s={};entries.forEach(function(en){s[en.day]=1});return Object.keys(s).length}
+function wordTally(cells){
+  var m={};
+  Object.keys(cells||{}).forEach(function(k){var w=cells[k]&&cells[k].w;if(!w)return;m[w]=(m[w]||0)+1});
+  return Object.keys(m).map(function(w){return {w:w,n:m[w]}}).sort(function(a,b){return b.n-a.n});
+}
+function enBtns(cur,extra){
+  return [['up','↑','上升'],['flat','—','平稳'],['down','↓','下降']].map(function(it){
+    return '<button type="button" data-e="'+it[0]+'" '+extra+' aria-pressed="'+(cur===it[0])+'">'+it[1]+'<small>'+it[2]+'</small></button>';
+  }).join('');
+}
+function setNowEnergy(en){
+  var day=today(),wk=weekStart(day),key=dow(day)+'-'+hourNow();
+  var w=eEnsure(wk);
+  var prev=w.cells[key]||{w:'',e:''};
+  var input=document.querySelector('[data-enow]');
+  var word=input?String(input.value||'').trim().slice(0,8):(prev.w||'');
+  w.cells[key]={w:word,e:en};
+  save(); energyWeek=wk;
+  toast('已记在今天 '+hourNow()+'–'+(hourNow()+1)+' 点');
+  render();
+}
+function openEnergyCell(wk,key){
+  var c=eCell(wk,key)||{w:'',e:''};
+  var p=key.split('-');
+  openModal('<h2>'+esc(slotLabel(+p[0],+p[1]))+'</h2><p class="muted small">补记或修改。点上升、平稳或下降会马上保存。</p>'+
+    '<div class="field"><label for="ew">在做什么（一个词）</label><input id="ew" maxlength="8" type="text" value="'+esc(c.w||'')+'" data-ecell-word="'+esc(key)+'" data-ecell-week="'+esc(wk)+'" placeholder="例如：读书"></div>'+
+    '<div class="enpick" role="group" aria-label="这一小时的精力">'+enBtns(c.e,'data-ecell="'+esc(key)+'" data-ecell-week="'+esc(wk)+'"')+'</div>'+
+    '<div class="row" style="margin-top:12px"><button class="btn danger" data-eclear="'+esc(key)+'" data-ecell-week="'+esc(wk)+'">清除这一格</button><button class="btn" data-act="closemodal">完成</button></div>');
+}
+function openAssign(hour){
+  hour=+hour; pendingSlot=hour+'–'+(hour+1)+' 点';
+  var hs=activeHabits();
+  if(!hs.length){
+    openModal('<h2>先放一个习惯</h2><p>把最重要的习惯放在黄金时段。还没有习惯时，可以新建一个，时段预填为 <b>'+esc(pendingSlot)+'</b>。</p><div class="row"><button class="btn primary" data-act="prefillslot">用这个时段新建</button><button class="btn" data-act="closemodal">取消</button></div>');
+    return;
+  }
+  openModal('<h2>设成提醒</h2><p class="muted small">把哪个习惯的提醒改成 <b>'+esc(pendingSlot)+'</b>？设计卡里如果还没写时间，会一并填上。已经写过的时间保留。</p>'+
+    '<div class="card">'+hs.map(function(h){return '<button class="list-btn" data-usehabit="'+h.id+'"><span>'+esc(h.name)+'<small>'+(h.remind?'当前提醒：'+esc(h.remind):'还没有提醒时段')+'</small></span><span class="arr">›</span></button>'}).join('')+'</div>'+
+    '<div style="margin-top:12px"><button class="btn block" data-act="closemodal">取消</button></div>');
+}
+function viewEnergy(){
+  var t=today(); if(!energyWeek)energyWeek=weekStart(t);
+  var wk=energyWeek, we=addDays(wk,6);
+  var weekObj=state.energy.weeks[wk]||{cells:{},alloc:{main:'',occupy:'',wantBest:'',wantRest:''}};
+  var cells=weekObj.cells||{}, alloc=weekObj.alloc||{};
+  var day=t, nowKey=dow(day)+'-'+hourNow(), nowCell=eCell(weekStart(day),nowKey)||{w:'',e:''};
+  var html='<p class="eyebrow">时间与精力</p><h1 class="page">先看精力用在哪</h1>';
+  html+='<p class="sub">一周里每个小时写一个词：当时在做什么。再标精力上升、平稳或下降。这是观察，不是成绩。</p>';
+  html+='<div class="row" style="align-items:center;margin-bottom:14px"><button class="btn" data-eweek="-1" aria-label="上一周">‹ 上一周</button><b class="serif" style="font-size:17px">'+(parseYmd(wk).getMonth()+1)+'/'+parseYmd(wk).getDate()+' – '+(parseYmd(we).getMonth()+1)+'/'+parseYmd(we).getDate()+'</b><button class="btn" data-eweek="1" aria-label="下一周"'+(weekStart(t)===wk?' disabled':'')+'>下一周 ›</button></div>';
+  html+='<div class="card pad nowcard"><div class="lbl" style="margin:0">现在这一小时</div><p class="small" style="margin:0">'+esc(fmtDate(day))+' · '+hourNow()+'–'+(hourNow()+1)+' 点。先写一个词，再点精力，就算记下。</p>'+
+    '<div class="field" style="margin:0"><label for="enow">在做什么</label><input id="enow" data-enow="1" maxlength="8" type="text" value="'+esc(nowCell.w||'')+'" placeholder="一个词" aria-label="这一小时在做什么，一个词"></div>'+
+    '<div class="enpick" role="group" aria-label="当前小时的精力">'+enBtns(nowCell.e,'data-act="enow"')+'</div>'+(wk===weekStart(t)?'':'<p class="small" style="margin:0;color:var(--ink2)">这一笔记在本周。下面的格子是你正在翻的那一周。</p>')+'</div>';
+  var hours=[];
+  var hourSet={};
+  for(var h=7;h<=22;h++)hourSet[h]=1;
+  if(weekStart(t)===wk)hourSet[hourNow()]=1;
+  Object.keys(cells).forEach(function(k){hourSet[+k.split('-')[1]]=1});
+  if(showNight){for(var hn=0;hn<24;hn++)hourSet[hn]=1}
+  hours=Object.keys(hourSet).map(Number).sort(function(a,b){return a-b});
+  html+='<h2 class="section-title">这一周的格子 <small>点格子就能补记</small></h2><div class="card pad">';
+  html+='<div class="eg-scroll"><div class="eg" role="grid" aria-label="一周逐小时记录">';
+  html+='<span class="hd"></span>'+WD.map(function(x){return '<span class="hd">'+x+'</span>'}).join('');
+  hours.forEach(function(hour){
+    html+='<span class="hr">'+hour+'</span>';
+    for(var di=0;di<7;di++){
+      var key=di+'-'+hour, c=cells[key]||{}, cls='';
+      if(c.e==='up')cls='up'; else if(c.e==='flat')cls='flat'; else if(c.e==='down')cls='down';
+      var isNow=weekStart(t)===wk&&key===nowKey;
+      if(isNow)cls+=(cls?' ':'')+'cur';
+      var label=slotLabel(di,hour)+(c.w?' '+c.w:' 未记')+(c.e==='up'?' 上升':c.e==='down'?' 下降':c.e==='flat'?' 平稳':'');
+      html+='<button type="button" data-cell="'+key+'" class="'+cls+'" aria-label="'+esc(label)+'">'+esc(c.w||'')+'</button>';
+    }
+  });
+  html+='</div></div><div class="row" style="margin-top:10px"><button class="btn" data-act="night">'+(showNight?'只看白天':'显示全天，含凌晨')+'</button></div>';
+  html+='<div class="legend"><span><i class="swatch" style="background:#2f6b4f"></i>上升</span><span><i class="swatch" style="background:#efe4cf"></i>平稳</span><span><i class="swatch" style="background:#f1d9d1"></i>下降</span><span><i class="swatch" style="background:#efebe3;box-shadow:inset 0 0 0 1.5px #c9b48a"></i>还没记</span></div></div>';
+  var entries=energyEntries(), days=distinctDays(entries), agg=energyAgg(entries), g=goldenOf(agg);
+  html+='<h2 class="section-title">黄金时段 <small>星期 × 小时</small></h2><div class="card pad">';
+  html+='<p class="sub" style="margin-bottom:8px">'+(days?('已经记了 '+days+' 天'+(days<7?'。不满 7 天也会画，多记几天会更稳。':'。')+'热力图汇总全部记录，不限上面这一周。'):'还没有标过精力。记过任意几天后，这里按星期和小时标出较高和较低的时段。')+'</p>';
+  if(g.high.length)html+='<p class="nudge">把最重要的习惯放在黄金时段。</p>';
+  if(days){
+    var hh={}; entries.forEach(function(en){hh[en.hour]=1});
+    var hsH=Object.keys(hh).map(Number).sort(function(a,b){return a-b});
+    html+='<div class="heat" role="img" aria-label="精力热力图，标有高的是精力较好的格子，标有低的是精力较低的格子">';
+    html+='<span class="hd"></span>'+WD.map(function(x){return '<span class="hd">'+x+'</span>'}).join('');
+    hsH.forEach(function(hour){
+      html+='<span class="hr">'+hour+'</span>';
+      for(var di=0;di<7;di++){
+        var k=di+'-'+hour, a=agg[k], cls='', mark='';
+        if(a){
+          if(a.up>a.down){cls='up hi';mark='高'}
+          else if(a.down>a.up){cls='down lo';mark='低'}
+          else {cls='flat';mark='—'}
+        }
+        html+='<i class="'+cls+'" title="'+esc(slotLabel(di,hour)+(a?(' 上升'+a.up+' 平稳'+a.flat+' 下降'+a.down):' 无记录'))+'">'+mark+'</i>';
+      }
+    });
+    html+='</div><div class="legend"><span><i class="swatch" style="background:#2f6b4f"></i>较高</span><span><i class="swatch" style="background:#efe4cf"></i>平稳</span><span><i class="swatch" style="background:#f1d9d1"></i>较低</span><span>格里的「高」「低」是文字标记，不只靠颜色</span></div>';
+    if(g.high.length){
+      html+='<div class="slotlist">';
+      g.high.forEach(function(r){
+        html+='<div class="line"><span><b>'+r.hour+'–'+(r.hour+1)+' 点</b><small class="muted"> · 上升 '+r.up+' 次</small></span><button class="btn" data-assign-hour="'+r.hour+'">设为提醒</button></div>';
+      });
+      html+='</div>';
+    }else html+='<p class="small" style="color:var(--ink2)">还看不出明显更高的时段。上升记得多一点以后，会出现在这里。</p>';
+    if(g.low.length){
+      html+='<h3 class="serif" style="font-size:18px;margin:16px 0 6px">精力最低的时段</h3><p class="small" style="color:var(--ink2);margin-top:0">这些时段适合休息，或只做最小版本。</p><div class="slotlist">';
+      g.low.forEach(function(r){html+='<div class="line"><span><b>'+r.hour+'–'+(r.hour+1)+' 点</b><small class="muted"> · 下降 '+r.down+' 次</small></span></div>'});
+      html+='</div>';
+    }
+  }
+  html+='</div>';
+  var tally=wordTally(cells);
+  var bestWords={}, highSet={};
+  g.high.forEach(function(r){highSet[r.hour]=1});
+  Object.keys(cells).forEach(function(k){var c=cells[k]; if(c&&c.w&&highSet[+k.split('-')[1]])bestWords[c.w]=1});
+  var bestList=Object.keys(bestWords);
+  html+='<h2 class="section-title">时段分配 <small>可选</small></h2><details class="law"><summary><span class="no">分配</span><span class="t"><b>这一周时间去了哪</b><small>看完格子再写也行，可以空着</small></span><span class="chev">⌄</span></summary><div class="body">';
+  html+='<p class="small" style="color:var(--ink2)">'+(tally.length?('这一周写下的活动：'+tally.map(function(x){return esc(x.w)+' ×'+x.n}).join('、')):'这一周还没有写下活动。')+'</p>';
+  html+='<p class="small" style="color:var(--ink2)">'+(bestList.length?('落在黄金时段里的：'+bestList.map(esc).join('、')):'黄金时段上还没有写下这一周的活动。')+'</p>';
+  html+=allocField(wk,'main','时间主要花在哪',alloc.main,'例如：开会、通勤、看资料')+
+    allocField(wk,'occupy','哪些活动占了最佳时段',alloc.occupy,'对照上面的黄金时段写')+
+    allocField(wk,'wantBest','最佳时段想用来做什么',alloc.wantBest,'一件最重要的事就够')+
+    allocField(wk,'wantRest','其余时段想用来做什么',alloc.wantRest,'包括休息和杂事');
+  html+='</div></details>';
+  return html;
+}
+function allocField(wk,key,label,val,ph){
+  return '<div class="field"><label for="al_'+key+'">'+label+'</label><textarea id="al_'+key+'" data-alloc="'+key+'" data-alloc-week="'+wk+'" placeholder="'+esc(ph)+'">'+esc(val||'')+'</textarea></div>';
+}
+
+/* ================= 书架 ================= */
+var shelfFilter='all', shelfMore={};
+var STAGES=[['all','全部'],['H0','H0 基线'],['H1','H1 设计'],['H2','H2 执行'],['H3','H3 复查'],['H4','H4 回顾']];
+var BOOKS=[
+ {id:'atomic',title:'原子习惯',file:'原子习惯-阅读笔记.md',tool:'',
+  ps:[
+   {id:'a0',stage:'H0',habit:'记一个时段里实际做的事',min:'只写三件刚刚做过的事',when:'晚上坐下来时',do:'先写这个时段实际发生的事，先不要评分。',why:'笔记把 H0 定义成：留下真实行为，而不是“本来该做的”。看清以后再决定改哪一件。'},
+   {id:'a1',stage:'H1',habit:'做这个习惯的两分钟版本',min:'只做开头那一下',when:'接在每天都会发生的事之后',do:'写成时间、地点和动作，再留一个两分钟版本，并改一处环境。',why:'H1 要求别人读了就知道何时何地先做什么。两分钟版本是为了在状态差的日子仍能开始。'},
+   {id:'a2',stage:'H2',habit:'当天结束前记一笔',min:'只点一下完成或留空',when:'睡前',do:'做了就记一笔，没做就留空，不要把空白改写成失败。',why:'H2 要的是真实记录，包括空着的日子。记录本身太费事时，只保留一种标记。'},
+   {id:'a3',stage:'H3',habit:'每周只找一个断点',min:'只写一句断在哪一环',when:'周日晚上',do:'大约第 7 天，只判断最常断在提示、吸引力、难度还是做完没感觉。',why:'H3 用记录指出断点。样本太少时继续观察，不急着换一套方法。'},
+   {id:'a4',stage:'H4',habit:'两周看一次实际次数',min:'只写下一轮改哪一处',when:'满两周的晚上',do:'大约第 14 天，用实际次数决定继续、缩小、换一处，或暂停。',why:'H4 用证据做决定。写下“还在观察”也算完成这一轮。打卡满 14 天不等于学会。'}
+  ]},
+ {id:'start',title:'迈出第一步',file:'迈出第一步-启动与反馈指南.md',tool:'',
+  ps:[
+   {id:'s1',stage:'H0',habit:'把今天要做的写成一个动作',min:'只写动作、对象和做到哪里',when:'准备开始的时候',do:'选一件今天在意的事，写成动作、对象和做到哪里。',why:'指南把“我该开始了”换成可以执行的第一步。写出来仍是“变好”“自律”，就再补它对应的那件具体事。'},
+   {id:'s2',stage:'H1',habit:'先试大约五分钟',min:'只打开指定的那一页',when:'现在',do:'先试大约五分钟，看自己实际停在哪。',why:'停在还没开始、停在某个概念、或已经写出一句解释，是三种不同结果。指南要求按结果接下一步，而不是再劝自己有动力。'},
+   {id:'s3',stage:'H1',habit:'把还没决定的选择当成任务',min:'只写下为什么现有材料难用',when:'发现自己在挑资料时',do:'如果停在挑选材料，就把这个选择当成当前这一步。',why:'还要先决定材料或顺序时，未完成的选择就是现在的任务，不必同时推进后面的学习。'},
+   {id:'s4',stage:'H2',habit:'留下下次的回来入口',min:'只写何时、何处、先做什么',when:'这次结束时',do:'结束时写下一句回来入口：何时、何处、先做哪个动作。',why:'指南的检查点是下次能找到材料，并知道先做什么。条件变了就重约一个做得到的时间。'}
+  ]},
+ {id:'road',title:'少有人走的路',file:'少有人走的路-阅读笔记.md',tool:'',
+  ps:[
+   {id:'r1',stage:'H0',habit:'一次没做时先分辨原因',min:'只选最贴近的一种可能',when:'发现自己又推迟时',do:'一次没做，先分辨是没看清、缺条件、太累，还是在等不适消失。',why:'笔记把这些问题列为观察入口，不从“我没有责任心”倒推所有行为。想不起来的部分保持未知。'},
+   {id:'r2',stage:'H0',habit:'只写下自己能承担的部分',min:'只写一句谁负责什么',when:'一件事让你想揽全部时',do:'只承担自己能承担的那一部分，把不属于自己的责任还回去。',why:'笔记把责任和不当责任分开，并指向具体情境里的证据，而不是人格结论。'},
+   {id:'r3',stage:'H3',habit:'记一次预期和实际结果',min:'只写四行：发生、预期、结果、要改的解释',when:'当天晚上',do:'记一次事件：发生了什么、原先预期、实际结果、哪句解释要改。',why:'笔记要求记录短到够下次用。不写长日记，也不用篇数证明努力。'},
+   {id:'r4',stage:'H3',habit:'读书时问四个问题',min:'只回答其中一句',when:'读完一个小节后',do:'对一本书问：在说什么、凭什么、什么情况下适用、什么会改变我的看法。',why:'笔记把这四问用作阅读检验。作者的推断和适用范围要分开，再用实例看要不要改。'}
+  ]},
+ {id:'now',title:'当下的力量',file:'当下的力量-阅读笔记.md',tool:'',
+  ps:[
+   {id:'n1',stage:'H0',habit:'把心里那句话先记下来',min:'只写“我正在这样想”加一句原话',when:'想放弃当前任务时',do:'心里最响的那句话，先记成“我正在这样想”，再看眼前的题目。',why:'笔记里的示范是把自我评价和题目分开。说不清情绪也可以，先问停在题目的哪里。'},
+   {id:'n2',stage:'H1',habit:'把走神收成一个具体缺口',min:'只写哪一步不清楚',when:'注意到自己走神时',do:'走神时找到具体哪一步不清楚，而不是再要求自己专注。',why:'笔记把觉察接到一个可回答的问题。情绪还在也可以做很小的下一步，不必先平静。'},
+   {id:'n3',stage:'H2',habit:'太累时写下回来先看哪里',min:'只写下一句入口',when:'困到听不进去时',do:'太累就暂停，并写下回来先看哪一句。',why:'笔记把暂停留成入口，不把休息写成学习失败。计划本身也可以是现在的一步。'},
+   {id:'n4',stage:'H4',habit:'分开听懂和做对',min:'只写这次要检查的是哪一个',when:'得到反馈之后',do:'被指出错误时，请对方指出具体步骤，再复述自己的理解。',why:'笔记区分可核对的反馈和对整个人的评价。不再自责不等于已经学会。'}
+  ]},
+ {id:'find',title:'如何找到想做的事',file:'如何找到想做的事-阅读笔记.md',tool:'',
+  ps:[
+   {id:'f1',stage:'H0',habit:'把喜欢拆成三样',min:'只写价值、做法、领域各一句',when:'不知道学什么的时候',do:'把“喜欢某领域”拆成在意的价值、实际的做法、领域本身。',why:'笔记要求用经历区分这三样。只有“我喜欢看书”还不能推出适合哪一种工作。'},
+   {id:'f2',stage:'H1',habit:'用一次经历当证据',min:'只写一件做过的事和结果',when:'想选方向时',do:'用一次真实经历当证据，不抄一张好听的词。',why:'笔记把擅长写成有情境、有动作的证据。美好词语表不能代替那次经历。'},
+   {id:'f3',stage:'H1',habit:'为一个方向做一次小样品',min:'只做最小的那一次尝试',when:'这周能挤出的一个时段',do:'方向先暂定，做一次包含真实动作的小样品，再决定要不要继续。',why:'笔记的接入方式是试做以后看回应。过程喜欢不等于已经具备那项能力。'},
+   {id:'f4',stage:'H4',habit:'让结论停在这次看到的范围',min:'只写这次能支持什么、不能支持什么',when:'样品做完后',do:'样品的结论不超过这次观察到的范围。',why:'笔记的核对示例把兴趣、一次制作和稳定经营能力分开。局部任务不能代替更大的考察。'}
+  ]},
+ {id:'ultra',title:'超速学习',file:'超速学习-阅读笔记.md',tool:'',
+  ps:[
+   {id:'u1',stage:'H1',habit:'学习前写下今天的小任务',min:'只写一句今天要做出的结果',when:'开始学习时',do:'把“我想学”写成一项能力和一次能检查的小任务。',why:'笔记把后设学习收成用途、范围和检验任务。收集教程不能代替第一次做出结果。'},
+   {id:'u2',stage:'H2',habit:'做一道接近真实用途的题',min:'只做最小的那一题',when:'黄金时段',do:'练习尽量接近以后真正要使用的情境。',why:'笔记里“直截了当”解决的是看懂了却用不出。必要的基础可以学，但不能停在只看讲解。'},
+   {id:'u3',stage:'H2',habit:'合上材料回想一遍',min:'只回想一个核心问题',when:'学完立刻',do:'合上材料再回想或做一遍，熟悉感不算会。',why:'笔记把提取当成检查：不看答案还能不能解释或做出。先看答案再觉得自己会，不算通过。'},
+   {id:'u4',stage:'H3',habit:'单练一个瓶颈再回到整题',min:'只标出卡在哪一步',when:'练了仍停滞时',do:'停滞时只练最拖后腿的那一步，然后回到整道题。',why:'笔记提醒反复操练要回到整体表现。只重复已经会的部分，整体不会因此变好。'},
+   {id:'u5',stage:'H4',habit:'隔几天换个情境再测',min:'只重做一道旧题',when:'一周后的同一时段',do:'隔一段时间换个情境再测，再决定保持、以后重学，或继续专精。',why:'笔记把保留和迁移放在当场表现之后。核心技能还能用、维护成本承受得住，比永不遗忘更可检查。'}
+  ]},
+ {id:'flow',title:'心流',file:'心流-阅读笔记.md',tool:'',
+  ps:[
+   {id:'fl1',stage:'H1',habit:'开始前写清这一小段的目标',min:'只写做到哪算往前走了',when:'每次开始前',do:'开始前写清这一小段的目标，以及怎样能感到它在往前走。',why:'笔记只把目标清楚、反馈能感知、挑战和当前能力的关系，用在任务设计上。投入感不是学会的证明。'},
+   {id:'fl2',stage:'H1',habit:'按难度改一档任务',min:'太熟就加一个条件，太难就缩小一步',when:'连续无聊或连续卡住时',do:'太熟就加一个新条件，太难就缩小任务或看一次示范。',why:'笔记把挑战和技能看成会变的关系。没有固定“必须高出百分之几”的配方。'},
+   {id:'fl3',stage:'H3',habit:'给投入补一个能核对的反馈',min:'只加一种对错或结果的检查',when:'重复同一个错误时',do:'觉得投入，但同一个错误在重复，就补一个能核对对错的反馈。',why:'笔记把“感到投入”和“做对了”分成两条线。忙着做不等于反馈够用。'},
+   {id:'fl4',stage:'H4',habit:'回看这件事还值不值得继续',min:'只写继续、缩小或暂停',when:'一周结束时',do:'无法投入时，先分开看任务、干扰、疲劳和是否在意。隔一段时间再看值不值得继续。',why:'笔记要求同时看环境和体验，不能把无法投入直接说成能力低。方向是否值得继续，要另看代价和价值。'}
+  ]},
+ {id:'brainlike',title:'大脑喜欢这样学',file:'大脑喜欢这样学-阅读笔记.md',tool:'',
+  ps:[
+   {id:'b1',stage:'H2',habit:'学完回答三个问题',min:'只回答现在能独立做的那一句',when:'一段学习结束时',do:'分开问：当时懂不懂、合上材料会不会、换个情境以后还会不会。',why:'笔记用这三个问题评价学习。笔记好看、材料眼熟、花了很多时间，都不能单独代替它们。'},
+   {id:'b2',stage:'H1',habit:'为一个概念写正反例子',min:'只写一个适用和一个不适用',when:'读完一个概念后',do:'为一个概念写一个适用的例子和一个不适用的例子。',why:'笔记建议把孤立信息放回用途，并问它在什么条件下成立、怎样和另一种做法区分。'},
+   {id:'b3',stage:'H3',habit:'把卡点标成知识、判断或操作',min:'只标一种',when:'卡住的时候',do:'卡住时标出是知识、判断还是操作，再只处理那一环。',why:'笔记要求先定位具体环节。一次做不出，不能直接写成整个人不会学。'},
+   {id:'b4',stage:'H2',habit:'中断时写下从哪句接着做',min:'只写材料和下一句',when:'必须停下时',do:'中断时写下下次从哪一句接着做，累了就先恢复。',why:'笔记把休息和恢复入口当成学习条件。暂停以后忘了回来，先看有没有留下位置，而不是先责备意志。'}
+  ]},
+ {id:'jiayou',title:'加油吧，大脑',file:'加油吧大脑-阅读笔记.md',tool:'',
+  ps:[
+   {id:'j1',stage:'H0',habit:'记不住时先分清环节',min:'只选注意、加工或调用中的一种',when:'觉得自己记不住时',do:'同一种“记不住”，先分是没注意到、没加工，还是用的时候想不起来。',why:'笔记的主线是信号进来以后还要加工、调用，并受睡眠和身体条件影响。输入本身不等于已经掌握。'},
+   {id:'j2',stage:'H3',habit:'用能不能做出来检查',min:'只做一次最小的调用',when:'想用脑科学解释自己时',do:'用能不能做出来检查学习，不用脑区故事代替。',why:'笔记把这本书放在解释背景，不把它换成效率技巧。知道某个部位参与某项功能，并不能直接告诉学习方法。'},
+   {id:'j3',stage:'H0',habit:'把睡眠当成学习条件',min:'只记今天状态够不够开始',when:'学习之前',do:'把睡眠和身体状态当成条件，不先归因于意志。感觉清醒也不等于已经休息够。',why:'笔记保留睡眠支持恢复，同时写明它不能代替理解和练习，也不采用固定时长配方。'},
+   {id:'j4',stage:'H1',habit:'少切换，先看负担',min:'这一段只留一个任务',when:'注意力散开时',do:'注意力散开时，看是目标不清、干扰多，还是负担太重。',why:'笔记不按递质给人分类，也不采用加大惩罚。可观察的是目标、兴趣、干扰和负担。'}
+  ]},
+ {id:'feynman',title:'费曼学习法',file:'费曼学习法-阅读笔记.md',tool:'fy',
+  ps:[
+   {id:'fe1',stage:'H2',habit:'用自己的话讲一遍',min:'只写一句自己的解释',when:'读完一小段后',do:'用自己的话讲一遍，保留第一版，哪怕只有一句。',why:'笔记把输出看成露出缺口的办法，不是省略输入。完全陌生时可以先看示范，再记具体卡在哪。'},
+   {id:'fe2',stage:'H3',habit:'给卡壳分类后再行动',min:'只标想不起、没懂、说不顺或没做过',when:'讲不下去时',do:'卡壳时分开：想不起、没理解、说不顺，还是还没动手做过。',why:'笔记强调不同卡点要不同的下一步。讲得流畅但算错或做不到，再讲几遍不能代替那一步操作。'},
+   {id:'fe3',stage:'H3',habit:'只回查卡住的那一处',min:'只打开相关的那一段',when:'发现缺口之后',do:'只回查卡住的那一处，不把整章重读一遍。',why:'笔记要求留下“卡在哪、试过什么、下次看哪里”。下次从缺口继续，不必从头开始。'},
+   {id:'fe4',stage:'H4',habit:'改完换一道新题',min:'只换数字或换一个例子',when:'修正之后',do:'改完换一道新题，看自己是不是只记住了原题。',why:'笔记把换题检查放在修正之后。看过答案要记下来，不能把熟悉答案当成独立会了。'}
+  ]},
+ {id:'card',title:'卡片笔记写作法',file:'卡片笔记写作法-阅读笔记.md',tool:'card',
+  ps:[
+   {id:'c1',stage:'H2',habit:'今天写一张自己的卡片',min:'只写一句能独立读懂的主张',when:'读完材料之后',do:'今天先写一张能独立讨论的卡片，用自己的话，不按张数考核。',why:'笔记把永久笔记理解成一条明确主张，并说明它和已有想法的关系。有用的观察是后来支持了什么判断、在哪里被改过。'},
+   {id:'c2',stage:'H2',habit:'写清这条和旧想法的关系',min:'只选补充、反驳、例子或条件',when:'写完主张后',do:'写清它和旧想法是补充、反驳、例子还是适用条件。',why:'笔记认为链接只是地址，说明为什么连在一起才是思考的结果。同一词语在不同作者那里可以意思不同。'},
+   {id:'c3',stage:'H1',habit:'合上材料再写一句',min:'写完再回查有没有改掉原意',when:'阅读当时',do:'合上材料再写，写完回查有没有改掉原意和条件。',why:'笔记要求转述保留原意、条件和出处。有目标地回查误解，和凭熟悉感觉得已经会，不是同一件事。'},
+   {id:'c4',stage:'H4',habit:'记录变重时删掉一步',min:'只去掉一个用不上的步骤',when:'觉得记录成为负担时',do:'如果记录让学习更重，就缩小范围或删掉无用步骤。',why:'笔记不把没坚持解释成态度问题。少量能重复的处理动作，比一套做不完的流程更有用。'}
+  ]},
+ {id:'mit',title:'麻省理工深度思考法',file:'麻省理工深度思考法-阅读笔记.md',tool:'',
+  ps:[
+   {id:'m1',stage:'H0',habit:'先写现象和原答',min:'不写“我理解力差”，只写一道题的原答',when:'发现不会用时',do:'先写具体现象和原来的答案，不写“我理解力差”。',why:'笔记的练习从一道实际的答错开始。现象和解释要分开，一次错误也不能定成固定习惯。'},
+   {id:'m2',stage:'H3',habit:'写两个原因并设计一次区分',min:'只写怎样用一次小观察分辨它们',when:'有了一个现象之后',do:'至少写两个可能原因，并设计一次能把它们区分开的小观察。',why:'笔记要求替代解释，以及什么结果会改变判断。只会背步骤、或图画得很复杂却说不出如何改判断，都还不算做到。'},
+   {id:'m3',stage:'H1',habit:'给每条关系写明谁影响谁',min:'只写一条关系的方向和意思',when:'想画图时',do:'每条关系写明谁影响谁、往哪边变，不把两件同时发生的事画成因果。',why:'笔记提醒正负号表示影响方向，不表示好坏。两件一起变好，不能直接画成一条因果。'},
+   {id:'m4',stage:'H4',habit:'按结果只改下一步',min:'只写下一次做什么',when:'小观察做完后',do:'按这次观察的结果只改下一步。当场做对，先记成这次表现。',why:'笔记把保持留到以后再测。有提示才做对，就记成“需要提示”，不记成已经独立会了。'}
+  ]},
+ {id:'cbt',title:'认知行为疗法原著第三版',file:'认知行为疗法原著第三版-阅读笔记.md',tool:'th',
+  ps:[
+   {id:'cb1',stage:'H0',habit:'先讲清一件近期的事',min:'只讲发生了什么',when:'想整理心情时',do:'先讲清一件近期的事，再决定要不要写记录。',why:'笔记的工作顺序是先理解具体情境，再选择要不要做点什么。概念化用来组织证据，不是把人装进类型。'},
+   {id:'cb2',stage:'H2',habit:'写一条三栏记录',min:'三栏里写得了的才写，其余留空',when:'一件事过去之后',do:'用三栏记下情境、当时的想法、情绪或接着做的事。不知道就留空。',why:'笔记把想法、情绪、身体、行动和现实处境分开。想不起来的部分保持未知，不编一句来填满。'},
+   {id:'cb3',stage:'H3',habit:'分辨三类不同的困难',min:'只选最贴近的一类，并允许不止一类',when:'写完三栏后',do:'看这是想法不准、现实里确有困难，还是想了很久却没有新信息。',why:'笔记把这三样当成选择方法的提示，不是三种人。同一件事可以同时涉及好几样。'},
+   {id:'cb4',stage:'H4',habit:'用结果修改理解',min:'只写实际发生了什么、下次改方法还是改解释',when:'试过一个小行动后',do:'也写下已经有的能力和支持。用实际结果修改理解，没有效果就改方法。',why:'笔记同时看资源和困难。无效时先改解释或做法，不把问题收成不配合。这不是诊断，也不能代替专业帮助。'}
+  ]},
+ {id:'thought',title:'思维改变生活',file:'思维改变生活-阅读笔记.md',tool:'',
+  ps:[
+   {id:'t1',stage:'H0',habit:'用一件事分开事实和解释',min:'只写事实、解释、情绪、后来的结果',when:'一件具体的事之后',do:'拿一件具体的事，分开事实、当时的解释、情绪和后来的结果。',why:'笔记要求用一段经历来理解，而不是一上来派记录作业。想不起来的部分保持未知。'},
+   {id:'t2',stage:'H3',habit:'同时写下现实里的阻碍',min:'只写一个真实的限制',when:'解释写完后',do:'同时看现实里的阻碍，不把全部困难收成一种想法。',why:'笔记要求心理假设和现实问题一起看。休息、求助、改环境都可以是行动，不只是改一句想法。'},
+   {id:'t3',stage:'H1',habit:'只试一个小行动',min:'写清想检验的预期',when:'决定要试的时候',do:'若要试，只选一个小行动，并写清想检验的预期。',why:'笔记把小行动和要观察的结果绑在一起。完成与否不是用来证明“想法全错了”。'},
+   {id:'t4',stage:'H4',habit:'没做成就记下卡在哪里',min:'只写停在哪',when:'当天结束时',do:'没做成就记下卡在哪里，不用来证明自己不配合。',why:'笔记写明没有执行时先看卡在哪里。没有效果时，也不硬说方法有效。'}
+  ]},
+ {id:'survey',title:'CBT 工具边界',file:'CBT工具调研.md',tool:'',
+  ps:[
+   {id:'sv1',stage:'H2',habit:'记录只留在这台设备',min:'不把原文贴到外部工具',when:'想用工具帮忙整理时',do:'自助记录留在本机，不交给外部工具自动分类。',why:'调研没有找到可以原样安装的临床工具。自动用关键词贴标签，不等于理解中文语境，更不是评估。'},
+   {id:'sv2',stage:'H0',habit:'一次只看一个问题',min:'这次只写一件事',when:'打开记录时',do:'一次只看一个问题，并先讲自己想理解的那一部分。',why:'调研列出的落地要求是中文、一次一件事，不机械追问，也不强行填表。'},
+   {id:'sv3',stage:'H2',habit:'不清楚就留空',min:'空着也保存',when:'填三栏时',do:'没有清楚的想法就留空，不编一句来填表。',why:'调研要求对想法、情绪、行为和现实处境分别核对。没有明确想法时保留未知。'},
+   {id:'sv4',stage:'H4',habit:'允许自己改口',min:'改一句解释并写下理由',when:'发现解释不贴时',do:'任何解释都允许自己改口，不隐藏分类。',why:'调研要求解释向使用者公开，并允许纠正。社区项目的自述不能当成临床验证。'}
+  ]},
+ {id:'art',title:'不可能的艺术',file:'不可能的艺术-阅读笔记.md',tool:'',
+  ps:[
+   {id:'p1',stage:'H1',habit:'先画一张暂时的地图',min:'只写已知、未知和一个问题',when:'开始一个新主题时',do:'先做一张暂时的地图，用来提出问题，不用来证明已经会了。',why:'笔记把初步阅读收成领域地图和更具体的问题。地图帮助发现未知，不是掌握证明。'},
+   {id:'p2',stage:'H3',habit:'写下靠什么证据区分两种说法',min:'只写一条能分辨的证据',when:'两个说法冲突时',do:'两个说法冲突时，写下需要什么证据才能区分，并看来源是否独立。',why:'笔记提醒多个来源可能在重复同一处。反馈的人也可能错，要回查论据和条件。'},
+   {id:'p3',stage:'H3',habit:'分开检查听懂和正确',min:'各写一句',when:'向别人解释之后',do:'“别人听懂了”和“内容正确”分开检查。',why:'笔记把外行能否听懂和专家角度的准确性分成两次检验。故事讲得好不等于知识正确。'},
+   {id:'p4',stage:'H2',habit:'必须动手的部分做一次',min:'只做最小的那次操作',when:'读到技能而不只是概念时',do:'必须动手才会的部分，安排一次真实操作，而不是再读一章。',why:'笔记把主题理解和实际任务接在一起，并说明这是跨书综合，不是原书的一张证书。'},
+   {id:'p5',stage:'H4',habit:'做完留一段再看成果',min:'休息后再改一处',when:'一轮做完后',do:'一轮里留出准备、投入和之后的复查，不把沉浸感当成结束。',why:'笔记整理的四段是挣扎、放下、投入、恢复。复查成果仍然需要，沉浸的片刻不能代替它。'}
+  ]}
+];
+function practiceById(id){
+  for(var i=0;i<BOOKS.length;i++){for(var j=0;j<BOOKS[i].ps.length;j++){if(BOOKS[i].ps[j].id===id)return BOOKS[i].ps[j]}}
+  return null;
+}
+function bookOfPractice(id){
+  for(var i=0;i<BOOKS.length;i++){for(var j=0;j<BOOKS[i].ps.length;j++){if(BOOKS[i].ps[j].id===id)return BOOKS[i]}}
+  return null;
+}
+function draftVal(group,field){
+  var d=state.shelf&&state.shelf.draft&&state.shelf.draft[group];
+  return d&&d[field]||'';
+}
+function viewShelf(){
+  var html='<p class="eyebrow">书架 · 沿 H0–H4</p><h1 class="page">做法放在能用的地方</h1>';
+  html+='<p class="sub">主线来自学会学习-指导手册.md和学会学习-方法地图.md。行为能不能持续，看 H0 到 H4；如果这件事是学习，学会没有还要看能不能回想、解释和做出来。下面每张卡片是用笔记里的观点改写的做法，不是书的原文，也不是你已经会了的证明。</p>';
+  html+='<div class="hops">'+
+    '<button data-go="score"><b>H0 基线</b><small>先看见实际做了什么</small></button>'+
+    '<button data-go="design"><b>H1 设计</b><small>时间、最小版、环境</small></button>'+
+    '<button data-go="today"><b>H2 执行</b><small>当天记一笔</small></button>'+
+    '<button data-go="review"><b>H3 / H4</b><small>找断点，只改一处</small></button></div>';
+  html+='<div class="stagebar" role="group" aria-label="按阶段筛选">'+STAGES.map(function(s){
+    return '<button data-stagef="'+s[0]+'" aria-pressed="'+(shelfFilter===s[0])+'">'+s[1]+'</button>';
+  }).join('')+'</div>';
+  BOOKS.forEach(function(book){
+    var ps=book.ps.filter(function(p){return shelfFilter==='all'||p.stage===shelfFilter});
+    if(!ps.length)return;
+    html+='<section class="card book"><div class="pad" style="padding-bottom:8px"><p class="eyebrow" style="margin-bottom:4px">'+esc(book.file)+'</p><h2>'+esc(book.title)+'</h2><p class="small" style="color:var(--ink2);margin:0 0 8px">做法 '+ps.length+' 条。加为习惯会预填名称、最小版和建议时段，保存前还可以改。</p></div>';
+    ps.forEach(function(p){
+      var exists=state.habits.some(function(h){return h.name===p.habit&&!h.archived});
+      html+='<article class="pcard"><span class="chip green">'+p.stage+'</span> <h3>'+esc(p.do)+'</h3><p class="why">'+esc(p.why)+'</p><p class="small muted" style="margin:0 0 8px">出处：'+esc(book.file)+'</p><p class="small" style="margin:0 0 8px;color:var(--ink2)">最小版：'+esc(p.min)+' · 建议时段：'+esc(p.when)+'</p>'+
+        (exists?'<span class="chip green">已在习惯中</span>':'<button class="btn" data-addp="'+p.id+'">加为习惯</button>')+'</article>';
+    });
+    if(book.tool==='fy')html+=toolFeynman();
+    if(book.tool==='card')html+=toolCard();
+    if(book.tool==='th')html+=toolThought();
+    html+='</section>';
+  });
+  if(shelfFilter!=='all'&&html.indexOf('pcard')<0)html+='<div class="card empty"><p>这个阶段下面暂时没有卡片。可以改看全部。</p></div>';
+  return html;
+}
+function toolFeynman(){
+  var d=state.shelf.draft.fy||{};
+  var html='<div class="pad toolcard" style="border-top:1px dashed var(--line)"><div class="lbl">小工具 · 一段解释和卡壳点</div><p class="small" style="color:var(--ink2)">用自己的话写。卡壳点可以是想不起、没理解、说不顺，或还没动手做过。出处：费曼学习法-阅读笔记.md</p>'+
+    fldDraft('fy','topic','在解释什么','例如：变化的比例为什么看起点',d.topic,false)+
+    fldDraft('fy','explain','我的解释','先写一句也行',d.explain,true)+
+    '<div class="field"><span class="lbl">卡在哪里</span><div class="segline" style="margin-bottom:8px">'+['想不起','没理解','说不顺','还没做过'].map(function(x){return '<button type="button" data-stuck="'+x+'">'+x+'</button>'}).join('')+'</div>'+
+    '<textarea data-draft="fy.stuck" aria-label="卡在哪里" placeholder="也可以自己写">'+esc(d.stuck||'')+'</textarea></div>'+
+    fldDraft('fy','next','下次回查哪里','书的位置、材料或一道题',d.next,false)+
+    '<button class="btn primary" data-act="savefy">保存这条解释</button></div>';
+  html+=recList('feynman','解释',function(x){return '<b>'+esc(x.topic||'未写题目')+'</b> · '+esc(x.day)+'<p>'+esc(x.explain||'')+'</p>'+(x.stuck?'<p>卡壳：'+esc(x.stuck)+'</p>':'')+(x.next?'<p>下次：'+esc(x.next)+'</p>':'')});
+  return html;
+}
+function toolCard(){
+  var d=state.shelf.draft.card||{};
+  var html='<div class="pad toolcard" style="border-top:1px dashed var(--line)"><div class="lbl">小工具 · 今天一张卡片</div><p class="small" style="color:var(--ink2)">写一条能独立读懂的主张，并说明它和旧想法的关系。不按张数算完成。出处：卡片笔记写作法-阅读笔记.md</p>'+
+    fldDraft('card','claim','主张（自己的话）','一句就够',d.claim,true)+
+    fldDraft('card','rel','和哪条旧想法有关', '补充、反驳、例子或条件',d.rel,false)+
+    fldDraft('card','source','出处', '笔记文件名或材料位置，可留空',d.source,false)+
+    '<button class="btn primary" data-act="savecard">保存这张卡片</button></div>';
+  html+=recList('cards','卡片',function(x){return '<b>'+esc(x.day)+'</b><p>'+esc(x.claim)+'</p>'+(x.rel?'<p>关系：'+esc(x.rel)+'</p>':'')+(x.source?'<p>出处：'+esc(x.source)+'</p>':'')});
+  return html;
+}
+function toolThought(){
+  var d=state.shelf.draft.th||{};
+  var html='<div class="pad toolcard" style="border-top:1px dashed var(--line)"><div class="lbl">小工具 · 三栏记录</div><p class="small" style="color:var(--ink2)">这是自助记录，不是诊断或治疗。想不起来就留空。不自动贴标签。出处：认知行为疗法原著第三版-阅读笔记.md</p>'+
+    fldDraft('th','situation','情境：发生了什么','一件具体的事',d.situation,true)+
+    fldDraft('th','thought','想法：当时怎么想','没有清楚的想法可以空着',d.thought,true)+
+    fldDraft('th','response','反应：情绪、身体或接着做的事','知道多少写多少',d.response,true)+
+    '<button class="btn primary" data-act="saveth">保存这条记录</button></div>';
+  html+=recList('thoughts','记录',function(x){return '<b>'+esc(x.day)+'</b><p>情境：'+esc(x.situation||'（空）')+'</p><p>想法：'+esc(x.thought||'（空）')+'</p><p>反应：'+esc(x.response||'（空）')+'</p>'});
+  return html;
+}
+function fldDraft(group,field,label,ph,val,area){
+  var id='d_'+group+'_'+field;
+  var el=area?'<textarea id="'+id+'" data-draft="'+group+'.'+field+'" placeholder="'+esc(ph)+'">'+esc(val||'')+'</textarea>':'<input id="'+id+'" type="text" data-draft="'+group+'.'+field+'" value="'+esc(val||'')+'" placeholder="'+esc(ph)+'">';
+  return '<div class="field"><label for="'+id+'">'+label+'</label>'+el+'</div>';
+}
+function recList(kind,name,fmt){
+  var arr=state.shelf[kind]||[]; if(!arr.length)return '';
+  var open=!!shelfMore[kind]; var shown=open?arr:arr.slice(0,3);
+  var html='<div class="pad" style="padding-top:0"><div class="lbl">已保存的'+name+'</div>';
+  shown.forEach(function(x){html+='<div class="rec">'+fmt(x)+'<button class="btn" data-drops="'+kind+':'+esc(x.id)+'">删除这条</button></div>'});
+  if(arr.length>3)html+='<button class="btn" data-more="'+kind+'">'+(open?'收起':'还有 '+(arr.length-3)+' 条')+'</button>';
+  return html+'</div>';
+}
+function saveFy(){
+  var d=state.shelf.draft.fy||{};
+  if(!String(d.explain||'').trim()&&!String(d.stuck||'').trim()){toast('先写一段解释，或写下卡在哪里');return}
+  state.shelf.feynman.unshift({id:uid(),day:today(),topic:String(d.topic||'').trim(),explain:String(d.explain||'').trim(),stuck:String(d.stuck||'').trim(),next:String(d.next||'').trim()});
+  state.shelf.draft.fy={topic:'',explain:'',stuck:'',next:''}; save(); toast('这条解释已留在本机'); render();
+}
+function saveCard(){
+  var d=state.shelf.draft.card||{};
+  if(!String(d.claim||'').trim()){toast('先用自己的话写一句主张');return}
+  state.shelf.cards.unshift({id:uid(),day:today(),claim:String(d.claim||'').trim(),rel:String(d.rel||'').trim(),source:String(d.source||'').trim()});
+  state.shelf.draft.card={claim:'',rel:'',source:''}; save(); toast('这张卡片已留在本机'); render();
+}
+function saveTh(){
+  var d=state.shelf.draft.th||{};
+  if(!String(d.situation||'').trim()&&!String(d.thought||'').trim()&&!String(d.response||'').trim()){toast('三栏里至少写一栏，其余可以空着');return}
+  state.shelf.thoughts.unshift({id:uid(),day:today(),situation:String(d.situation||'').trim(),thought:String(d.thought||'').trim(),response:String(d.response||'').trim()});
+  state.shelf.draft.th={situation:'',thought:'',response:''}; save(); toast('这条记录已留在本机'); render();
 }
 
 /* ---------- actions ---------- */
@@ -690,10 +1199,12 @@ function addHabitFromTemplate(key){
   state.habits.push(h);save();closeModal();toast('已添加「'+tp.name+'」');render();
 }
 function openTemplates(){openModal('<h2>从学习模板添加</h2><p class="muted small">都已经填好了最小版本和设计卡，添加后可以随意修改。</p><div class="tpl">'+TEMPLATES.map(tplBtn).join('')+'</div><div style="margin-top:14px"><button class="btn block" data-act="closemodal">取消</button></div>')}
-function openNewHabit(){
+function openNewHabit(pre){
+  pre=pre||{};
   openModal('<h2>新习惯</h2><p class="muted small">一次只专注一个习惯更容易坚持。</p>'+
-   '<div class="field"><label for="nn">习惯名称</label><input id="nn" type="text" placeholder="例如：每天读 10 页"></div>'+
-   '<div class="field"><label for="nm">最小版本（可不填）</label><input id="nm" type="text" placeholder="状态差的日子也能做到的那一点"></div>'+
+   '<div class="field"><label for="nn">习惯名称</label><input id="nn" type="text" value="'+esc(pre.name||'')+'" placeholder="例如：每天读 10 页"></div>'+
+   '<div class="field"><label for="nm">最小版本（可不填）</label><input id="nm" type="text" value="'+esc(pre.min||'')+'" placeholder="状态差的日子也能做到的那一点"></div>'+
+   '<div class="field"><label for="nr">建议时段（可不填）</label><input id="nr" type="text" value="'+esc(pre.when||'')+'" placeholder="例如：晚饭后，或周三 9–10 点"></div>'+
    '<div class="two"><div class="field"><span class="lbl">方向</span><div class="segline" id="ntype"><button data-nt="build" aria-pressed="true">养成</button><button data-nt="break" aria-pressed="false">戒除</button></div></div>'+
    '<div class="field"><span class="lbl">频率</span><div class="segline" id="nfreq"><button data-nf="daily" aria-pressed="true">每天</button><button data-nf="weekly" aria-pressed="false">每周</button></div></div></div>'+
    '<div class="row"><button class="btn primary" data-act="savenew" style="flex:1">保存并去设计</button><button class="btn" data-act="closemodal">取消</button></div>');
@@ -726,13 +1237,26 @@ main.addEventListener('click',function(e){
   if(b.dataset.unarchive){habitById(b.dataset.unarchive).archived=false;save();render();return}
   if(b.dataset.delhabit){var hh=habitById(b.dataset.delhabit);openModal('<h2>删除「'+esc(hh.name)+'」？</h2><p class="muted small">这个习惯的所有打卡记录也会一起删除，无法撤销。</p><div class="row"><button class="btn danger" data-confirmdel="'+hh.id+'" style="flex:1">确认删除</button><button class="btn" data-act="closemodal">取消</button></div>');return}
   if(b.dataset.idhabit){var nm=b.dataset.idhabit;state.habits.push(normHabit({id:uid(),name:nm,created:today(),design:{}}));save();toast('已加成习惯');render();return}
+  if(b.dataset.cell){openEnergyCell(energyWeek||weekStart(t),b.dataset.cell);return}
+  if(b.dataset.eweek){var nxt=addDays(energyWeek||weekStart(t),7*(+b.dataset.eweek));if(nxt<=weekStart(t))energyWeek=nxt;render();return}
+  if(b.dataset.assignHour!=null){openAssign(b.dataset.assignHour);return}
+  if(b.dataset.stagef){shelfFilter=b.dataset.stagef;render();return}
+  if(b.dataset.addp){var pp=practiceById(b.dataset.addp);if(!pp)return;if(state.habits.some(function(h){return h.name===pp.habit&&!h.archived})){toast('这个习惯已经在了');return}openNewHabit({name:pp.habit,min:pp.min,when:pp.when});return}
+  if(b.dataset.stuck){var cur=state.shelf.draft.fy.stuck||'';if(cur.indexOf(b.dataset.stuck)<0){state.shelf.draft.fy.stuck=(cur?cur+'、':'')+b.dataset.stuck;save();var ta=main.querySelector('[data-draft="fy.stuck"]');if(ta)ta.value=state.shelf.draft.fy.stuck}return}
+  if(b.dataset.drops){var dp=b.dataset.drops.split(':');state.shelf[dp[0]]=(state.shelf[dp[0]]||[]).filter(function(x){return String(x.id)!==dp[1]});save();render();return}
+  if(b.dataset.more){shelfMore[b.dataset.more]=!shelfMore[b.dataset.more];render();return}
   var a=b.dataset.act;
   if(a==='newhabit')openNewHabit();
   else if(a==='templates')openTemplates();
   else if(a==='scadd'){scGet(scSlot).rows.push({action:'',rating:'',reason:''});save();render();var ins=$$('[data-sc-act]',main);if(ins.length)ins[ins.length-1].focus();}
   else if(a==='export')doExport();
   else if(a==='import')$('#importFile').click();
-  else if(a==='reset')openModal('<h2>清空全部记录？</h2><p class="muted small">所有习惯、打卡、计分卡、复盘和身份都会删除，无法撤销。建议先导出备份。</p><div class="row"><button class="btn danger" data-act="reset2" style="flex:1">确认清空</button><button class="btn" data-act="closemodal">取消</button></div>');
+  else if(a==='reset')openModal('<h2>清空全部记录？</h2><p class="muted small">所有习惯、打卡、计分卡、复盘、身份、精力记录和书架笔记都会删除，无法撤销。建议先导出备份。</p><div class="row"><button class="btn danger" data-act="reset2" style="flex:1">确认清空</button><button class="btn" data-act="closemodal">取消</button></div>');
+  else if(a==='enow')setNowEnergy(b.dataset.e);
+  else if(a==='night'){showNight=!showNight;render()}
+  else if(a==='savefy')saveFy();
+  else if(a==='savecard')saveCard();
+  else if(a==='saveth')saveTh();
 });
 main.addEventListener('change',function(e){ if(e.target.id==='importFile')doImport(e.target.files[0]); });
 $('#modal').addEventListener('click',function(e){
@@ -741,16 +1265,39 @@ $('#modal').addEventListener('click',function(e){
   if(b.dataset.nt){$$('#ntype button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});return}
   if(b.dataset.nf){$$('#nfreq button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});return}
   if(b.dataset.confirmdel){var id=b.dataset.confirmdel;state.habits=state.habits.filter(function(h){return h.id!==id});for(var d in state.logs){delete state.logs[d][id];if(!Object.keys(state.logs[d]).length)delete state.logs[d]}save();closeModal();designSel=null;toast('已删除');render();return}
+  if(b.dataset.usehabit){var hu=habitById(b.dataset.usehabit);if(!hu)return;hu.remind=pendingSlot;if(hu.design&&!String(hu.design.iiTime||'').trim())hu.design.iiTime=pendingSlot;save();closeModal();toast('已把「'+hu.name+'」的提醒设为 '+pendingSlot);render();return}
+  if(b.dataset.ecell){
+    var wk=b.dataset.ecellWeek,key=b.dataset.ecell,w=eEnsure(wk);
+    var word=($('#ew')&&$('#ew').value||'').trim().slice(0,8);
+    var prev=w.cells[key]||{w:'',e:''};
+    var next=prev.e===b.dataset.e?'':b.dataset.e;
+    if(!word&&!next)delete w.cells[key]; else w.cells[key]={w:word,e:next};
+    pruneWeek(wk);save();openEnergyCell(wk,key);return;
+  }
+  if(b.dataset.eclear){var wk2=b.dataset.ecellWeek;if(state.energy.weeks[wk2]&&state.energy.weeks[wk2].cells)delete state.energy.weeks[wk2].cells[b.dataset.eclear];pruneWeek(wk2);save();closeModal();toast('已清除');render();return}
   var a=b.dataset.act;
-  if(a==='closemodal')closeModal();
+  if(a==='closemodal'){closeModal();if(route==='energy'||route==='shelf')render()}
   else if(a==='savenew'){
     var name=$('#nn').value.trim();if(!name){toast('请先写习惯名称');return}
     var type=($('#ntype button[aria-pressed=true]')||{}).dataset;var freq=($('#nfreq button[aria-pressed=true]')||{}).dataset;
-    var h=normHabit({id:uid(),name:name,min:$('#nm').value.trim(),type:type&&type.nt,freq:freq&&freq.nf,created:today(),design:{}});
+    var when=($('#nr')&&$('#nr').value||'').trim();
+    var min=$('#nm').value.trim();
+    var h=normHabit({id:uid(),name:name,min:min,remind:when,type:type&&type.nt,freq:freq&&freq.nf,created:today(),design:{iiTime:when,twoMin:min}});
     state.habits.push(h);save();closeModal();designSel=h.id;designBreak=h.type==='break';go('design');
   }
-  else if(a==='reset2'){state=defaults();try{localStorage.removeItem(KEY)}catch(x){}save();closeModal();designSel=null;reviewWeek=null;toast('已清空');go('today')}
-  else if(a==='importok'){if(pendingImport){state=pendingImport;pendingImport=null;save();closeModal();designSel=null;toast('导入成功');go('today')}}
+  else if(a==='prefillslot'){closeModal();openNewHabit({when:pendingSlot})}
+  else if(a==='reset2'){state=defaults();try{localStorage.removeItem(KEY)}catch(x){}save();closeModal();designSel=null;reviewWeek=null;energyWeek=null;shelfFilter='all';toast('已清空');go('today')}
+  else if(a==='importok'){if(pendingImport){state=pendingImport;pendingImport=null;save();closeModal();designSel=null;energyWeek=null;toast('导入成功');go('today')}}
+});
+$('#modal').addEventListener('input',function(e){
+  var el=e.target;
+  if(el.id==='ew'){
+    var wk=el.dataset.ecellWeek,key=el.dataset.ecellWord,w=eEnsure(wk);
+    var prev=w.cells[key]||{w:'',e:''};
+    prev.w=el.value.trim().slice(0,8);
+    if(!prev.w&&!prev.e)delete w.cells[key]; else w.cells[key]={w:prev.w,e:prev.e||''};
+    pruneWeek(wk);save();
+  }
 });
 /* inputs: save without re-render to keep focus */
 main.addEventListener('input',function(e){
@@ -767,6 +1314,14 @@ main.addEventListener('input',function(e){
   if(el.dataset.rq){var ws=reviewWeek||weekStart(today());var rv=state.reviews[ws]||(state.reviews[ws]={answers:{},diag:''});rv.answers[el.dataset.rq]=el.value;rv.updated=today();save();return}
   if(el.dataset.identity!=null){state.identity.statement=el.value;save();var w=$('.idcard .who em');if(w)w.textContent=el.value.replace(/的人[。.]?$/,'')||'＿＿＿＿＿＿';return}
   if(el.dataset.iditems!=null){state.identity.items=el.value.split('\n');save();return}
+  if(el.dataset.enow!=null){
+    var day=today(),wk=weekStart(day),key=dow(day)+'-'+hourNow();
+    var w=eEnsure(wk),prev=w.cells[key]||{w:'',e:''};
+    prev.w=el.value.trim().slice(0,8);
+    if(!prev.w&&!prev.e)delete w.cells[key]; else w.cells[key]={w:prev.w,e:prev.e||''};
+    pruneWeek(wk);save();return}
+  if(el.dataset.alloc){var aw=eEnsure(el.dataset.allocWeek||energyWeek||weekStart(today()));aw.alloc[el.dataset.alloc]=el.value;save();return}
+  if(el.dataset.draft){var dp=el.dataset.draft.split('.');if(!state.shelf.draft[dp[0]])state.shelf.draft[dp[0]]={};state.shelf.draft[dp[0]][dp[1]]=el.value;save();return}
 });
 main.addEventListener('focusout',function(e){ if(e.target.dataset&&e.target.dataset.iditems!=null){state.identity.items=state.identity.items.map(function(s){return s.trim()}).filter(Boolean);save();} });
 
@@ -794,7 +1349,14 @@ function doImport(file){
 /* ---------- start ---------- */
 var initRoute=location.hash.slice(1);if(initRoute)route=initRoute;
 render();
-if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){
+  var hadController=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange',function(){
+    if(!hadController){hadController=true;return;}
+    location.reload();
+  });
+  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+}
 })();
 </script>
 </body>
