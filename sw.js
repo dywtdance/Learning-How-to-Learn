@@ -1,4 +1,4 @@
-var CACHE='habitbook-v2';
+var CACHE='habitbook-v3';
 var ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 function cacheAssets(cache){
   return Promise.all(ASSETS.map(function(url){

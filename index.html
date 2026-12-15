@@ -42,6 +42,13 @@ h1,h2,h3,.serif{font-family:var(--serif);letter-spacing:.01em}
 .brand img{width:30px;height:30px;border-radius:9px}
 .brand b{font-family:var(--serif);font-size:18px;font-weight:700;white-space:nowrap}
 .brand span{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.syncpill{flex:1 0 100%;margin:0 0 0 40px;font-size:12.5px;line-height:1.35;color:var(--ink2)}
+.syncpill.on{color:var(--accent-d)}
+.syncpill.bad{color:#8a3d2a}
+.top-in{flex-wrap:wrap}
+@media(min-width:900px){.syncpill{flex:0 1 auto;max-width:220px;margin:0 0 0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+.steps{margin:8px 0 0;padding-left:1.2em}
+.steps li{margin:6px 0}
 .topnav{display:none;margin-left:auto;gap:4px}
 .topnav button{border:0;background:transparent;padding:10px 14px;border-radius:999px;min-height:44px;color:var(--ink2);font-size:15px}
 .topnav button[aria-current=page]{background:var(--accent-soft);color:var(--accent-d);font-weight:600}
@@ -324,6 +331,7 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:18px 0}
 <header class="top">
   <div class="top-in">
     <div class="brand"><img src="icon-192.png" alt=""><b>习惯本</b><span>· 学会学习</span></div>
+    <span id="syncpill" class="syncpill" role="status"></span>
     <nav class="topnav" aria-label="主导航" id="topnav"></nav>
     <button class="gear" id="gear" aria-label="设置与数据"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </div>
@@ -331,7 +339,7 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:18px 0}
 
 <main id="main" tabindex="-1"></main>
 
-<footer class="site">基于 James Clear《原子习惯》及其 Workbook 的练习结构整理，个人学习用途。精力盘点和书架做法是我们自己的中文表述。<br>所有记录只保存在这台设备的浏览器里，不会上传。</footer>
+<footer class="site">基于 James Clear《原子习惯》及其 Workbook 的练习结构整理，个人学习用途。精力盘点和书架做法是我们自己的中文表述。<br>记录默认只在这台设备。设置里打开云同步后，会写到你自己的私有仓库。</footer>
 
 <nav class="tabbar" id="tabbar" aria-label="主导航"></nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -359,18 +367,35 @@ var WD=['一','二','三','四','五','六','日'];
 function fmtDate(s){var d=parseYmd(s);return (d.getMonth()+1)+'月'+d.getDate()+'日 · 周'+WD[dow(s)]}
 
 /* ---------- state ---------- */
-function defaults(){return {app:APP,version:1,habits:[],logs:{},scorecards:[],reviews:{},identity:{statement:'',items:[]},settings:{},energy:{weeks:{}},shelf:{cards:[],feynman:[],thoughts:[],draft:{}}};}
+function defaults(){return {app:APP,version:1,habits:[],logs:{},scorecards:[],reviews:{},identity:{statement:'',items:[],statementAt:'',itemRecs:[]},settings:{},energy:{weeks:{}},shelf:{cards:[],feynman:[],thoughts:[],draft:{}}};}
+var didMigrate=false;
 var state=load();
+if(didMigrate){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+var lastSnap=cloneState(state);
 function load(){
   try{var raw=localStorage.getItem(KEY);if(!raw)return defaults();var o=JSON.parse(raw);return normalize(o);}catch(e){return defaults();}
 }
 function normalize(o){
   var d=defaults(); if(!o||typeof o!=='object')return d;
-  d.habits=Array.isArray(o.habits)?o.habits.filter(function(h){return h&&h.id&&h.name}).map(normHabit):[];
-  d.logs=(o.logs&&typeof o.logs==='object')?o.logs:{};
-  d.scorecards=Array.isArray(o.scorecards)?o.scorecards:[];
-  d.reviews=(o.reviews&&typeof o.reviews==='object')?o.reviews:{};
-  if(o.identity&&typeof o.identity==='object'){d.identity.statement=String(o.identity.statement||'');d.identity.items=Array.isArray(o.identity.items)?o.identity.items.map(String):[];}
+  d.habits=Array.isArray(o.habits)?o.habits.filter(function(h){return h&&h.id&&(h.name||h.deletedAt)}).map(normHabit):[];
+  d.logs=normLogs(o.logs);
+  d.scorecards=normScorecards(o.scorecards);
+  d.reviews=normReviews(o.reviews);
+  if(o.identity&&typeof o.identity==='object'){
+    d.identity.statement=String(o.identity.statement||'');
+    d.identity.statementAt=String(o.identity.statementAt||'');
+    d.identity.items=Array.isArray(o.identity.items)?o.identity.items.map(String):[];
+    d.identity.itemRecs=Array.isArray(o.identity.itemRecs)?o.identity.itemRecs.map(function(r){
+      return {id:String(r.id||stableId('item',r.text||'')), text:String(r.text||''), updatedAt:r.updatedAt||'1970-01-01T00:00:00.000Z', deletedAt:r.deletedAt||null};
+    }):[];
+    if(!d.identity.itemRecs.length&&d.identity.items.length){
+      didMigrate=true;
+      d.identity.itemRecs=d.identity.items.filter(Boolean).map(function(text){
+        return {id:stableId('item',text), text:text, updatedAt:'1970-01-01T00:00:00.000Z', deletedAt:null};
+      });
+    }
+    if(!d.identity.statementAt&&d.identity.statement){d.identity.statementAt='1970-01-01T00:00:00.000Z'; didMigrate=true;}
+  }
   if(o.settings&&typeof o.settings==='object')d.settings=o.settings;
   d.energy=normEnergy(o.energy);
   d.shelf=normShelf(o.shelf);
@@ -389,12 +414,15 @@ function normEnergy(e){
         var c=src.cells[k]; if(!c||typeof c!=='object')return;
         var en=c.e==='up'||c.e==='down'||c.e==='flat'?c.e:'';
         var word=String(c.w==null?'':c.w).slice(0,8);
+        if(c.deletedAt){cells[k]={w:'',e:'',updatedAt:c.updatedAt||wk+'T12:00:00.000Z',deletedAt:c.deletedAt}; return;}
         if(!en&&!word)return;
-        cells[k]={w:word,e:en};
+        if(!c.updatedAt)didMigrate=true;
+        cells[k]={w:word,e:en,updatedAt:c.updatedAt||wk+'T12:00:00.000Z',deletedAt:null};
       });
     }
     var a=src.alloc&&typeof src.alloc==='object'?src.alloc:{};
-    out.weeks[wk]={cells:cells,alloc:{main:String(a.main||'').slice(0,800),occupy:String(a.occupy||'').slice(0,800),wantBest:String(a.wantBest||'').slice(0,800),wantRest:String(a.wantRest||'').slice(0,800)}};
+    var at=a.at&&typeof a.at==='object'?a.at:{};
+    out.weeks[wk]={cells:cells,alloc:{main:String(a.main||'').slice(0,800),occupy:String(a.occupy||'').slice(0,800),wantBest:String(a.wantBest||'').slice(0,800),wantRest:String(a.wantRest||'').slice(0,800),at:{main:at.main||'',occupy:at.occupy||'',wantBest:at.wantBest||'',wantRest:at.wantRest||''}}};
   });
   return out;
 }
@@ -403,9 +431,10 @@ function normShelf(s){
   var out={cards:[],feynman:[],thoughts:[],draft:blankDraft()};
   if(!s||typeof s!=='object')return out;
   function take(a,fn){if(!Array.isArray(a))return [];return a.filter(function(x){return x&&typeof x==='object'&&x.id}).map(fn);}
-  out.cards=take(s.cards,function(x){return {id:String(x.id),day:String(x.day||''),claim:String(x.claim||'').slice(0,500),rel:String(x.rel||'').slice(0,300),source:String(x.source||'').slice(0,160)};});
-  out.feynman=take(s.feynman,function(x){return {id:String(x.id),day:String(x.day||''),topic:String(x.topic||'').slice(0,160),explain:String(x.explain||'').slice(0,1000),stuck:String(x.stuck||'').slice(0,500),next:String(x.next||'').slice(0,300)};});
-  out.thoughts=take(s.thoughts,function(x){return {id:String(x.id),day:String(x.day||''),situation:String(x.situation||'').slice(0,500),thought:String(x.thought||'').slice(0,500),response:String(x.response||'').slice(0,500)};});
+  function stamp(x){if(!x.updatedAt){x.updatedAt=x.day?x.day+'T12:00:00.000Z':'1970-01-01T00:00:00.000Z'; didMigrate=true;} x.deletedAt=x.deletedAt||null; return x;}
+  out.cards=take(s.cards,function(x){return stamp({id:String(x.id),day:String(x.day||''),claim:String(x.claim||'').slice(0,500),rel:String(x.rel||'').slice(0,300),source:String(x.source||'').slice(0,160),updatedAt:x.updatedAt||'',deletedAt:x.deletedAt||null});});
+  out.feynman=take(s.feynman,function(x){return stamp({id:String(x.id),day:String(x.day||''),topic:String(x.topic||'').slice(0,160),explain:String(x.explain||'').slice(0,1000),stuck:String(x.stuck||'').slice(0,500),next:String(x.next||'').slice(0,300),updatedAt:x.updatedAt||'',deletedAt:x.deletedAt||null});});
+  out.thoughts=take(s.thoughts,function(x){return stamp({id:String(x.id),day:String(x.day||''),situation:String(x.situation||'').slice(0,500),thought:String(x.thought||'').slice(0,500),response:String(x.response||'').slice(0,500),updatedAt:x.updatedAt||'',deletedAt:x.deletedAt||null});});
   var d=s.draft&&typeof s.draft==='object'?s.draft:{};
   ['fy','card','th'].forEach(function(k){
     var src=d[k]&&typeof d[k]==='object'?d[k]:{};
@@ -419,18 +448,83 @@ function normHabit(h){
   h.design=h.design&&typeof h.design==='object'?h.design:{};
   h.created=h.created||today();
   h.min=h.min||'';
+  if(!h.updatedAt){h.updatedAt=(h.created||'1970-01-01')+'T12:00:00.000Z'; didMigrate=true;}
+  if(!h.deletedAt)h.deletedAt=null;
   return h;
 }
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){toast('保存失败：浏览器存储空间不足或被禁用');}}
+function normLogs(logs){
+  var out={};
+  if(!logs||typeof logs!=='object'||Array.isArray(logs))return out;
+  Object.keys(logs).forEach(function(day){
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(day))return;
+    var bucket=logs[day]; if(!bucket||typeof bucket!=='object')return;
+    var dest={};
+    Object.keys(bucket).forEach(function(hid){
+      var v=bucket[hid];
+      if(typeof v==='string'){
+        if(!v)return;
+        didMigrate=true;
+        dest[hid]={status:v, updatedAt:day+'T12:00:00.000Z', deletedAt:null};
+      }else if(v&&typeof v==='object'&&(v.status||v.deletedAt)){
+        if(!v.updatedAt)didMigrate=true;
+        dest[hid]={status:v.deletedAt?'':String(v.status||''), updatedAt:v.updatedAt||day+'T12:00:00.000Z', deletedAt:v.deletedAt||null};
+      }
+    });
+    if(Object.keys(dest).length)out[day]=dest;
+  });
+  return out;
+}
+function normScorecards(list){
+  if(!Array.isArray(list))return [];
+  return list.filter(function(sc){return sc&&sc.id}).map(function(sc){
+    if(!sc.updatedAt){sc.updatedAt=(sc.updated||'1970-01-01')+'T12:00:00.000Z'; didMigrate=true;}
+    if(!sc.deletedAt)sc.deletedAt=null;
+    sc.rows=Array.isArray(sc.rows)?sc.rows.map(function(r,i){
+      if(!r||typeof r!=='object')r={action:'',rating:'',reason:''};
+      if(!r.id){r.id=sc.id+'#'+i; didMigrate=true;}
+      if(!r.updatedAt){r.updatedAt=sc.updatedAt; didMigrate=true;}
+      if(!r.deletedAt)r.deletedAt=null;
+      return r;
+    }):[];
+    return sc;
+  });
+}
+function normReviews(revs){
+  var out={};
+  if(!revs||typeof revs!=='object')return out;
+  Object.keys(revs).forEach(function(wk){
+    var rv=revs[wk]; if(!rv||typeof rv!=='object')return;
+    var answers=rv.answers&&typeof rv.answers==='object'?rv.answers:{};
+    var answerAt=rv.answerAt&&typeof rv.answerAt==='object'?rv.answerAt:{};
+    Object.keys(answers).forEach(function(k){
+      if(typeof answers[k]!=='string')answers[k]=String(answers[k]||'');
+      if(!answerAt[k]){answerAt[k]=rv.updatedAt||((rv.updated||'1970-01-01')+'T12:00:00.000Z'); didMigrate=true;}
+    });
+    if(rv.diag&&!rv.diagAt){rv.diagAt=rv.updatedAt||((rv.updated||'1970-01-01')+'T12:00:00.000Z'); didMigrate=true;}
+    if(!rv.updatedAt){rv.updatedAt=(rv.updated||'1970-01-01')+'T12:00:00.000Z'; didMigrate=true;}
+    rv.answers=answers; rv.answerAt=answerAt; if(!rv.deletedAt)rv.deletedAt=null;
+    out[wk]=rv;
+  });
+  return out;
+}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){toast('保存失败：浏览器存储空间不足或被禁用');}}
+function save(){stampDiff();persist();lastSnap=cloneState(state);scheduleSync();}
 
 /* ---------- habit helpers ---------- */
 function habitById(id){for(var i=0;i<state.habits.length;i++)if(state.habits[i].id===id)return state.habits[i];return null}
-function activeHabits(){return state.habits.filter(function(h){return !h.archived})}
-function statusOn(hid,day){var l=state.logs[day];return l&&l[hid]||''}
+function activeHabits(){return state.habits.filter(function(h){return !h.archived&&!h.deletedAt})}
+function entryStatus(v){
+  if(!v)return '';
+  if(typeof v==='string')return v;
+  if(v.deletedAt)return '';
+  return v.status||'';
+}
+function statusOn(hid,day){var l=state.logs[day];return entryStatus(l&&l[hid])}
 function setStatus(hid,day,s){
   if(!state.logs[day])state.logs[day]={};
-  if(!s||state.logs[day][hid]===s)delete state.logs[day][hid]; else state.logs[day][hid]=s;
-  if(!Object.keys(state.logs[day]).length)delete state.logs[day];
+  var cur=entryStatus(state.logs[day][hid]);
+  if(!s||cur===s)delete state.logs[day][hid];
+  else state.logs[day][hid]=s;
   save();
 }
 function kept(s){return s==='done'||s==='min'}
@@ -450,7 +544,7 @@ function streak(h,ref){
   return n;
 }
 function weekKept(h,ws){for(var i=0;i<7;i++){if(kept(statusOn(h.id,addDays(ws,i))))return true}return false}
-function totalVotes(h){var n=0;for(var day in state.logs){if(kept(state.logs[day][h.id]))n++}return n}
+function totalVotes(h){var n=0;for(var day in state.logs){if(kept(statusOn(h.id,day)))n++}return n}
 
 /* templates: learning-oriented examples */
 var TEMPLATES=[
@@ -661,7 +755,7 @@ function fld(h,key,label,ph,area){
 
 /* ================= 计分卡 ================= */
 var scSlot='morning';
-function scGet(slot){var s=state.scorecards.filter(function(x){return x.slot===slot})[0];if(!s){s={id:uid(),slot:slot,timeLabel:'',rows:[],insight:'',updated:today()};state.scorecards.push(s)}return s}
+function scGet(slot){var s=state.scorecards.filter(function(x){return x.slot===slot&&!x.deletedAt})[0];if(!s){s={id:uid(),slot:slot,timeLabel:'',rows:[],insight:'',updated:today(),updatedAt:nowISO(),deletedAt:null};state.scorecards.push(s)}return s}
 var SLOTS=[['morning','晨间'],['evening','晚间'],['other','其他时段']];
 function viewScore(){
   var s=scGet(scSlot);
@@ -673,6 +767,7 @@ function viewScore(){
   html+='<div class="tally"><span class="p">＋ 有帮助 '+c['+']+'</span><span>＝ 不好不坏 '+c['=']+'</span><span class="m">－ 拖后腿 '+c['-']+'</span></div>';
   if(!s.rows.length)html+='<p class="muted small" style="margin:14px 0 4px">从醒来（或这个时段开始）按顺序写下实际做的事。判断标准：它有没有帮你成为想成为的人？</p>';
   s.rows.forEach(function(r,i){
+    if(r.deletedAt)return;
     html+='<div class="sc-row" data-row="'+i+'"><input class="act" type="text" data-sc-act="'+i+'" value="'+esc(r.action)+'" placeholder="第 '+(i+1)+' 件事" aria-label="第 '+(i+1)+' 件事">'+
       '<div class="rate" role="group" aria-label="评分">'+['+','=','-'].map(function(v){return '<button data-rate="'+v+'" data-i="'+i+'" aria-pressed="'+(r.rating===v)+'" aria-label="'+({'=':'不好不坏','+':'有帮助','-':'拖后腿'}[v])+'">'+(v==='-'?'−':v)+'</button>'}).join('')+'</div>'+
       '<div class="why"><input type="text" data-sc-why="'+i+'" value="'+esc(r.reason||'')+'" placeholder="评分理由（可不填）" aria-label="评分理由"></div>'+
@@ -711,7 +806,8 @@ function weekStats(h,ws){
 function viewReview(){
   var t=today();if(!reviewWeek)reviewWeek=weekStart(t);
   var ws=reviewWeek,we=addDays(ws,6);
-  var rv=state.reviews[ws]||(state.reviews[ws]={answers:{},diag:'',updated:''});
+  var rv=state.reviews[ws]||(state.reviews[ws]={answers:{},answerAt:{},diag:'',diagAt:'',updated:'',updatedAt:'',deletedAt:null});
+  var rvShow=rv.deletedAt?{answers:{},diag:''}:rv;
   var hs=activeHabits();
   var html='<p class="eyebrow">每周复盘 · H3／H4</p><h1 class="page">回头看一眼，只改一处</h1>';
   html+='<div class="row" style="align-items:center;margin-bottom:14px"><button class="btn" data-week="-1" aria-label="上一周">‹ 上一周</button><b class="serif" style="font-size:17px">'+(parseYmd(ws).getMonth()+1)+'/'+parseYmd(ws).getDate()+' – '+(parseYmd(we).getMonth()+1)+'/'+parseYmd(we).getDate()+'</b><button class="btn" data-week="1" aria-label="下一周"'+(weekStart(t)===ws?' disabled':'')+'>下一周 ›</button></div>';
@@ -729,9 +825,9 @@ function viewReview(){
     html+='<div><i class="'+(pct>=1?'full':'')+'" style="height:'+Math.max(4,Math.round(pct*64))+'px"></i><small>'+WD[i]+'</small></div>';}
   html+='</div><p class="small muted" style="margin:0">柱子越高，当天完成的习惯越多。</p></div>';
   html+='<h2 class="section-title">断点诊断 <small>这一周多半断在哪一环？</small></h2><div class="card pad"><div class="diag">'+
-    DIAG.map(function(x){return '<button data-diag="'+x[0]+'" aria-pressed="'+(rv.diag===x[0])+'"><b>'+x[1]+'</b><small>'+x[2]+'</small></button>'}).join('')+'</div>'+
-    (rv.diag?'<div class="advice">下一步只做一件事：'+esc((DIAG.filter(function(x){return x[0]===rv.diag})[0]||[])[3]||'')+'</div>':'')+'</div>';
-  html+='<h2 class="section-title">回顾与思考</h2><div class="card pad">'+REVIEW_Q.map(function(q){return '<div class="field"><label for="rq_'+q[0]+'">'+q[1]+'</label><textarea id="rq_'+q[0]+'" data-rq="'+q[0]+'" placeholder="写一句也可以">'+esc(rv.answers[q[0]]||'')+'</textarea></div>'}).join('')+'</div>';
+    DIAG.map(function(x){return '<button data-diag="'+x[0]+'" aria-pressed="'+(rvShow.diag===x[0])+'"><b>'+x[1]+'</b><small>'+x[2]+'</small></button>'}).join('')+'</div>'+
+    (rvShow.diag?'<div class="advice">下一步只做一件事：'+esc((DIAG.filter(function(x){return x[0]===rvShow.diag})[0]||[])[3]||'')+'</div>':'')+'</div>';
+  html+='<h2 class="section-title">回顾与思考</h2><div class="card pad">'+REVIEW_Q.map(function(q){return '<div class="field"><label for="rq_'+q[0]+'">'+q[1]+'</label><textarea id="rq_'+q[0]+'" data-rq="'+q[0]+'" placeholder="写一句也可以">'+esc((rvShow.answers&&rvShow.answers[q[0]])||'')+'</textarea></div>'}).join('')+'</div>';
   return html;
 }
 
@@ -739,7 +835,7 @@ function viewReview(){
 function viewIdentity(){
   var id=state.identity,hs=activeHabits();
   var total=0,week=0,mins=0,ws=weekStart(today());
-  hs.forEach(function(h){for(var day in state.logs){var s=state.logs[day][h.id];if(kept(s)){total++;if(day>=ws)week++;if(s==='min')mins++;}}});
+  hs.forEach(function(h){for(var day in state.logs){var s=statusOn(h.id,day);if(kept(s)){total++;if(day>=ws)week++;if(s==='min')mins++;}}});
   var st=id.statement;
   var html='<p class="eyebrow">基于身份认同的习惯</p><h1 class="page">你想成为谁？</h1><p class="sub">先决定想成为什么样的人，再靠一次次做到，慢慢证明给自己看。每完成一次，就是投出一票。</p>';
   html+='<div class="idcard"><div class="pre">我想成为</div><div class="who"><em>'+(st?esc(st.replace(/的人[。.]?$/,'')):'＿＿＿＿＿＿')+'</em></div><div class="pre">的人。</div>'+
@@ -758,16 +854,498 @@ function viewIdentity(){
   return html;
 }
 function voteDots(hs,total){
-  var arr=[];for(var day in state.logs){hs.forEach(function(h){var s=state.logs[day][h.id];if(kept(s))arr.push([day,s])})}
+  var arr=[];for(var day in state.logs){hs.forEach(function(h){var s=statusOn(h.id,day);if(kept(s))arr.push([day,s])})}
   arr.sort();var show=arr.slice(-60),html=show.map(function(x){return '<i class="'+(x[1]==='min'?'m':'')+'"></i>'}).join('');
   if(arr.length>60)html='<i class="more">+'+(arr.length-60)+'</i>'+html;
   return html;
 }
 
+
+/* ---------- sync: stamps, document, GitHub ---------- */
+function cloneState(o){return JSON.parse(JSON.stringify(o));}
+function nowISO(){return new Date().toISOString();}
+function stableId(prefix, text){
+  var s=prefix+'\n'+String(text||''), h=2166136261;
+  for(var i=0;i<s.length;i++){h^=s.charCodeAt(i); h=Math.imul(h,16777619);}
+  return prefix+'-'+(h>>>0).toString(36);
+}
+function b64enc(str){return btoa(unescape(encodeURIComponent(str)));}
+function b64dec(str){return decodeURIComponent(escape(atob(String(str||'').replace(/\s/g,''))));}
+function parseRepo(s){
+  s=String(s||'').trim().replace(/^https?:\/\/github\.com\//i,'').replace(/\.git$/,'').replace(/\/+$/,'');
+  var p=s.split('/');
+  if(p.length<2||!p[0]||!p[1])return null;
+  return {owner:p[0], repo:p[1]};
+}
+function hhmm(iso){var d=new Date(iso); if(isNaN(d.getTime()))return ''; return pad(d.getHours())+':'+pad(d.getMinutes());}
+
+function stampDiff(){
+  if(!lastSnap)return;
+  var now=nowISO();
+  var prevH={}; (lastSnap.habits||[]).forEach(function(h){prevH[h.id]=h;});
+  var seenH={};
+  (state.habits||[]).forEach(function(h){
+    seenH[h.id]=1;
+    var p=prevH[h.id];
+    var a=cloneState(h), b=p?cloneState(p):null;
+    if(a)delete a.updatedAt; if(b)delete b.updatedAt;
+    if(!b||JSON.stringify(a)!==JSON.stringify(b))h.updatedAt=now;
+  });
+  (lastSnap.habits||[]).forEach(function(h){
+    if(!seenH[h.id]){var t=cloneState(h); t.deletedAt=now; t.updatedAt=now; state.habits.push(t);}
+  });
+  if(!state.logs)state.logs={};
+  var days={};
+  Object.keys(lastSnap.logs||{}).forEach(function(d){days[d]=1;});
+  Object.keys(state.logs).forEach(function(d){days[d]=1;});
+  Object.keys(days).forEach(function(day){
+    if(!state.logs[day])state.logs[day]={};
+    var cur=state.logs[day], old=(lastSnap.logs&&lastSnap.logs[day])||{};
+    Object.keys(old).forEach(function(hid){ if(cur[hid]==null)cur[hid]={status:'',updatedAt:now,deletedAt:now}; });
+    Object.keys(cur).forEach(function(hid){
+      var a=cur[hid], b=old[hid];
+      var sa=typeof a==='string'?{status:a,deletedAt:null}:{status:a&&a.deletedAt?'':((a&&a.status)||''),deletedAt:(a&&a.deletedAt)||null};
+      var sb=b==null?null:(typeof b==='string'?{status:b,deletedAt:null}:{status:b.deletedAt?'':(b.status||''),deletedAt:b.deletedAt||null});
+      if(!sb||JSON.stringify(sa)!==JSON.stringify(sb)){
+        if(typeof a==='string')cur[hid]={status:a,updatedAt:now,deletedAt:null};
+        else if(a){a.updatedAt=now; if(!a.deletedAt)a.deletedAt=null;}
+      }
+    });
+  });
+  stampCards(now);
+  stampReviews(now);
+  stampIdentity(now);
+  stampEnergy(now);
+  stampShelf(now);
+}
+function stampCards(now){
+  var prev=lastSnap.scorecards||[], prevBy={};
+  prev.forEach(function(sc){prevBy[sc.id]=sc;});
+  var seen={};
+  (state.scorecards||[]).forEach(function(sc){
+    seen[sc.id]=1;
+    var p=prevBy[sc.id];
+    if(!p||(p.insight||'')!==(sc.insight||'')||(p.timeLabel||'')!==(sc.timeLabel||'')||(p.deletedAt||null)!==(sc.deletedAt||null))sc.updatedAt=now;
+    var pr={}; ((p&&p.rows)||[]).forEach(function(r){if(r&&r.id)pr[r.id]=r;});
+    var rs={};
+    sc.rows=sc.rows||[];
+    sc.rows.forEach(function(r){
+      if(!r.id)r.id=uid();
+      rs[r.id]=1;
+      var o=pr[r.id];
+      var sig=function(x){return JSON.stringify({a:x.action||'',b:x.rating||'',c:x.reason||'',d:x.deletedAt||null});};
+      if(!o||sig(o)!==sig(r))r.updatedAt=now;
+    });
+    Object.keys(pr).forEach(function(id){
+      if(!rs[id])sc.rows.push({id:id,action:pr[id].action||'',rating:pr[id].rating||'',reason:pr[id].reason||'',updatedAt:now,deletedAt:now});
+    });
+  });
+  prev.forEach(function(sc){ if(!seen[sc.id]){var t=cloneState(sc); t.deletedAt=now; t.updatedAt=now; state.scorecards.push(t);} });
+}
+function stampReviews(now){
+  var prev=lastSnap.reviews||{};
+  if(!state.reviews)state.reviews={};
+  Object.keys(prev).forEach(function(wk){
+    if(!state.reviews[wk]){var t=cloneState(prev[wk]); t.deletedAt=now; t.updatedAt=now; state.reviews[wk]=t;}
+  });
+  Object.keys(state.reviews).forEach(function(wk){
+    var rv=state.reviews[wk], p=prev[wk]||{answers:{},diag:''};
+    if(!rv.answers)rv.answers={}; if(!rv.answerAt)rv.answerAt={};
+    Object.keys(rv.answers).forEach(function(k){
+      if((rv.answers[k]||'')!==((p.answers&&p.answers[k])||'')){rv.answerAt[k]=now; rv.deletedAt=null; rv.updatedAt=now;}
+    });
+    if((rv.diag||'')!==(p.diag||'')){rv.diagAt=now; rv.deletedAt=null; rv.updatedAt=now;}
+  });
+}
+function stampIdentity(now){
+  var p=lastSnap.identity||{statement:'',items:[],itemRecs:[]};
+  var c=state.identity;
+  if((c.statement||'')!==(p.statement||''))c.statementAt=now;
+  if(JSON.stringify(c.items||[])===JSON.stringify(p.items||[]))return;
+  var prevRecs=p.itemRecs||c.itemRecs||[];
+  var lines=(c.items||[]).map(function(s){return String(s).trim();}).filter(Boolean);
+  var used={}, next=[];
+  lines.forEach(function(text){
+    var found=null;
+    for(var i=0;i<prevRecs.length;i++){ if(!used[prevRecs[i].id]&&prevRecs[i].text===text&&!prevRecs[i].deletedAt){found=prevRecs[i]; break;} }
+    if(found){used[found.id]=1; next.push(found);}
+    else next.push({id:uid(), text:text, updatedAt:now, deletedAt:null});
+  });
+  prevRecs.forEach(function(r){
+    if(r.deletedAt){next.push(cloneState(r)); return;}
+    if(!used[r.id])next.push({id:r.id, text:r.text, updatedAt:now, deletedAt:now});
+  });
+  c.itemRecs=next;
+}
+function stampEnergy(now){
+  var prev=(lastSnap.energy&&lastSnap.energy.weeks)||{};
+  if(!state.energy)state.energy={weeks:{}};
+  if(!state.energy.weeks)state.energy.weeks={};
+  Object.keys(prev).forEach(function(wk){
+    if(state.energy.weeks[wk])return;
+    var w=cloneState(prev[wk]);
+    Object.keys(w.cells||{}).forEach(function(k){w.cells[k]={w:'',e:'',updatedAt:now,deletedAt:now};});
+    if(!w.alloc)w.alloc={main:'',occupy:'',wantBest:'',wantRest:'',at:{}};
+    if(!w.alloc.at)w.alloc.at={};
+    ['main','occupy','wantBest','wantRest'].forEach(function(f){if(w.alloc[f]){w.alloc[f]=''; w.alloc.at[f]=now;}});
+    state.energy.weeks[wk]=w;
+  });
+  Object.keys(state.energy.weeks).forEach(function(wk){
+    var w=state.energy.weeks[wk], p=prev[wk]||{cells:{},alloc:{}};
+    if(!w.cells)w.cells={};
+    Object.keys(p.cells||{}).forEach(function(k){ if(!w.cells[k])w.cells[k]={w:'',e:'',updatedAt:now,deletedAt:now}; });
+    Object.keys(w.cells).forEach(function(k){
+      var a=w.cells[k], b=(p.cells||{})[k];
+      var sa=JSON.stringify({w:(a&&a.w)||'',e:(a&&a.e)||'',d:(a&&a.deletedAt)||null});
+      var sb=b?JSON.stringify({w:b.w||'',e:b.e||'',d:b.deletedAt||null}):'';
+      if(sa!==sb)a.updatedAt=now;
+    });
+    if(!w.alloc)w.alloc={main:'',occupy:'',wantBest:'',wantRest:'',at:{}};
+    if(!w.alloc.at)w.alloc.at={};
+    var pa=p.alloc||{};
+    ['main','occupy','wantBest','wantRest'].forEach(function(f){ if((w.alloc[f]||'')!==(pa[f]||''))w.alloc.at[f]=now; });
+  });
+}
+function stampShelf(now){
+  if(!state.shelf)state.shelf={cards:[],feynman:[],thoughts:[],draft:blankDraft()};
+  ['cards','feynman','thoughts'].forEach(function(kind){
+    var prev=(lastSnap.shelf&&lastSnap.shelf[kind])||[];
+    var cur=state.shelf[kind]||(state.shelf[kind]=[]);
+    var prevBy={}; prev.forEach(function(r){prevBy[r.id]=r;});
+    var seen={};
+    cur.forEach(function(r){
+      seen[r.id]=1;
+      var p=prevBy[r.id];
+      var a=cloneState(r), b=p?cloneState(p):null;
+      if(a)delete a.updatedAt; if(b)delete b.updatedAt;
+      if(!b||JSON.stringify(a)!==JSON.stringify(b))r.updatedAt=now;
+    });
+    prev.forEach(function(r){
+      if(!seen[r.id]){var t=cloneState(r); t.deletedAt=now; t.updatedAt=now; cur.push(t);}
+    });
+  });
+}
+
+function toDoc(st){
+  var doc={schemaVersion:1, app:'habitbook', habits:[], logs:[], scorecards:[], reviews:[], identity:{statement:'', statementAt:'', items:[]}, energyCells:[], energyAlloc:[], shelf:{cards:[], feynman:[], thoughts:[]}};
+  (st.habits||[]).forEach(function(h){var o=cloneState(h); o.updatedAt=o.updatedAt||''; o.deletedAt=o.deletedAt||null; doc.habits.push(o);});
+  Object.keys(st.logs||{}).sort().forEach(function(day){
+    Object.keys(st.logs[day]||{}).sort().forEach(function(hid){
+      var v=st.logs[day][hid]; if(!v)return;
+      var status=typeof v==='string'?v:(v.deletedAt?'':(v.status||''));
+      var deletedAt=typeof v==='string'?null:(v.deletedAt||null);
+      var updatedAt=typeof v==='string'?(day+'T12:00:00.000Z'):(v.updatedAt||'');
+      if(!status&&!deletedAt)return;
+      doc.logs.push({id:day+'|'+hid, day:day, habitId:hid, status:status, updatedAt:updatedAt, deletedAt:deletedAt});
+    });
+  });
+  (st.scorecards||[]).forEach(function(sc){doc.scorecards.push(cloneState(sc));});
+  Object.keys(st.reviews||{}).sort().forEach(function(wk){
+    var rv=st.reviews[wk]; if(!rv)return;
+    var has=rv.deletedAt||rv.diag;
+    Object.keys(rv.answers||{}).forEach(function(k){if(rv.answers[k])has=1;});
+    if(!has)return;
+    doc.reviews.push({id:wk, week:wk, answers:rv.answers||{}, answerAt:rv.answerAt||{}, diag:rv.diag||'', diagAt:rv.diagAt||'', updated:rv.updated||'', updatedAt:rv.updatedAt||'', deletedAt:rv.deletedAt||null});
+  });
+  var idn=st.identity||{};
+  doc.identity={statement:idn.statement||'', statementAt:idn.statementAt||'', items:(idn.itemRecs||[]).map(function(r){return {id:r.id, text:r.text, updatedAt:r.updatedAt||'', deletedAt:r.deletedAt||null};})};
+  var weeks=(st.energy&&st.energy.weeks)||{};
+  Object.keys(weeks).sort().forEach(function(wk){
+    var w=weeks[wk];
+    Object.keys(w.cells||{}).sort().forEach(function(k){
+      var c=w.cells[k]; if(!c)return;
+      if(!c.e&&!c.w&&!c.deletedAt)return;
+      doc.energyCells.push({id:wk+'|'+k, week:wk, slot:k, w:c.w||'', e:c.e||'', updatedAt:c.updatedAt||'', deletedAt:c.deletedAt||null});
+    });
+    var a=w.alloc||{}, at=a.at||{};
+    ['main','occupy','wantBest','wantRest'].forEach(function(f){
+      if((a[f]||'')===''&&!at[f])return;
+      doc.energyAlloc.push({id:wk+'|'+f, week:wk, field:f, text:a[f]||'', updatedAt:at[f]||''});
+    });
+  });
+  ['cards','feynman','thoughts'].forEach(function(kind){
+    ((st.shelf&&st.shelf[kind])||[]).forEach(function(r){var o=cloneState(r); o.updatedAt=o.updatedAt||''; o.deletedAt=o.deletedAt||null; doc.shelf[kind].push(o);});
+  });
+  return doc;
+}
+function fromDoc(doc){
+  var st=defaults();
+  st.habits=Array.isArray(doc.habits)?doc.habits.map(function(h){return cloneState(h);}):[];
+  st.logs={};
+  (doc.logs||[]).forEach(function(r){
+    if(!r||!r.day||!r.habitId)return;
+    if(!st.logs[r.day])st.logs[r.day]={};
+    st.logs[r.day][r.habitId]={status:r.deletedAt?'':(r.status||''), updatedAt:r.updatedAt||'', deletedAt:r.deletedAt||null};
+  });
+  st.scorecards=Array.isArray(doc.scorecards)?doc.scorecards.map(cloneState):[];
+  st.reviews={};
+  (doc.reviews||[]).forEach(function(rv){
+    var wk=rv.week||rv.id; if(!wk)return;
+    st.reviews[wk]={answers:rv.answers||{}, answerAt:rv.answerAt||{}, diag:rv.diag||'', diagAt:rv.diagAt||'', updated:rv.updated||'', updatedAt:rv.updatedAt||'', deletedAt:rv.deletedAt||null};
+  });
+  var idn=doc.identity||{};
+  st.identity.statement=idn.statement||'';
+  st.identity.statementAt=idn.statementAt||'';
+  st.identity.itemRecs=Array.isArray(idn.items)?idn.items.map(function(r){return {id:String(r.id||stableId('item',r.text||'')), text:String(r.text||''), updatedAt:r.updatedAt||'', deletedAt:r.deletedAt||null};}):[];
+  st.identity.items=st.identity.itemRecs.filter(function(r){return !r.deletedAt&&r.text;}).map(function(r){return r.text;});
+  st.energy={weeks:{}};
+  (doc.energyCells||[]).forEach(function(c){
+    if(!c.week||!c.slot)return;
+    if(!st.energy.weeks[c.week])st.energy.weeks[c.week]={cells:{},alloc:{main:'',occupy:'',wantBest:'',wantRest:'',at:{}}};
+    st.energy.weeks[c.week].cells[c.slot]={w:c.w||'', e:c.e||'', updatedAt:c.updatedAt||'', deletedAt:c.deletedAt||null};
+  });
+  (doc.energyAlloc||[]).forEach(function(a){
+    if(!a.week||!a.field)return;
+    if(!st.energy.weeks[a.week])st.energy.weeks[a.week]={cells:{},alloc:{main:'',occupy:'',wantBest:'',wantRest:'',at:{}}};
+    var w=st.energy.weeks[a.week];
+    if(!w.alloc.at)w.alloc.at={};
+    w.alloc[a.field]=a.text||'';
+    w.alloc.at[a.field]=a.updatedAt||'';
+  });
+  st.shelf.cards=(doc.shelf&&doc.shelf.cards||[]).map(cloneState);
+  st.shelf.feynman=(doc.shelf&&doc.shelf.feynman||[]).map(cloneState);
+  st.shelf.thoughts=(doc.shelf&&doc.shelf.thoughts||[]).map(cloneState);
+  return st;
+}
+function timeOf(r){return (r&&(r.updatedAt||r.deletedAt))||'';}
+function prefer(a,b){
+  if(!a)return b?cloneState(b):b;
+  if(!b)return cloneState(a);
+  var ta=timeOf(a), tb=timeOf(b);
+  if(ta>tb)return cloneState(a);
+  if(tb>ta)return cloneState(b);
+  if(!!a.deletedAt!==!!b.deletedAt)return cloneState(a.deletedAt?a:b);
+  return JSON.stringify(a)>=JSON.stringify(b)?cloneState(a):cloneState(b);
+}
+function mergeList(a,b){
+  var map={};
+  (a||[]).forEach(function(r){if(r&&r.id)map[r.id]=r;});
+  (b||[]).forEach(function(r){if(!r||!r.id)return; map[r.id]=map[r.id]?prefer(map[r.id], r):r;});
+  return Object.keys(map).map(function(k){return prefer(map[k], null);});
+}
+function mergeScorecards(a,b){
+  var map={};
+  (a||[]).forEach(function(sc){if(sc&&sc.id)map[sc.id]=sc;});
+  (b||[]).forEach(function(sc){
+    if(!sc||!sc.id)return;
+    if(!map[sc.id]){map[sc.id]=sc; return;}
+    var win=prefer(map[sc.id], sc);
+    win.rows=mergeList(map[sc.id].rows, sc.rows);
+    map[sc.id]=win;
+  });
+  return Object.keys(map).map(function(k){return map[k];});
+}
+function mergeReviews(a,b){
+  var out=[], keys={};
+  (a||[]).forEach(function(r){keys[r.id||r.week]=r;});
+  var other={}; (b||[]).forEach(function(r){other[r.id||r.week]=r;});
+  Object.keys(keys).forEach(function(k){if(!other[k])other[k]=null;});
+  Object.keys(other).forEach(function(k){
+    var A=keys[k], B=other[k];
+    if(!A){out.push(cloneState(B)); return;}
+    if(!B){out.push(cloneState(A)); return;}
+    var answers={}, answerAt={};
+    var ak={}; Object.keys(A.answers||{}).concat(Object.keys(B.answers||{})).forEach(function(x){ak[x]=1;});
+    Object.keys(ak).forEach(function(x){
+      var ta=(A.answerAt&&A.answerAt[x])||A.updatedAt||'';
+      var tb=(B.answerAt&&B.answerAt[x])||B.updatedAt||'';
+      if(ta>=tb){if((A.answers||{})[x]!=null){answers[x]=A.answers[x]; answerAt[x]=ta;}}
+      else if((B.answers||{})[x]!=null){answers[x]=B.answers[x]; answerAt[x]=tb;}
+    });
+    var da=A.diagAt||A.updatedAt||'', db=B.diagAt||B.updatedAt||'';
+    var diag=da>=db?(A.diag||''):(B.diag||''), diagAt=da>=db?da:db;
+    var del= (A.deletedAt||'')>(B.deletedAt||'')?(A.deletedAt||''):(B.deletedAt||'');
+    var contentT=[diagAt].concat(Object.keys(answerAt).map(function(x){return answerAt[x]||'';})).sort().pop()||'';
+    out.push({id:k, week:A.week||B.week||k, answers:answers, answerAt:answerAt, diag:diag, diagAt:diagAt, updated:(A.updated||'')>(B.updated||'')?A.updated:B.updated, updatedAt:[contentT, A.updatedAt||'', B.updatedAt||'', del].sort().pop()||'', deletedAt:del&&del>=contentT?del:null});
+  });
+  return out;
+}
+function mergeIdentity(a,b){
+  a=a||{statement:'',statementAt:'',items:[]}; b=b||{statement:'',statementAt:'',items:[]};
+  var statement=(a.statementAt||'')>=(b.statementAt||'')?a.statement:b.statement;
+  var statementAt=(a.statementAt||'')>=(b.statementAt||'')?a.statementAt:b.statementAt;
+  return {statement:statement||'', statementAt:statementAt||'', items:mergeList(a.items, b.items)};
+}
+function mergeDocs(localDoc, remoteDoc){
+  remoteDoc=remoteDoc||{};
+  return {
+    schemaVersion:1,
+    app:'habitbook',
+    habits:mergeList(localDoc.habits, remoteDoc.habits),
+    logs:mergeList(localDoc.logs, remoteDoc.logs),
+    scorecards:mergeScorecards(localDoc.scorecards, remoteDoc.scorecards),
+    reviews:mergeReviews(localDoc.reviews, remoteDoc.reviews),
+    identity:mergeIdentity(localDoc.identity, remoteDoc.identity),
+    energyCells:mergeList(localDoc.energyCells, remoteDoc.energyCells),
+    energyAlloc:mergeList(localDoc.energyAlloc, remoteDoc.energyAlloc),
+    shelf:{
+      cards:mergeList(localDoc.shelf&&localDoc.shelf.cards, remoteDoc.shelf&&remoteDoc.shelf.cards),
+      feynman:mergeList(localDoc.shelf&&localDoc.shelf.feynman, remoteDoc.shelf&&remoteDoc.shelf.feynman),
+      thoughts:mergeList(localDoc.shelf&&localDoc.shelf.thoughts, remoteDoc.shelf&&remoteDoc.shelf.thoughts)
+    }
+  };
+}
+
+var SYNC_KEY='lhtl.habitbook.sync';
+var SYNC_DELAY=10000;
+var syncTimer=null, syncing=false, syncAgain=false;
+function loadSync(){
+  try{
+    var o=JSON.parse(localStorage.getItem(SYNC_KEY)||'null');
+    if(!o||typeof o!=='object')throw 0;
+    return {repo:String(o.repo||'dywtdance/habit-data'), token:String(o.token||''), sha:String(o.sha||''), lastOk:String(o.lastOk||''), reason:String(o.reason||''), phase:String(o.phase||''), dirty:!!o.dirty};
+  }catch(e){return {repo:'dywtdance/habit-data', token:'', sha:'', lastOk:'', reason:'', phase:'', dirty:false};}
+}
+var syncMeta=loadSync();
+function saveSync(){try{localStorage.setItem(SYNC_KEY, JSON.stringify(syncMeta));}catch(e){}}
+function paintSync(){
+  var el=$('#syncpill'); if(!el)return;
+  if(!syncMeta.token){el.textContent=''; el.className='syncpill'; return;}
+  var text='', cls='syncpill';
+  if(syncMeta.phase==='error'){text='出错：'+syncMeta.reason; cls+=' bad';}
+  else if(navigator.onLine===false&&(syncMeta.dirty||syncMeta.phase==='offline')){text='离线待同步'; cls+=' bad';}
+  else if(syncMeta.phase==='syncing'||syncMeta.dirty){text='同步中';}
+  else if(syncMeta.lastOk){text='已同步 '+hhmm(syncMeta.lastOk); cls+=' on';}
+  else text='未同步';
+  el.textContent=text; el.className=cls;
+}
+function explainStatus(code){
+  if(code===401)return '令牌无效或已过期';
+  if(code===403)return '令牌没有这个仓库的写入权限';
+  if(code===404)return '仓库不存在，或令牌看不到它';
+  return '同步没有完成（'+code+'）';
+}
+function failStatus(code){syncMeta.phase='error'; syncMeta.reason=explainStatus(code); syncMeta.dirty=true; saveSync(); paintSync();}
+function markOk(){syncMeta.phase='ok'; syncMeta.reason=''; syncMeta.dirty=false; syncMeta.lastOk=nowISO(); saveSync(); paintSync();}
+function gh(path, opt){
+  opt=opt||{};
+  var headers={'Accept':'application/vnd.github+json','Authorization':'Bearer '+syncMeta.token,'X-GitHub-Api-Version':'2022-11-28'};
+  if(opt.body)headers['Content-Type']='application/json';
+  return fetch('https://api.github.com'+path,{method:opt.method||'GET', headers:headers, body:opt.body?JSON.stringify(opt.body):undefined});
+}
+function contentsPath(){
+  var repo=parseRepo(syncMeta.repo);
+  if(!repo)return null;
+  return '/repos/'+encodeURIComponent(repo.owner)+'/'+encodeURIComponent(repo.repo)+'/contents/habitbook.json';
+}
+function applyMerged(merged){
+  var drafts=state.shelf&&state.shelf.draft;
+  state=normalize(fromDoc(merged));
+  if(drafts)state.shelf.draft=drafts;
+  lastSnap=cloneState(state);
+  persist();
+  render();
+  paintSync();
+}
+function pullMerge(){
+  var path=contentsPath();
+  if(!path){failStatus(0); syncMeta.reason='仓库名要写成 所有者/仓库名'; saveSync(); paintSync(); return Promise.reject(new Error('repo'));}
+  return gh(path).then(function(res){
+    if(res.status===404){syncMeta.sha=''; return {remote:null, merged:toDoc(state)};}
+    if(!res.ok){failStatus(res.status); return Promise.reject(new Error('get'));}
+    return res.json().then(function(data){
+      syncMeta.sha=data.sha||'';
+      var remote=JSON.parse(b64dec(data.content||''));
+      var merged=mergeDocs(toDoc(state), remote);
+      if(JSON.stringify(merged)!==JSON.stringify(toDoc(state)))applyMerged(merged);
+      return {remote:remote, merged:merged};
+    });
+  });
+}
+function putDoc(path, n){
+  var doc=toDoc(state);
+  var body={message:'习惯本同步', content:b64enc(JSON.stringify(doc,null,2))};
+  if(syncMeta.sha)body.sha=syncMeta.sha;
+  return gh(path,{method:'PUT', body:body}).then(function(res){
+    if((res.status===409||res.status===422)&&n<4){
+      return pullMerge().then(function(){return putDoc(path, n+1);});
+    }
+    if(!res.ok){failStatus(res.status); return;}
+    return res.json().then(function(data){
+      syncMeta.sha=(data.content&&data.content.sha)||syncMeta.sha;
+      markOk();
+    });
+  });
+}
+function pushNow(){
+  if(!syncMeta.token)return Promise.resolve();
+  if(navigator.onLine===false){syncMeta.phase='offline'; syncMeta.dirty=true; saveSync(); paintSync(); return Promise.resolve();}
+  if(syncing){syncAgain=true; return Promise.resolve();}
+  var path=contentsPath();
+  if(!path){syncMeta.phase='error'; syncMeta.reason='仓库名要写成 所有者/仓库名'; saveSync(); paintSync(); return Promise.resolve();}
+  syncing=true; syncMeta.phase='syncing'; paintSync();
+  return putDoc(path, 0).catch(function(){
+    if(syncMeta.phase!=='error'){syncMeta.phase='offline'; syncMeta.dirty=true; saveSync(); paintSync();}
+  }).then(function(){
+    syncing=false;
+    if(syncAgain){syncAgain=false; return pushNow();}
+  });
+}
+function scheduleSync(){
+  if(!syncMeta.token)return;
+  syncMeta.dirty=true; saveSync(); paintSync();
+  if(navigator.onLine===false){syncMeta.phase='offline'; paintSync(); return;}
+  clearTimeout(syncTimer);
+  syncTimer=setTimeout(function(){pushNow();}, SYNC_DELAY);
+}
+function startupSync(){
+  paintSync();
+  if(!syncMeta.token)return;
+  if(navigator.onLine===false){if(syncMeta.dirty){syncMeta.phase='offline'; paintSync();} return;}
+  syncMeta.phase='syncing'; paintSync();
+  pullMerge().then(function(pack){
+    if(syncMeta.phase==='error')return;
+    if(!pack||pack.remote==null||JSON.stringify(pack.merged)!==JSON.stringify(pack.remote))return pushNow();
+    markOk();
+  }).catch(function(){
+    if(syncMeta.phase!=='error'){syncMeta.phase='offline'; syncMeta.dirty=true; saveSync(); paintSync();}
+  });
+}
+function connectSync(){
+  var repoEl=$('#syncrepo'), tokEl=$('#synctok');
+  var repo=(repoEl&&repoEl.value||'').trim()||'dywtdance/habit-data';
+  var tok=(tokEl&&tokEl.value||'').trim();
+  if(!parseRepo(repo)){toast('仓库要写成 所有者/仓库名'); return;}
+  var prevRepo=syncMeta.repo;
+  syncMeta.repo=repo;
+  if(tok)syncMeta.token=tok;
+  if(!syncMeta.token){toast('先粘贴令牌'); return;}
+  if(repo!==prevRepo)syncMeta.sha='';
+  saveSync();
+  if(tokEl)tokEl.value='';
+  render();
+  startupSync();
+}
+function syncSettingsHtml(){
+  var repo=esc(syncMeta.repo||'dywtdance/habit-data');
+  var mask=syncMeta.token?('已保存在这台设备，末四位 '+esc(syncMeta.token.slice(-4))):'还没有保存令牌';
+  return '<h2 class="section-title">云同步</h2><div class="card pad"><p class="small" style="color:var(--ink2);margin-top:0">记录写到你自己的私有仓库里的 habitbook.json。令牌只留在这台浏览器里，不进仓库文件，也不进导出的备份。</p>'+
+    '<div class="field"><label for="syncrepo">仓库</label><input id="syncrepo" type="text" autocomplete="off" value="'+repo+'" placeholder="dywtdance/habit-data"></div>'+
+    '<div class="field"><label for="synctok">Fine-grained 令牌</label><input id="synctok" type="password" autocomplete="new-password" value="" placeholder="粘贴新令牌，留空则沿用"></div>'+
+    '<p class="small" style="color:var(--ink2)">'+mask+'</p>'+
+    '<div class="row"><button class="btn primary" data-act="syncsave">保存并连接</button><button class="btn" data-act="syncnow">立即同步</button><button class="btn danger" data-act="syncclear">清除令牌</button></div>'+
+    '<h3 class="serif" style="font-size:18px;margin:16px 0 6px">怎样拿到令牌</h3><ol class="steps small" style="color:var(--ink2)">'+
+    '<li>在 GitHub 新建一个私有仓库，名称用 habit-data。不要把这个网站仓库拿来存记录。</li>'+
+    '<li>点右上角头像，再点 Settings。</li>'+
+    '<li>左侧栏点 Developer settings。</li>'+
+    '<li>在 Personal access tokens 下面点 Fine-grained tokens。</li>'+
+    '<li>点 Generate new token。</li>'+
+    '<li>填写 Token name。Expiration 建议选 1 年。</li>'+
+    '<li>Resource owner 选你自己的账号。</li>'+
+    '<li>Repository access 选 Only select repositories，再在 Selected repositories 里选中 habit-data。</li>'+
+    '<li>在 Permissions 里展开 Repository permissions，把 Contents 设为 Read and write。</li>'+
+    '<li>点 Generate token。令牌只在这时完整显示一次，粘贴到上面。保存后这里只留末四位。</li>'+
+    '</ol><p class="small" style="color:var(--muted);margin-bottom:0">这些英文菜单名按 GitHub 文档 Managing your personal access tokens 在 2026-12-15 核对过。</p></div>';
+}
+window.addEventListener('online', function(){ if(syncMeta.token&&syncMeta.dirty)pushNow(); else paintSync(); });
+window.addEventListener('offline', function(){ if(syncMeta.token&&(syncMeta.dirty||syncMeta.phase==='syncing')){syncMeta.phase='offline'; syncMeta.dirty=true; saveSync(); paintSync();} });
+
+
 /* ================= 设置 ================= */
 function viewSettings(){
-  var archived=state.habits.filter(function(h){return h.archived});
-  var html='<p class="eyebrow">设置与数据</p><h1 class="page">你的记录，只在这里</h1><p class="sub">所有数据只保存在这台设备的浏览器里，不会上传到任何地方。换手机或清理浏览器前，请先导出备份。</p>';
+  var archived=state.habits.filter(function(h){return h.archived&&!h.deletedAt});
+  var html='<p class="eyebrow">设置与数据</p><h1 class="page">记录在这台设备</h1><p class="sub">默认同现在一样，只存在这台设备。云同步会把记录写到你自己的私有仓库，令牌不会进那个文件，也不会出现在页面明文里。导出仍可作为备份。</p>';
+  html+=syncSettingsHtml();
   html+='<div class="card"><button class="list-btn" data-act="export"><span>导出备份（JSON）<small>含打卡、精力、书架。换设备前先导出</small></span><span class="arr">›</span></button>'+
     '<button class="list-btn" data-act="import"><span>导入备份（JSON）<small>会替换当前记录，导入前会请你确认</small></span><span class="arr">›</span></button>'+
     '<button class="list-btn" data-act="templates"><span>从学习模板添加习惯<small>每天读 10 页 · 每天回顾一张学习卡片 · 每周写一篇学习笔记</small></span><span class="arr">›</span></button>'+
@@ -839,7 +1417,7 @@ function goldenOf(map){
 function distinctDays(entries){var s={};entries.forEach(function(en){s[en.day]=1});return Object.keys(s).length}
 function wordTally(cells){
   var m={};
-  Object.keys(cells||{}).forEach(function(k){var w=cells[k]&&cells[k].w;if(!w)return;m[w]=(m[w]||0)+1});
+  Object.keys(cells||{}).forEach(function(k){var c=cells[k]; if(!c||c.deletedAt||!c.w)return; m[c.w]=(m[c.w]||0)+1});
   return Object.keys(m).map(function(w){return {w:w,n:m[w]}}).sort(function(a,b){return b.n-a.n});
 }
 function enBtns(cur,extra){
@@ -883,6 +1461,7 @@ function viewEnergy(){
   var weekObj=state.energy.weeks[wk]||{cells:{},alloc:{main:'',occupy:'',wantBest:'',wantRest:''}};
   var cells=weekObj.cells||{}, alloc=weekObj.alloc||{};
   var day=t, nowKey=dow(day)+'-'+hourNow(), nowCell=eCell(weekStart(day),nowKey)||{w:'',e:''};
+  if(nowCell.deletedAt)nowCell={w:'',e:''};
   var html='<p class="eyebrow">时间与精力</p><h1 class="page">先看精力用在哪</h1>';
   html+='<p class="sub">一周里每个小时写一个词：当时在做什么。再标精力上升、平稳或下降。这是观察，不是成绩。</p>';
   html+='<div class="row" style="align-items:center;margin-bottom:14px"><button class="btn" data-eweek="-1" aria-label="上一周">‹ 上一周</button><b class="serif" style="font-size:17px">'+(parseYmd(wk).getMonth()+1)+'/'+parseYmd(wk).getDate()+' – '+(parseYmd(we).getMonth()+1)+'/'+parseYmd(we).getDate()+'</b><button class="btn" data-eweek="1" aria-label="下一周"'+(weekStart(t)===wk?' disabled':'')+'>下一周 ›</button></div>';
@@ -903,6 +1482,7 @@ function viewEnergy(){
     html+='<span class="hr">'+hour+'</span>';
     for(var di=0;di<7;di++){
       var key=di+'-'+hour, c=cells[key]||{}, cls='';
+      if(c.deletedAt)c={};
       if(c.e==='up')cls='up'; else if(c.e==='flat')cls='flat'; else if(c.e==='down')cls='down';
       var isNow=weekStart(t)===wk&&key===nowKey;
       if(isNow)cls+=(cls?' ':'')+'cur';
@@ -951,7 +1531,7 @@ function viewEnergy(){
   var tally=wordTally(cells);
   var bestWords={}, highSet={};
   g.high.forEach(function(r){highSet[r.hour]=1});
-  Object.keys(cells).forEach(function(k){var c=cells[k]; if(c&&c.w&&highSet[+k.split('-')[1]])bestWords[c.w]=1});
+  Object.keys(cells).forEach(function(k){var c=cells[k]; if(c&&c.w&&!c.deletedAt&&highSet[+k.split('-')[1]])bestWords[c.w]=1});
   var bestList=Object.keys(bestWords);
   html+='<h2 class="section-title">时段分配 <small>可选</small></h2><details class="law"><summary><span class="no">分配</span><span class="t"><b>这一周时间去了哪</b><small>看完格子再写也行，可以空着</small></span><span class="chev">⌄</span></summary><div class="body">';
   html+='<p class="small" style="color:var(--ink2)">'+(tally.length?('这一周写下的活动：'+tally.map(function(x){return esc(x.w)+' ×'+x.n}).join('、')):'这一周还没有写下活动。')+'</p>';
@@ -1165,7 +1745,7 @@ function fldDraft(group,field,label,ph,val,area){
   return '<div class="field"><label for="'+id+'">'+label+'</label>'+el+'</div>';
 }
 function recList(kind,name,fmt){
-  var arr=state.shelf[kind]||[]; if(!arr.length)return '';
+  var arr=(state.shelf[kind]||[]).filter(function(x){return !x.deletedAt}); if(!arr.length)return '';
   var open=!!shelfMore[kind]; var shown=open?arr:arr.slice(0,3);
   var html='<div class="pad" style="padding-top:0"><div class="lbl">已保存的'+name+'</div>';
   shown.forEach(function(x){html+='<div class="rec">'+fmt(x)+'<button class="btn" data-drops="'+kind+':'+esc(x.id)+'">删除这条</button></div>'});
@@ -1251,7 +1831,10 @@ main.addEventListener('click',function(e){
   else if(a==='scadd'){scGet(scSlot).rows.push({action:'',rating:'',reason:''});save();render();var ins=$$('[data-sc-act]',main);if(ins.length)ins[ins.length-1].focus();}
   else if(a==='export')doExport();
   else if(a==='import')$('#importFile').click();
-  else if(a==='reset')openModal('<h2>清空全部记录？</h2><p class="muted small">所有习惯、打卡、计分卡、复盘、身份、精力记录和书架笔记都会删除，无法撤销。建议先导出备份。</p><div class="row"><button class="btn danger" data-act="reset2" style="flex:1">确认清空</button><button class="btn" data-act="closemodal">取消</button></div>');
+  else if(a==='reset')openModal('<h2>清空全部记录？</h2><p class="muted small">所有习惯、打卡、计分卡、复盘、身份、精力记录和书架笔记都会删掉，并在云端留下删除标记，无法撤销。建议先导出备份。</p><div class="row"><button class="btn danger" data-act="reset2" style="flex:1">确认清空</button><button class="btn" data-act="closemodal">取消</button></div>');
+  else if(a==='syncsave')connectSync();
+  else if(a==='syncnow'){if(!syncMeta.token){toast('先保存令牌');return;} syncMeta.dirty=true; pushNow();}
+  else if(a==='syncclear'){syncMeta.token=''; syncMeta.sha=''; syncMeta.phase=''; syncMeta.reason=''; syncMeta.dirty=false; saveSync(); paintSync(); toast('已清除这台设备上的令牌'); render();}
   else if(a==='enow')setNowEnergy(b.dataset.e);
   else if(a==='night'){showNight=!showNight;render()}
   else if(a==='savefy')saveFy();
@@ -1286,7 +1869,7 @@ $('#modal').addEventListener('click',function(e){
     state.habits.push(h);save();closeModal();designSel=h.id;designBreak=h.type==='break';go('design');
   }
   else if(a==='prefillslot'){closeModal();openNewHabit({when:pendingSlot})}
-  else if(a==='reset2'){state=defaults();try{localStorage.removeItem(KEY)}catch(x){}save();closeModal();designSel=null;reviewWeek=null;energyWeek=null;shelfFilter='all';toast('已清空');go('today')}
+  else if(a==='reset2'){state=defaults();save();closeModal();designSel=null;reviewWeek=null;energyWeek=null;shelfFilter='all';toast('已清空');go('today')}
   else if(a==='importok'){if(pendingImport){state=pendingImport;pendingImport=null;save();closeModal();designSel=null;energyWeek=null;toast('导入成功');go('today')}}
 });
 $('#modal').addEventListener('input',function(e){
@@ -1338,7 +1921,7 @@ function doImport(file){
   if(!file)return;
   var fr=new FileReader();
   fr.onload=function(){
-    try{var o=JSON.parse(fr.result);if(!o||typeof o!=='object'||!Array.isArray(o.habits))throw new Error('bad');
+    try{var o=JSON.parse(fr.result);if(o&&o.schemaVersion)o=fromDoc(o);if(!o||typeof o!=='object'||!Array.isArray(o.habits))throw new Error('bad');
       pendingImport=normalize(o);
       openModal('<h2>导入这份备份？</h2><p class="muted small">文件里有 '+pendingImport.habits.length+' 个习惯。导入会替换当前所有记录。</p><div class="row"><button class="btn primary" data-act="importok" style="flex:1">确认导入</button><button class="btn" data-act="closemodal">取消</button></div>');
     }catch(err){toast('这个文件不是有效的习惯本备份')}
@@ -1349,6 +1932,8 @@ function doImport(file){
 /* ---------- start ---------- */
 var initRoute=location.hash.slice(1);if(initRoute)route=initRoute;
 render();
+paintSync();
+startupSync();
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){
   var hadController=!!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener('controllerchange',function(){
