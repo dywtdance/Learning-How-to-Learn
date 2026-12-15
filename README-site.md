@@ -52,13 +52,13 @@
 
 ## habitbook.json
 
-`schemaVersion` 目前是 `1`。时间用 UTC 的 ISO-8601 字符串，例如 `2026-12-15T09:30:00.000Z`。以后的「习惯教练」如果要替用户记一笔，应先 GET 这个文件和它的 `sha`，在本地按同一规则合并，再 PUT 回去；不要整份替换，否则会丢掉另一台设备上更新的条目。PUT 若返回 409，重新 GET、合并、再写。
+`schemaVersion` 目前是 `2`。时间用 UTC 的 ISO-8601 字符串，例如 `2026-12-15T09:30:00.000Z`。`knowledge` 放知识区：`cards`、`feynman`、`thoughts` 是从原书架迁来的记录，`projects` 是超速学习项目，`answers` 是知识类问题的回答。`shelf` 仍保留这三类记录的同一份内容，避免旧数据在合并时丢失。以后的「习惯教练」如果要替用户记一笔，应先 GET 这个文件和它的 `sha`，在本地按 `id` 与 `updatedAt` 合并，再 PUT 回去；不要整份替换。PUT 若返回 409，重新 GET、合并、再写。知识区页面是 `knowledge/`，和习惯本共用同一个仓库与令牌。
 
 外部写入一条打卡时，找到或新增 `logs` 里 `id` 为 `日期|习惯id` 的对象，写上 `status`（`done`、`min` 或 `skip`）和比现有值更新的 `updatedAt`。删除则把 `deletedAt` 设成同一次的时间，并保留这个 `id`。精力格的 `id` 是 `周一所在日期|星期索引-小时`，星期索引 0 是周一。卡片、解释、三栏记录靠各自的 `id`。
 
 ```json
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "app": "habitbook",
   "habits": [
     {"id": "h1", "name": "每天读 10 页", "type": "build", "freq": "daily", "min": "只读 1 页", "remind": "", "created": "2026-12-01", "design": {}, "archived": false, "updatedAt": "2026-12-15T09:00:00.000Z", "deletedAt": null}
@@ -85,6 +85,13 @@
   "energyAlloc": [
     {"id": "2026-12-14|wantBest", "week": "2026-12-14", "field": "wantBest", "text": "把阅读放在上午", "updatedAt": "2026-12-15T21:00:00.000Z"}
   ],
+  "knowledge": {
+    "cards": [],
+    "feynman": [],
+    "thoughts": [],
+    "projects": [{"id": "p1", "name": "能解释缓存何时失效", "why": "工作里要讲清楚", "concepts": "", "facts": "", "procedures": "", "tasks": [], "drills": [], "quizzes": [], "feedback": [], "updatedAt": "2026-12-15T09:00:00.000Z", "deletedAt": null}],
+    "answers": [{"id": "flow|fit", "book": "flow", "prompt": "fit", "text": "", "updatedAt": "2026-12-15T09:00:00.000Z", "deletedAt": null}]
+  },
   "shelf": {
     "cards": [{"id": "c1", "day": "2026-12-15", "claim": "用自己的话写一句", "rel": "", "source": "", "updatedAt": "2026-12-15T10:00:00.000Z", "deletedAt": null}],
     "feynman": [{"id": "f1", "day": "2026-12-15", "topic": "", "explain": "", "stuck": "", "next": "", "updatedAt": "2026-12-15T10:00:00.000Z", "deletedAt": null}],

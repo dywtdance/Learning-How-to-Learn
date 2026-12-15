@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<meta name="description" content="知识储备和行为指导：超速学习项目、工具页和书的图解。记录和习惯本共用云同步。">
+<title>学会学习 · 知识区</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="知识区">
+<style>
+:root{
+--bg:#f6f4ef;--paper:#fffdf9;--card:#fff;--ink:#1c1917;--ink2:#46403a;--muted:#625b54;--line:#e7e2d9;--line2:#d9d2c6;
+--accent:#2f6b4f;--accent-d:#245640;--accent-soft:#e4efe7;--ochre:#8a581c;--ochre-soft:#f6ecdc;--miss:#8a3d2a;
+--serif:"Noto Serif SC","Songti SC","SimSun",serif;
+--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--accent-d)}
+h1,h2,h3,.serif{font-family:var(--serif);font-weight:700}
+:focus-visible{outline:3px solid rgba(47,107,79,.45);outline-offset:2px}
+.top{position:sticky;top:0;z-index:20;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:rgba(246,244,239,.9);backdrop-filter:blur(16px);border-bottom:1px solid rgba(217,210,198,.7)}
+.top-in{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:baseline;gap:8px;text-decoration:none;color:inherit}
+.brand b{font-family:var(--serif);font-size:18px}
+.brand span{color:var(--muted);font-size:13px}
+.back{margin-left:auto;color:var(--accent-d);font-size:14px;font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+main{max-width:880px;margin:0 auto;padding:20px 16px calc(124px + env(safe-area-inset-bottom))}
+.eyebrow{color:var(--accent-d);font-size:13px;letter-spacing:.06em;margin:0 0 6px}
+h1.page{font-size:clamp(28px,6vw,40px);line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 24px -16px rgba(60,45,25,.25);margin:0 0 14px}
+.pad{padding:16px}
+.hero{background:linear-gradient(160deg,#f3f8f4,#fff);border-color:#d3e4d8}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 14px;border-radius:12px;border:1px solid var(--line2);background:#fff;font-weight:600;text-decoration:none;color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.field{margin:0 0 12px}
+.field label,.lbl{display:block;font-weight:600;font-size:14px;color:var(--ink2);margin-bottom:6px}
+input[type=text],textarea{width:100%;min-height:46px;border:1px solid var(--line2);border-radius:12px;padding:10px 12px;background:#fff;font-size:16px}
+textarea{min-height:80px;line-height:1.5}
+.navpills{display:flex;gap:8px;overflow:auto;padding-bottom:8px}
+.navpills button{flex:none;min-height:44px;border-radius:999px;border:1px solid var(--line2);background:#fff;padding:6px 12px}
+.navpills button[aria-current=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.figbtn{display:block;width:100%;border:0;background:transparent;padding:0;text-align:left}
+.figbtn svg,.figbtn img{width:100%;height:auto;display:block;background:#fffdf9;border-radius:14px;border:1px solid var(--line)}
+.figcap{display:block;color:var(--ink2);font-size:14px;margin-top:8px}
+.steps{margin:0;padding-left:1.2em}
+.steps li{margin:6px 0}
+.check{margin:0;padding-left:1.2em}
+.chip{display:inline-block;background:var(--accent-soft);color:var(--accent-d);border-radius:999px;padding:2px 8px;font-size:12.5px;font-weight:600}
+.tabbar{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:6px;border-radius:20px;background:rgba(255,253,249,.92);border:1px solid #fff;box-shadow:0 10px 30px -12px rgba(60,45,25,.35)}
+.tabbar button{border:0;background:transparent;min-height:48px;border-radius:14px;color:var(--muted);font-size:12px}
+.tabbar button[aria-current=page]{background:var(--accent-soft);color:var(--accent-d);font-weight:700}
+@media(min-width:900px){.tabbar{display:none}main{padding-bottom:40px}}
+.zoom{position:fixed;inset:0;background:rgba(28,25,23,.55);z-index:80;display:none;align-items:center;justify-content:center;padding:16px}
+.zoom.open{display:flex}
+.zoom .sheet{background:#fffdf9;border-radius:16px;max-width:960px;width:100%;max-height:92vh;overflow:auto;padding:12px}
+.zoom svg,.zoom img{width:100%;height:auto}
+.small{font-size:13.5px;color:var(--ink2)}
+.rec{border-top:1px solid var(--line);padding:10px 0}
+.due{background:var(--ochre-soft);color:#6f4716;border-radius:10px;padding:8px 10px;font-size:14px}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in"><a class="brand" href="#/"><b>知识区</b><span>学会学习</span></a><a class="back" href="../">回习惯本</a></div></header>
+<main id="main"></main>
+<nav class="tabbar" id="tabbar" aria-label="知识区"></nav>
+<div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="放大图"><div class="sheet" id="zoomsheet"></div></div>
+<script src="../doc.js"></script>
+<script>
+(function(){
+'use strict';
+var KEY='lhtl.habitbook.v1', SYNC_KEY='lhtl.habitbook.sync';
+function $(s,r){return (r||document).querySelector(s)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function nowISO(){return new Date().toISOString()}
+function pad(n){return (n<10?'0':'')+n}
+function ymd(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function today(){return ymd(new Date())}
+function addDays(s,n){var p=s.split('-'),d=new Date(+p[0],+p[1]-1,+p[2]);d.setDate(d.getDate()+n);return ymd(d)}
+function blankK(){return {cards:[],feynman:[],thoughts:[],projects:[],answers:[],draft:{fy:{},card:{},th:{}}}}
+function loadState(){
+  var o={}; try{o=JSON.parse(localStorage.getItem(KEY)||'null')||{}}catch(e){o={}}
+  if(!o.shelf)o.shelf={cards:[],feynman:[],thoughts:[]};
+  if(!o.knowledge)o.knowledge=blankK();
+  ['cards','feynman','thoughts','projects','answers'].forEach(function(k){if(!Array.isArray(o.knowledge[k]))o.knowledge[k]=[]});
+  if(!o.knowledge.draft)o.knowledge.draft={fy:{},card:{},th:{}};
+  var moved=false;
+  ['cards','feynman','thoughts'].forEach(function(k){
+    var ids={}; o.knowledge[k].forEach(function(r){if(r&&r.id)ids[r.id]=1});
+    (o.shelf[k]||[]).forEach(function(r){if(r&&r.id&&!ids[r.id]){o.knowledge[k].push(r); ids[r.id]=1; moved=true}});
+    o.shelf[k]=o.knowledge[k];
+  });
+  if(moved){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(err){}}
+  return o;
+}
+var state=loadState();
+function save(){
+  state.shelf=state.shelf||{};
+  state.shelf.cards=state.knowledge.cards;
+  state.shelf.feynman=state.knowledge.feynman;
+  state.shelf.thoughts=state.knowledge.thoughts;
+  try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}
+  scheduleSync();
+}
+function answerOf(id){return (state.knowledge.answers||[]).filter(function(r){return r.id===id&&!r.deletedAt})[0]}
+function setAnswer(book,pid,text){
+  var id=book+'|'+pid, now=nowISO();
+  var row=(state.knowledge.answers||[]).filter(function(r){return r.id===id})[0];
+  if(!row){row={id:id,book:book,prompt:pid,text:text,updatedAt:now,deletedAt:null}; state.knowledge.answers.push(row)}
+  else {row.text=text; row.updatedAt=now; row.deletedAt=null}
+  save();
+}
+
+var NAV=[['home','总览'],['ultra','超速'],['tools','工具'],['ideas','知识'],['terms','术语']];
+function paintNav(){
+  $('#tabbar').innerHTML=NAV.map(function(n){return '<button data-go="'+n[0]+'"'+(route===n[0]?' aria-current="page"':'')+'>'+n[1]+'</button>'}).join('');
+}
+
+function box(x,y,w,h,t,sub){
+  return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="10" fill="#e4efe7" stroke="#245640" stroke-width="1.6"/>'+
+    '<text x="'+(x+10)+'" y="'+(y+24)+'" fill="#1c1917" font-size="14" font-family="sans-serif">'+t+'</text>'+
+    (sub?'<text x="'+(x+10)+'" y="'+(y+44)+'" fill="#46403a" font-size="12" font-family="sans-serif">'+sub+'</text>':'');
+}
+function svg(w,h,label,inner){return '<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+esc(label)+'">'+inner+'</svg>'}
+var DIAG={
+  nine: svg(360,250,'超速学习九条原则',
+    '<rect width="360" height="250" fill="#fffdf9"/>'+
+    [['元学习','为何、学什么'],['专注','开始并维持'],['直接','接近真用'],['操练','打弱点'],['检索','合上回想'],['反馈','看具体差距'],['保持','间隔再用'],['直觉','能解释为何'],['实验','比较后留下']].map(function(it,i){
+      var x=8+(i%3)*118, y=8+Math.floor(i/3)*80;
+      return box(x,y,110,72,it[0],it[1]);
+    }).join('')),
+  flow: svg(360,86,'学习项目流程','<rect width="360" height="86" fill="#fffdf9"/>'+['地图','直接','操练','检索','反馈','保持','实验'].map(function(t,i){
+      return '<rect x="'+(6+i*50)+'" y="22" width="46" height="40" rx="8" fill="'+(i===0?'#245640':'#e4efe7')+'" stroke="#245640"/>'+
+        '<text x="'+(10+i*50)+'" y="46" fill="'+(i===0?'#fff':'#1c1917')+'" font-size="11" font-family="sans-serif">'+t+'</text>';
+    }).join('')),
+  meta: svg(360,120,'元学习：概念、事实、程序','<rect width="360" height="120" fill="#fffdf9"/>'+box(8,16,108,88,'概念','为何成立')+box(126,16,108,88,'事实','需要记住')+box(244,16,108,88,'程序','要亲手做')),
+  forget: svg(360,140,'遗忘与间隔检索','<rect width="360" height="140" fill="#fffdf9"/>'+
+    '<path d="M20 30 C 80 40, 120 90, 340 110" fill="none" stroke="#245640" stroke-width="2.4"/>'+
+    '<circle cx="70" cy="48" r="6" fill="#2f6b4f"/><circle cx="150" cy="78" r="6" fill="#2f6b4f"/><circle cx="250" cy="98" r="6" fill="#2f6b4f"/>'+
+    '<text x="20" y="128" fill="#1c1917" font-size="13" font-family="sans-serif">曲线下滑是会忘。圆点是合上材料再想一次，间隔可以逐渐拉长。</text>'),
+  flowch: svg(360,160,'心流通道：挑战和技能','<rect width="360" height="160" fill="#fffdf9"/>'+
+    '<path d="M40 130 L 300 30" fill="none" stroke="#245640" stroke-width="18" stroke-linecap="round" opacity=".35"/>'+
+    '<text x="48" y="48" fill="#1c1917" font-size="13" font-family="sans-serif">挑战太高：卡住</text>'+
+    '<text x="180" y="120" fill="#1c1917" font-size="13" font-family="sans-serif">技能高出一截：无聊</text>'+
+    '<text x="90" y="150" fill="#245640" font-size="13" font-family="sans-serif">中间地带才适合继续</text>'),
+  modes: svg(360,120,'专注与放开','<rect width="360" height="120" fill="#fffdf9"/>'+
+    '<circle cx="100" cy="58" r="40" fill="#e4efe7" stroke="#245640" stroke-width="1.6"/>'+
+    '<text x="74" y="62" fill="#1c1917" font-size="14" font-family="sans-serif">专注</text>'+
+    '<circle cx="250" cy="58" r="40" fill="none" stroke="#245640" stroke-width="1.6" stroke-dasharray="4 3"/>'+
+    '<text x="224" y="62" fill="#1c1917" font-size="14" font-family="sans-serif">放开</text>'+
+    '<text x="16" y="112" fill="#46403a" font-size="12" font-family="sans-serif">做题时收拢；卡住时先停一下，再回来。</text>'),
+  feynman: svg(360,100,'费曼循环','<rect width="360" height="100" fill="#fffdf9"/>'+['讲','卡壳','回查','换题'].map(function(t,i){
+      return '<rect x="'+(12+i*88)+'" y="20" width="76" height="44" rx="10" fill="#e4efe7" stroke="#245640"/>'+
+        '<text x="'+(28+i*88)+'" y="47" fill="#1c1917" font-size="14" font-family="sans-serif">'+t+'</text>'+
+        (i<3?'<text x="'+(84+i*88)+'" y="46" fill="#245640" font-size="16">→</text>':'');
+    }).join('')+'<text x="12" y="88" fill="#46403a" font-size="12" font-family="sans-serif">讲不通的地方，决定下一次看什么。</text>'),
+  links: svg(360,110,'卡片之间要写明关系','<rect width="360" height="110" fill="#fffdf9"/>'+
+    box(16,20,90,48,'旧卡片','')+box(230,20,110,48,'今天这张','')+
+    '<path d="M110 44 H226" stroke="#245640" stroke-width="1.8"/>'+
+    '<text x="124" y="38" fill="#245640" font-size="12" font-family="sans-serif">补充或反例</text>'),
+  cbt: svg(360,88,'情境、想法、情绪、行为','<rect width="360" height="88" fill="#fffdf9"/>'+['情境','想法','情绪','行为'].map(function(t,i){
+      return '<rect x="'+(8+i*88)+'" y="16" width="80" height="40" rx="8" fill="#e4efe7" stroke="#245640"/>'+
+        '<text x="'+(24+i*88)+'" y="41" fill="#1c1917" font-size="14" font-family="sans-serif">'+t+'</text>';
+    }).join('')+'<text x="8" y="78" fill="#46403a" font-size="12" font-family="sans-serif">四栏分开写。想不起来就留空。</text>')
+};
+function figure(svgHtml, src, cap){
+  var body=svgHtml||('<img src="'+esc(src)+'" alt="">');
+  return '<button type="button" class="figbtn" data-zoom="1"><span class="figbody">'+body+'</span><span class="figcap">'+esc(cap)+' 点按可以放大。</span></button>';
+}
+function oldFig(file, cap){return figure('', 'fig/'+file, cap)}
+
+var BOOKS=[
+ {id:'ultra',kind:'tool',title:'超速学习',file:'超速学习-阅读笔记.md',
+  lead:'用来设计一个能检查的学习项目。九条原则服务于「先做接近用途的事，再按差距调整」，不是九个每日打卡。',
+  when:'已经知道要获得哪项能力，但还在收藏教程，或练了很久整体却不进步的时候。',
+  steps:['写清为什么学，以及学完要能做什么。','把内容分成概念、事实、程序，并标出可能的瓶颈。','用大约一成时间看成熟路径和资源，然后立刻做一次接近真实用途的任务。研究不再改变下一步时，就停止加资料。','合上材料自己做。卡住的那一步单独练，再回到整题。','记下具体错误和改法。隔一段时间换个情境再测。'],
+  mistakes:['把研究本身当成学习。','只重复已经会的部分。','流畅地讲完，却没有换题或动手。','用一次结果给自己下定论。'],
+  figs:[['nine','九条原则放在一张图里：先有地图，再直接做，用检索和反馈找到要操练的弱点，最后决定如何保持和是否换方法。'],['flow','项目按这个顺序往前走，也可以回到前面补地图。'],['meta','做什么：概念要能解释，事实要记得住，程序要做得出来。'],['forget','忘是预期之中的。圆点表示隔开一段时间再检索，而不是当天反复读。']]},
+ {id:'feynman',kind:'tool',title:'费曼学习法',file:'费曼学习法-阅读笔记.md',
+  when:'觉得看懂了，却讲不出来，或讲得很顺但一做就错。',
+  steps:['用自己的话讲一遍，保留第一版。','标出卡壳：想不起、没理解、说不顺，或还没做过。','只回查那一处。','换一道新题，看是不是只记住了原题。'],
+  mistakes:['讲不出就从头重读整章。','把别人说「很好」当成已经会。','讲得流畅却不检查操作。'],
+  tool:'fy', figs:[['feynman','四步是一个循环：讲出来，才知道下次该看哪里。']]},
+ {id:'cards',kind:'tool',title:'卡片笔记写作法',file:'卡片笔记写作法-阅读笔记.md',
+  when:'读完想留下能以后再用的理解，而不是摘抄。',
+  steps:['合上材料，用自己的话写一条能独立读懂的主张。','写明它和旧想法是补充、反驳、例子还是条件。','回查有没有改掉原意。','记录变重时，删掉用不上的步骤。'],
+  mistakes:['用张数考核。','只因为用了同一个词就连线。','把摘抄当成自己的主张。'],
+  tool:'card', figs:[['links','链接要写关系。没有关系说明的线，只是地址。']]},
+ {id:'mit',kind:'tool',title:'麻省理工深度思考法',file:'麻省理工深度思考法-阅读笔记.md',
+  when:'学过却不会用，或者一出错就写成「我理解力差」。',
+  steps:['写下具体现象和原来的答案。','至少写两个可能原因。','设计一次能把它们区分开的小观察。','按结果只改下一步。'],
+  mistakes:['把两件同时发生的事画成因果。','当场做对就记成已经会。','图画得很复杂，却说不出什么结果会改变判断。'],
+  tool:'', figs:[]},
+ {id:'cbt',kind:'tool',title:'认知行为疗法',file:'认知行为疗法原著第三版-阅读笔记.md',
+  when:'想看清一件具体的事里，想法、情绪和后来的行动怎样连在一起。这是自助记录，不是诊断。',
+  steps:['先讲清一件近期的事。','四栏能写的才写，其余留空。','看更像是想法不准、现实困难，还是想了很久没有新信息。','用实际结果决定下次改方法还是改解释。'],
+  mistakes:['编一句来填满空栏。','用一件事概括整个人。','没有效果就加重自责。'],
+  tool:'th', figs:[['cbt','先分开四栏，再决定要不要改其中一栏。']]},
+ {id:'survey',kind:'tool',title:'CBT 工具边界',file:'CBT工具调研.md',
+  when:'想用表格帮忙整理，又担心被自动贴上标签。',
+  steps:['记录留在本机。','一次只看一件事。','没有清楚的想法就留空。','任何解释都允许改口。'],
+  mistakes:['把关键词匹配当成评估。','把社区项目的自述当成临床验证。'],
+  tool:'', figs:[]},
+ {id:'start',kind:'tool',title:'迈出第一步',file:'迈出第一步-启动与反馈指南.md',
+  when:'已经想做，却停在「该开始了」。',
+  steps:['选一件今天在意的事，写成动作、对象和做到哪里。','先试大约五分钟，看实际停在哪。','如果停在挑选材料，这个选择就是当前任务。','结束时写下回来入口：何时、何处、先做什么。'],
+  mistakes:['用「变好」「自律」代替具体的一步。','还没做就先换一套更好的教程。'],
+  tool:'', figs:[]},
+ {id:'atomic',kind:'tool',title:'原子习惯 · 方法',file:'原子习惯-阅读笔记.md',
+  when:'想让一件事反复发生。行为能不能持续，看设计、记录和复查；学会没有，仍要看能不能做出来。',
+  steps:['先写这个时段实际做了什么。','写成时间、地点、动作，留一个两分钟版本，并改一处环境。','做了就记，没做就留空。','大约第七天只找最常断的一环；第十四天用次数决定继续、缩小或暂停。'],
+  mistakes:['把两分钟版本当成成绩太差。','断了一天就整段作废。','打卡满了就当成已经学会。'],
+  tool:'', figs:[]},
+ {id:'flow',kind:'idea',title:'心流',file:'心流-阅读笔记.md',
+  ideas:['目标清楚、能感到进展、挑战和当前能力大致相称，这些是体验条件，不是学会的证明。','太熟会无聊，太难会卡住。关系会变，没有固定的「必须高出百分之几」。','投入感和做对是两条线。重复同一个错误时，要补能核对的反馈。'],
+  prompts:[{id:'fit',q:'回想一次最近的练习：当时是太容易、刚好，还是无从改起？你打算怎样改一档？'},{id:'proof',q:'下次觉得很投入时，问自己：我能指出一个具体对错吗？'}],
+  figs:[['flowch','斜向的带子表示挑战和技能一起上升。偏上是卡住，偏下是无聊。']]},
+ {id:'brainlike',kind:'idea',title:'大脑喜欢这样学',file:'大脑喜欢这样学-阅读笔记.md',
+  ideas:['当时懂、合上材料会、换个情境还会，是三件不同的事。','一个概念需要适用的例子和不适用的例子。','休息和回来的入口，是学习条件，不是做完才配有的奖励。'],
+  prompts:[{id:'three',q:'选一个刚学的概念：合上材料你还能说出什么？换一个例子呢？'},{id:'pause',q:'如果现在必须停下，下次打开时第一眼该看哪一句？'}],
+  figs:[['modes','专注用来完成当前这一步；放开用来从卡住里出来。两者都要回到同一件任务。']]},
+ {id:'jiayou',kind:'idea',title:'加油吧，大脑',file:'加油吧大脑-阅读笔记.md',
+  ideas:['同一种「记不住」，可能是没注意到、没加工，或用的时候想不起来。','知道某个脑区和功能有关，并不能直接告诉学习方法。','睡眠和身体状态是条件。感觉清醒，也不等于已经休息够。'],
+  prompts:[{id:'where',q:'最近一次记不住，更像是没看进去、没弄懂，还是当时懂了后来叫不出来？'},{id:'story',q:'你有没有一句脑科学故事，其实还没拿「能不能做出来」检查过？'}],
+  figs:[]},
+ {id:'nowbook',kind:'idea',title:'当下的力量',file:'当下的力量-阅读笔记.md',
+  ideas:['心里那句话可以先记成「我正在这样想」，再看眼前的题目。','走神时要找到具体哪一步不清楚。情绪还在，也可以做一个很小的下一步。','太累就暂停，并写下回来先看哪里。计划本身可以是现在的一步。'],
+  prompts:[{id:'line',q:'刚才最响的一句自我评价是什么？把它写成「我正在想……」之后，题目停在哪？'},{id:'next',q:'如果现在只能做一件很小的事，那一件是什么？'}],
+  figs:[]},
+ {id:'road',kind:'idea',title:'少有人走的路',file:'少有人走的路-阅读笔记.md',
+  ideas:['一次没做，可能是没看清、缺条件、太累，或在等不适消失。不要从「没有责任心」倒推所有行为。','只承担自己能承担的部分。','对一本书可以问：在说什么、凭什么、何时适用、什么会改变我的看法。'],
+  prompts:[{id:'miss',q:'选一次最近没做的事：更像哪一种，还是仍然不知道？'},{id:'book',q:'你最近接受的一个说法，什么证据会让你改口？'}],
+  figs:[]},
+ {id:'life',kind:'idea',title:'思维改变生活',file:'思维改变生活-阅读笔记.md',
+  ideas:['一件具体的事可以拆开：事实、当时的解释、情绪和后来的结果。','现实里的阻碍要和想法一起看。休息、求助、改环境都可以是行动。','没做成，先记下停在哪里。没有效果，也不把方法说成已经有效。'],
+  prompts:[{id:'split',q:'选一件小事，分开写：事实是什么，你当时怎么解释，后来实际发生了什么？'},{id:'block',q:'这里面有哪一条是当时改变不了的现实条件？'}],
+  figs:[]},
+ {id:'find',kind:'idea',title:'如何找到想做的事',file:'如何找到想做的事-阅读笔记.md',
+  ideas:['「喜欢某领域」可以拆成在意的价值、实际的做法、领域本身。','方向可以先暂定，用一次包含真实动作的小样品来看。','喜欢过程，不等于已经具备那项能力。结论不要超过这次看到的范围。'],
+  prompts:[{id:'split3',q:'你说喜欢的那件事，价值、做法、领域分别是什么？'},{id:'sample',q:'一次最小的样品可以是什么？它能证明什么，不能证明什么？'}],
+  figs:[]},
+ {id:'art',kind:'idea',title:'不可能的艺术',file:'不可能的艺术-阅读笔记.md',
+  ideas:['先做一张暂时的地图，用来提出问题，不用来证明已经会了。','两个说法冲突时，要写靠什么证据区分，并看来源是否只是在重复彼此。','别人听懂了，和内容正确，是两次检查。必须动手才会的部分，要有一次真实操作。'],
+  prompts:[{id:'map',q:'你正在学的主题，地图上已经有什么，最大的未知是哪一个问题？'},{id:'two',q:'有哪两个说法互相冲突？什么证据能把它们分开？'}],
+  figs:[]}
+];
+var FILEFIG={
+  ultra:'超速学习-学习循环.svg', feynman:'学习教学-解释到应用.svg', cards:'学习教学-纸质连接.svg', mit:'学习教学-模型与证据.svg',
+  cbt:'CBT理解与反馈.svg', survey:'共同语言与实践.svg', start:'学习教学-当下到行动.svg', atomic:'学习教学-习惯回路与四法则.svg',
+  flow:'心流与学习-关系图.svg', brainlike:'大脑喜欢这样学-学习过程.svg', jiayou:'学习理解与知识复用.svg', nowbook:'学习教学-当下到行动.svg',
+  road:'少有人走的路-阅读地图.svg', life:'CBT理解与反馈.svg', find:'学习教学-方向到专案.svg', art:'学会学习-模式识别图.svg'
+};
+var FIGCAP={
+  ultra:'笔记里的学习循环：地图、直接练习、反馈、操练，再回到整个任务。',
+  feynman:'从解释走到应用：卡住的地方决定下一次输入什么。',
+  cards:'纸上的笔记要能互相找到，并写清是什么关系。',
+  mit:'先写现象和两个解释，再用一次观察区分。',
+  cbt:'理解一件事之后，用实际反馈决定下一步，而不是先贴标签。',
+  survey:'共同语言要能回到出处，不能把不同书的词自动当成同一个诊断。',
+  start:'从当下这一步走到一个可以执行的动作。',
+  atomic:'提示、渴求、反应、奖赏。方法是把回路写具体。',
+  flow:'心流体验和支持学习的条件怎样相接，投入感单独不算学会。',
+  brainlike:'输入、联系、提取和反馈要分开看。',
+  jiayou:'脑里的加工和写在外面的笔记是来回的，不是同一个东西。',
+  nowbook:'先看见当下这一步，再决定做、停，或留下回来的入口。',
+  road:'这本书按责任、关系和成长来读，不直接换成诊断。',
+  life:'想法、情绪和后来的行动要分开记录。',
+  find:'从一次经历走到可尝试的方向，而不是一次选定终身事业。',
+  art:'先认出结构，再问它在什么条件下成立。'
+};
+function bookBy(id){for(var i=0;i<BOOKS.length;i++)if(BOOKS[i].id===id)return BOOKS[i];return null}
+
+var route='home', arg='';
+function parse(){var h=(location.hash||'#/').replace(/^#\/?/,'').split('/');route=h[0]||'home';arg=h[1]||'';if(route==='project')route='project'}
+function href(r){return '#/'+r}
+function go(r){location.hash='/'+r}
+
+function viewHome(){
+  var html='<p class="eyebrow">知识储备 · 行为指导</p><h1 class="page">先看清要学的能力</h1><p class="sub">这里不把书收成习惯。工具类给出步骤和可填写的记录；知识类留下观点和问题，答案由你自己写。</p>';
+  html+='<section class="card hero pad"><span class="chip">重中之重</span><h2>超速学习</h2><p>九条原则用来开一个真实项目：为什么学、学什么、怎么练、怎样知道自己会了。</p>'+figure(DIAG.nine,'','九条原则全景。出处是超速学习-阅读笔记.md 的整理，不是书中的原图。')+
+    '<div class="row"><a class="btn primary" href="'+href('ultra')+'">打开学习项目</a><a class="btn" href="'+href('book/ultra')+'">看原则说明</a></div></section>';
+  html+='<div class="row"><a class="btn" href="'+href('guide')+'">指导手册导读</a><a class="btn" href="'+href('terms')+'">术语速查</a></div>';
+  html+=oldFig('学会学习-学生导航地图.svg','总览图：从当下的处境走到一个可以检查的学习专案。点按放大。');
+  return html;
+}
+function viewGuide(){
+  return '<p class="eyebrow">导读</p><h1 class="page">手册和地图</h1><p class="sub">学会学习-指导手册.md 告诉你按眼前的问题选入口。学会学习-方法地图.md 把各书放回同一条学习过程，而不是并列的技巧清单。</p>'+
+    oldFig('学会学习-总览心智图.svg','总览心智图：用途、内容、方法和反馈是一条线。')+
+    oldFig('学习教学-三个循环.svg','三次不同尺度：一次小学习、一个主题、一次综合检验，不要混成一件事。')+
+    '<div class="card pad"><h2>可以这样用</h2><ul class="steps"><li>不知道学什么：先做一次很小的方向试做，而不是先买齐课。</li><li>任务明确但不会拆：写用途、终点任务、范围和怎样验收。</li><li>学过不会用：留下原答，再找具体缺口。</li><li>知道要做却开始不了：把第一步写成动作、对象和做到哪里。</li></ul><p class="small">这些是整理者的教学安排。打卡或读完，都不等于已经学会。</p></div>';
+}
+function viewTerms(){
+  var rows=[
+    ['后设学习','开始前分清为何学、学什么、怎样学。研究是为了开工，不是代替开工。','超速学习-阅读笔记.md'],
+    ['直接练习','练习里要包含真正使用时的判断和操作。','超速学习-阅读笔记.md'],
+    ['提取','合上材料还能不能想起或做出来。熟悉感不算会。','超速学习-阅读笔记.md'],
+    ['永久笔记','一条能独立讨论的主张，并说明它和旧想法的关系。','卡片笔记写作法-阅读笔记.md'],
+    ['观察思考者','先看见「我正在这样想」，再回到题目。不是要求停止思考。','共同术语表.md'],
+    ['自动思维','某个情境里冒出来的话。要和事实、情绪、后来的行动分开。','认知行为疗法原著第三版-阅读笔记.md'],
+    ['心流','一组体验特征。不能拿来当学会的证书。','心流-阅读笔记.md'],
+    ['两分钟版本','把开始缩小到做得到的开头。它是起点，不是成绩上限。','原子习惯-阅读笔记.md']
+  ];
+  return '<p class="eyebrow">共同术语表</p><h1 class="page">术语速查</h1><p class="sub">下面是用我们自己的话缩短的用法。边界以共同术语表.md 为准，不同书里的同一个词不要自动当成一回事。</p>'+
+    oldFig('共同语言与实践.svg','术语要能回到出处，再决定能不能用到眼前这件事。')+
+    rows.map(function(r){return '<article class="card pad"><h2>'+esc(r[0])+'</h2><p>'+esc(r[1])+'</p><p class="small">出处：'+esc(r[2])+'</p></article>'}).join('');
+}
+function viewList(kind){
+  var title=kind==='tool'?'工具类':'知识类';
+  var sub=kind==='tool'?'何时用、步骤、容易走偏的地方，以及可以填写的记录。':'核心看法和问题。可以写下你的答案，不改写成每日动作。';
+  var html='<p class="eyebrow">'+title+'</p><h1 class="page">'+title+'</h1><p class="sub">'+sub+'</p>';
+  BOOKS.filter(function(b){return b.kind===kind}).forEach(function(b){
+    html+='<a class="card pad" style="display:block;text-decoration:none;color:inherit" href="'+href('book/'+b.id)+'"><span class="chip">'+(b.kind==='tool'?'工具':'知识')+'</span><h2>'+esc(b.title)+'</h2><p class="small">'+esc(b.file)+'</p></a>';
+  });
+  return html;
+}
+function viewBook(id){
+  var b=bookBy(id); if(!b)return viewHome();
+  var html='<p class="eyebrow">'+(b.kind==='tool'?'工具类':'知识类')+' · '+esc(b.file)+'</p><h1 class="page">'+esc(b.title)+'</h1>';
+  if(b.lead)html+='<p class="sub">'+esc(b.lead)+'</p>';
+  else if(b.ideas)html+='<p class="sub">'+esc(b.ideas[0])+'</p>';
+  (b.figs||[]).forEach(function(f){html+=figure(DIAG[f[0]],'',f[1])});
+  if(FILEFIG[b.id])html+=oldFig(FILEFIG[b.id], FIGCAP[b.id]||'配套图。');
+  if(b.kind==='tool'){
+    html+='<div class="card pad"><h2>何时用</h2><p>'+esc(b.when)+'</p><h2>步骤</h2><ol class="steps">'+b.steps.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ol><h2>容易走偏</h2><ul class="check">'+b.mistakes.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ul></div>';
+    if(b.id==='ultra')html+='<p><a class="btn primary" href="'+href('ultra')+'">用这些原则开一个项目</a></p>';
+    if(b.tool==='fy')html+=toolFy();
+    if(b.tool==='card')html+=toolCard();
+    if(b.tool==='th')html+=toolTh();
+  }else{
+    html+='<div class="card pad"><h2>可以带着走的看法</h2><ul class="check">'+b.ideas.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ul></div>';
+    b.prompts.forEach(function(p){
+      var a=answerOf(b.id+'|'+p.id);
+      html+='<div class="card pad"><h2>想一想</h2><p>'+esc(p.q)+'</p><div class="field"><label for="p_'+p.id+'">你的答案，可留空</label><textarea id="p_'+p.id+'" data-ans="'+b.id+'|'+p.id+'">'+esc(a?a.text:'')+'</textarea></div></div>';
+    });
+  }
+  return html;
+}
+function toolFy(){
+  var d=state.knowledge.draft.fy||{};
+  return '<div class="card pad"><h2>写一段解释</h2><p class="small">卡壳可以是想不起、没理解、说不顺，或还没做过。</p>'+
+    fld('fy','topic','在解释什么',d.topic)+fld('fy','explain','我的解释',d.explain,1)+fld('fy','stuck','卡在哪里',d.stuck,1)+fld('fy','next','下次回查哪里',d.next)+
+    '<button class="btn primary" data-act="savefy">保存这段解释</button>'+listRec('feynman',function(x){return '<b>'+esc(x.topic||'未写题目')+'</b> · '+esc(x.day||'')+'<p>'+esc(x.explain||'')+'</p>'+(x.stuck?'<p>卡壳：'+esc(x.stuck)+'</p>':'')})+'</div>';
+}
+function toolCard(){
+  var d=state.knowledge.draft.card||{};
+  return '<div class="card pad"><h2>今天一张卡片</h2>'+fld('card','claim','主张',d.claim,1)+fld('card','rel','和旧想法的关系',d.rel)+fld('card','source','出处',d.source)+
+    '<button class="btn primary" data-act="savecard">保存这张卡片</button>'+listRec('cards',function(x){return '<p>'+esc(x.claim)+'</p>'+(x.rel?'<p>关系：'+esc(x.rel)+'</p>':'')})+'</div>';
+}
+function toolTh(){
+  var d=state.knowledge.draft.th||{};
+  return '<div class="card pad"><h2>四栏记录</h2><p class="small">自助记录，不是诊断。不知道就留空。</p>'+
+    fld('th','situation','情境',d.situation,1)+fld('th','thought','想法',d.thought,1)+fld('th','feeling','情绪或身体',d.feeling,1)+fld('th','response','接着做了什么',d.response,1)+
+    '<button class="btn primary" data-act="saveth">保存这条记录</button>'+listRec('thoughts',function(x){return '<p>情境：'+esc(x.situation||'')+'</p><p>想法：'+esc(x.thought||'')+'</p><p>反应：'+esc(x.response||x.feeling||'')+'</p>'})+'</div>';
+}
+function fld(g,f,label,val,area){
+  var id='d_'+g+'_'+f;
+  var el=area?'<textarea id="'+id+'" data-draft="'+g+'.'+f+'">'+esc(val||'')+'</textarea>':'<input id="'+id+'" data-draft="'+g+'.'+f+'" value="'+esc(val||'')+'">';
+  return '<div class="field"><label for="'+id+'">'+label+'</label>'+el+'</div>';
+}
+function listRec(kind,fmt){
+  var arr=(state.knowledge[kind]||[]).filter(function(x){return !x.deletedAt});
+  if(!arr.length)return '';
+  return arr.slice(0,8).map(function(x){return '<div class="rec">'+fmt(x)+'</div>'}).join('');
+}
+function viewUltra(){
+  var ps=(state.knowledge.projects||[]).filter(function(p){return !p.deletedAt});
+  var html='<p class="eyebrow">超速学习</p><h1 class="page">学习项目</h1><p class="sub">一个项目对应一项你想获得的能力。原则来自超速学习-阅读笔记.md，步骤是整理者按笔记改写的用法。</p>'+figure(DIAG.nine,'','先看九条原则的位置，再进入下面的项目。');
+  html+='<div class="card pad"><h2>新建</h2><div class="field"><label for="pn">项目名称</label><input id="pn" placeholder="例如：能向同事解释缓存何时失效"></div><div class="field"><label for="pw">为什么学</label><input id="pw" placeholder="解决什么实际问题，或想探索什么"></div><button class="btn primary" data-act="newproj">建立项目</button></div>';
+  ps.forEach(function(p){html+='<a class="card pad" style="display:block;text-decoration:none;color:inherit" href="'+href('project/'+p.id)+'"><h2>'+esc(p.name)+'</h2><p class="small">'+esc(p.why||'')+'</p></a>'});
+  if(!ps.length)html+='<p class="small">还没有项目。</p>';
+  return html;
+}
+function projBy(id){return (state.knowledge.projects||[]).filter(function(p){return p.id===id})[0]}
+function viewProject(id){
+  var p=projBy(id); if(!p||p.deletedAt)return viewUltra();
+  var due=(p.quizzes||[]).filter(function(q){return !q.deletedAt&&q.due&&q.due<=today()});
+  var html='<p class="eyebrow">学习项目</p><h1 class="page">'+esc(p.name)+'</h1><p class="sub">'+esc(p.why||'')+'</p>'+figure(DIAG.flow,'','流程可以往回走。地图不够时，先补地图再练。');
+  html+=figure(DIAG.meta,'','元学习先分开三类内容。约一成时间用来看路径和资源；资料不再改变下一步，就开始做。这个比例是笔记里的经验法则，不是配额。');
+  html+='<div class="card pad"><h2>元学习</h2>'+pf(p,'concepts','概念：要能解释为什么')+pf(p,'facts','事实：需要记住的')+pf(p,'procedures','程序：要亲手做的')+pf(p,'resources','基准资源')+pf(p,'emphasize','按用途强调什么')+pf(p,'exclude','这次先不学什么')+'</div>';
+  html+='<div class="card pad"><h2>专注</h2>'+pf(p,'focusNote','这次怎样开始，以及怎样减少分心')+'<p class="small">无法开始、开始后走神、专注方式和任务不配，是三件不同的事。</p></div>';
+  html+='<div class="card pad"><h2>直接实践</h2>'+addList(p,'tasks','任务','text','例如：不看笔记，解释一次真实失效')+'</div>';
+  html+='<div class="card pad"><h2>操练弱点</h2>'+addList(p,'drills','弱点','weakness','卡在哪一步')+'</div>';
+  html+='<div class="card pad"><h2>检索练习</h2>';
+  if(due.length)html+='<p class="due">今天可复习 '+due.length+' 题</p>';
+  html+='<div class="field"><label for="qq">题目</label><input id="qq"></div><div class="field"><label for="qa">答案（先自己写，再保存）</label><textarea id="qa"></textarea></div><button class="btn" data-act="addquiz" data-id="'+p.id+'">加入题库</button>';
+  (p.quizzes||[]).filter(function(q){return !q.deletedAt}).forEach(function(q){
+    html+='<div class="rec"><b>'+esc(q.q)+'</b><p class="small">到期 '+esc(q.due||'今天')+'</p><p data-a="'+q.id+'" hidden>'+esc(q.a||'')+'</p><div class="row"><button class="btn" data-reveal="'+q.id+'">看答案</button><button class="btn" data-grade="3" data-q="'+q.id+'" data-id="'+p.id+'">记得</button><button class="btn" data-grade="1" data-q="'+q.id+'" data-id="'+p.id+'">模糊</button><button class="btn" data-grade="0" data-q="'+q.id+'" data-id="'+p.id+'">忘了</button></div></div>';
+  });
+  html+='</div>';
+  html+='<div class="card pad"><h2>反馈</h2><div class="field"><label for="fb">这次的具体错误或结果</label><input id="fb"></div><button class="btn" data-act="addfb" data-id="'+p.id+'">记下</button>'+(p.feedback||[]).filter(function(f){return !f.deletedAt}).map(function(f){return '<div class="rec">'+esc(f.what)+'</div>'}).join('')+'</div>';
+  html+='<div class="card pad"><h2>保持</h2>'+pf(p,'retain','哪些值得隔一段时间再测，哪些可以以后重学')+'</div>';
+  html+='<div class="card pad"><h2>直觉</h2>'+pf(p,'intuition','不看原句，能否说明为什么、举一个例子、指出不适用的情况')+'</div>';
+  html+='<div class="card pad"><h2>实验</h2>'+pf(p,'experiment','比较过的做法、结果，以及留下哪一种')+'</div>';
+  html+=oldFig('超速学习-学习循环.svg','同一条循环的另一张图：直接做、看反馈、操练，再回到整个任务。');
+  return html;
+}
+function pf(p,key,label){return '<div class="field"><label>'+label+'</label><textarea data-pf="'+key+'" data-id="'+p.id+'">'+esc(p[key]||'')+'</textarea></div>'}
+function addList(p,key,name,field,ph){
+  var rows=(p[key]||[]).filter(function(r){return !r.deletedAt}).map(function(r){return '<div class="rec">'+esc(r[field]||r.text||'')+'</div>'}).join('');
+  return '<div class="field"><label for="add_'+key+'">'+name+'</label><input id="add_'+key+'" placeholder="'+esc(ph)+'"></div><button class="btn" data-add="'+key+'" data-id="'+p.id+'">添加</button>'+rows;
+}
+
+function render(){
+  parse();
+  paintNav();
+  var html;
+  if(route==='home')html=viewHome();
+  else if(route==='guide')html=viewGuide();
+  else if(route==='terms')html=viewTerms();
+  else if(route==='tools')html=viewList('tool');
+  else if(route==='ideas')html=viewList('idea');
+  else if(route==='ultra')html=viewUltra();
+  else if(route==='book')html=viewBook(arg);
+  else if(route==='project')html=viewProject(arg);
+  else html=viewHome();
+  $('#main').innerHTML=html;
+  var cur=route==='book'?(bookBy(arg)&&bookBy(arg).kind==='tool'?'tools':bookBy(arg)&&bookBy(arg).kind==='idea'?'ideas':'home'):(route==='project'?'ultra':route);
+  Array.prototype.forEach.call(document.querySelectorAll('#tabbar button'),function(b){if(b.getAttribute('data-go')===cur)b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current')});
+}
+document.addEventListener('click',function(e){
+  var z=e.target.closest('[data-zoom]');
+  if(z){var body=z.querySelector('.figbody'); $('#zoomsheet').innerHTML=body?body.innerHTML:''; $('#zoom').classList.add('open'); return}
+  if(e.target.id==='zoom')$('#zoom').classList.remove('open');
+  var g=e.target.closest('[data-go]'); if(g){go(g.getAttribute('data-go'));return}
+  var b=e.target.closest('button'); if(!b)return;
+  var act=b.dataset.act, now=nowISO();
+  if(act==='newproj'){
+    var name=($('#pn').value||'').trim(); if(!name)return;
+    var p={id:uid(),name:name,why:($('#pw').value||'').trim(),updatedAt:now,deletedAt:null,tasks:[],drills:[],quizzes:[],feedback:[]};
+    state.knowledge.projects.unshift(p); save(); go('project/'+p.id); return;
+  }
+  if(act==='savefy'||act==='savecard'||act==='saveth'){saveTool(act);return}
+  if(b.dataset.add){
+    var p=projBy(b.dataset.id), key=b.dataset.add, input=$('#add_'+key);
+    var text=(input&&input.value||'').trim(); if(!text||!p)return;
+    if(!p[key])p[key]=[];
+    var rec={id:uid(),updatedAt:now,deletedAt:null}; rec[key==='drills'?'weakness':'text']=text; p[key].push(rec); p.updatedAt=now; save(); render(); return;
+  }
+  if(act==='addquiz'){
+    var p2=projBy(b.dataset.id); if(!p2)return;
+    var q=($('#qq').value||'').trim(); if(!q)return;
+    if(!p2.quizzes)p2.quizzes=[];
+    p2.quizzes.push({id:uid(),q:q,a:($('#qa').value||'').trim(),due:today(),step:1,updatedAt:now,deletedAt:null});
+    p2.updatedAt=now; save(); render(); return;
+  }
+  if(act==='addfb'){
+    var p3=projBy(b.dataset.id), t=($('#fb').value||'').trim(); if(!p3||!t)return;
+    if(!p3.feedback)p3.feedback=[];
+    p3.feedback.push({id:uid(),what:t,updatedAt:now,deletedAt:null}); p3.updatedAt=now; save(); render(); return;
+  }
+  if(b.dataset.reveal){var n=document.querySelector('[data-a="'+b.dataset.reveal+'"]'); if(n)n.hidden=!n.hidden; return}
+  if(b.dataset.grade!=null){
+    var p4=projBy(b.dataset.id), quiz=(p4.quizzes||[]).filter(function(q){return q.id===b.dataset.q})[0];
+    if(!quiz)return;
+    var g=+b.dataset.grade; quiz.step=g===3?Math.min(30,(quiz.step||1)*2):1;
+    quiz.due=addDays(today(), g===3?quiz.step:(g===1?2:1));
+    quiz.updatedAt=now; p4.updatedAt=now; save(); render();
+  }
+});
+function saveTool(act){
+  var now=nowISO();
+  if(act==='savefy'){var d=state.knowledge.draft.fy||{}; if(!(d.explain||d.stuck))return; state.knowledge.feynman.unshift({id:uid(),day:today(),topic:d.topic||'',explain:d.explain||'',stuck:d.stuck||'',next:d.next||'',updatedAt:now,deletedAt:null}); state.knowledge.draft.fy={};}
+  if(act==='savecard'){var c=state.knowledge.draft.card||{}; if(!c.claim)return; state.knowledge.cards.unshift({id:uid(),day:today(),claim:c.claim,rel:c.rel||'',source:c.source||'',updatedAt:now,deletedAt:null}); state.knowledge.draft.card={};}
+  if(act==='saveth'){var t=state.knowledge.draft.th||{}; if(!(t.situation||t.thought||t.feeling||t.response))return; state.knowledge.thoughts.unshift({id:uid(),day:today(),situation:t.situation||'',thought:t.thought||'',feeling:t.feeling||'',response:t.response||'',updatedAt:now,deletedAt:null}); state.knowledge.draft.th={};}
+  save(); render();
+}
+document.addEventListener('input',function(e){
+  var el=e.target;
+  if(el.dataset.draft){var p=el.dataset.draft.split('.'); if(!state.knowledge.draft[p[0]])state.knowledge.draft[p[0]]={}; state.knowledge.draft[p[0]][p[1]]=el.value; save(); return}
+  if(el.dataset.ans){var id=el.dataset.ans.split('|'); setAnswer(id[0],id[1],el.value); return}
+  if(el.dataset.pf){var pr=projBy(el.dataset.id); if(!pr)return; pr[el.dataset.pf]=el.value; pr.updatedAt=nowISO(); save()}
+});
+window.addEventListener('hashchange',render);
+
+var syncMeta={}; try{syncMeta=JSON.parse(localStorage.getItem(SYNC_KEY)||'null')||{}}catch(e){syncMeta={}}
+var syncTimer=null, syncing=false;
+function saveSync(){try{localStorage.setItem(SYNC_KEY,JSON.stringify(syncMeta))}catch(e){}}
+function scheduleSync(){if(!syncMeta.token)return; syncMeta.dirty=true; saveSync(); if(navigator.onLine===false)return; clearTimeout(syncTimer); syncTimer=setTimeout(pushNow,10000)}
+function gh(path,opt){opt=opt||{}; var h={'Accept':'application/vnd.github+json','Authorization':'Bearer '+syncMeta.token,'X-GitHub-Api-Version':'2022-11-28'}; if(opt.body)h['Content-Type']='application/json'; return fetch('https://api.github.com'+path,{method:opt.method||'GET',headers:h,body:opt.body?JSON.stringify(opt.body):undefined})}
+function repoPath(){var s=String(syncMeta.repo||'').trim().split('/'); if(s.length<2)return null; return '/repos/'+encodeURIComponent(s[0])+'/'+encodeURIComponent(s[1])+'/contents/habitbook.json'}
+function b64enc(str){return btoa(unescape(encodeURIComponent(str)))}
+function b64dec(str){return decodeURIComponent(escape(atob(String(str||'').replace(/\s/g,''))))}
+function applyMerged(merged){
+  var prev=state;
+  state=HabitDoc.fromDoc(merged);
+  state.settings=prev.settings||{};
+  if(!state.knowledge.draft)state.knowledge.draft=prev.knowledge&&prev.knowledge.draft||{};
+  state.shelf.cards=state.knowledge.cards; state.shelf.feynman=state.knowledge.feynman; state.shelf.thoughts=state.knowledge.thoughts;
+  try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}
+  render();
+}
+function pullMerge(){
+  var path=repoPath(); if(!path)return Promise.resolve(null);
+  return gh(path).then(function(res){
+    if(res.status===404)return {remote:null, merged:HabitDoc.toDoc(state)};
+    if(!res.ok)return null;
+    return res.json().then(function(data){
+      syncMeta.sha=data.sha||'';
+      var remote=JSON.parse(b64dec(data.content||''));
+      var merged=HabitDoc.mergeDocs(HabitDoc.toDoc(state), remote);
+      if(JSON.stringify(merged)!==JSON.stringify(HabitDoc.toDoc(state)))applyMerged(merged);
+      return {remote:remote, merged:merged};
+    });
+  });
+}
+function putDoc(path,n){
+  var body={message:'知识区同步', content:b64enc(JSON.stringify(HabitDoc.toDoc(state),null,2))};
+  if(syncMeta.sha)body.sha=syncMeta.sha;
+  return gh(path,{method:'PUT',body:body}).then(function(res){
+    if((res.status===409||res.status===422)&&n<4)return pullMerge().then(function(){return putDoc(path,n+1)});
+    if(!res.ok)return;
+    return res.json().then(function(data){syncMeta.sha=(data.content&&data.content.sha)||syncMeta.sha; syncMeta.dirty=false; syncMeta.lastOk=nowISO(); saveSync()});
+  });
+}
+function pushNow(){
+  if(!syncMeta.token||navigator.onLine===false||syncing)return;
+  var path=repoPath(); if(!path)return;
+  syncing=true;
+  putDoc(path,0).catch(function(){}).then(function(){syncing=false});
+}
+function startup(){if(!syncMeta.token||navigator.onLine===false)return; pullMerge().then(function(pack){if(pack&&(pack.remote==null||JSON.stringify(pack.merged)!==JSON.stringify(pack.remote)))pushNow()}).catch(function(){})}
+window.addEventListener('online',function(){if(syncMeta.dirty)pushNow()});
+render(); startup();
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){
+  window.addEventListener('load',function(){navigator.serviceWorker.register('../sw.js').catch(function(){})});
+}
+})();
+</script>
+</body>
+</html>

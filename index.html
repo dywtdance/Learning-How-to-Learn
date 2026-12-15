@@ -154,7 +154,7 @@ h1.page{font-size:clamp(28px,6.4vw,40px);line-height:1.2;margin:0 0 6px;font-wei
 .field{margin:0 0 14px}
 .field label,.lbl{display:block;font-size:14px;color:var(--ink2);margin:0 0 6px;font-weight:600}
 .field .hint{display:block;font-weight:400;color:var(--muted);font-size:12.5px;margin-top:1px}
-input[type=text],input[type=date],textarea,select{width:100%;min-height:46px;border:1px solid var(--line2);border-radius:12px;background:#fff;padding:10px 12px;font-size:16px;color:var(--ink)}
+input[type=text],input[type=password],input[type=date],textarea,select{width:100%;min-height:46px;border:1px solid var(--line2);border-radius:12px;background:#fff;padding:10px 12px;font-size:16px;color:var(--ink)}
 textarea{min-height:84px;resize:vertical;line-height:1.55}
 input::placeholder,textarea::placeholder{color:#8a827a}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -240,7 +240,7 @@ input::placeholder,textarea::placeholder{color:#8a827a}
 .mrow.head i{background:transparent;font-size:9px;color:var(--muted);font-style:normal;text-align:center;line-height:1}
 
 /* settings */
-.list-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:56px;padding:10px 14px;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:left;font-size:15.5px}
+.list-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:56px;padding:10px 14px;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:left;font-size:15.5px;text-decoration:none;color:inherit}
 .list-btn:last-child{border-bottom:0}
 .list-btn small{display:block;color:var(--muted);font-size:12.5px}
 .list-btn .arr{color:var(--muted)}
@@ -299,7 +299,8 @@ footer.site{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:1
 .hops button small{color:var(--muted);font-size:12.5px}
 
 /* bottom nav */
-.tabbar{position:fixed;left:6px;right:6px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:30;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;padding:4px;border-radius:22px;background:rgba(255,253,249,.78);backdrop-filter:saturate(1.5) blur(20px);-webkit-backdrop-filter:saturate(1.5) blur(20px);border:1px solid rgba(255,255,255,.8);box-shadow:0 10px 30px -10px rgba(60,45,25,.28),inset 0 1px 0 rgba(255,255,255,.9)}
+.knowlink{color:var(--accent-d);font-size:13px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 6px;font-weight:600}
+.tabbar{position:fixed;left:6px;right:6px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:30;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;padding:4px;border-radius:22px;background:rgba(255,253,249,.78);backdrop-filter:saturate(1.5) blur(20px);-webkit-backdrop-filter:saturate(1.5) blur(20px);border:1px solid rgba(255,255,255,.8);box-shadow:0 10px 30px -10px rgba(60,45,25,.28),inset 0 1px 0 rgba(255,255,255,.9)}
 .tabbar button{border:0;background:transparent;min-height:50px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--muted);font-size:10.5px;padding:4px 0;line-height:1.15}
 .tabbar button span{white-space:nowrap}
 .tabbar button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -331,6 +332,7 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:18px 0}
 <header class="top">
   <div class="top-in">
     <div class="brand"><img src="icon-192.png" alt=""><b>习惯本</b><span>· 学会学习</span></div>
+    <a class="knowlink" href="knowledge/">知识</a>
     <span id="syncpill" class="syncpill" role="status"></span>
     <nav class="topnav" aria-label="主导航" id="topnav"></nav>
     <button class="gear" id="gear" aria-label="设置与数据"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
@@ -339,12 +341,13 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:18px 0}
 
 <main id="main" tabindex="-1"></main>
 
-<footer class="site">基于 James Clear《原子习惯》及其 Workbook 的练习结构整理，个人学习用途。精力盘点和书架做法是我们自己的中文表述。<br>记录默认只在这台设备。设置里打开云同步后，会写到你自己的私有仓库。</footer>
+<footer class="site">基于 James Clear《原子习惯》及其 Workbook 的练习结构整理，个人学习用途。精力盘点和知识区图解是我们自己的中文表述。<br>记录默认只在这台设备。设置里打开云同步后，会写到你自己的私有仓库。</footer>
 
 <nav class="tabbar" id="tabbar" aria-label="主导航"></nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
 <noscript><p style="padding:20px">这个习惯本需要开启 JavaScript 才能记录。</p></noscript>
+<script src="doc.js"></script>
 <script>
 (function(){
 'use strict';
@@ -367,7 +370,7 @@ var WD=['一','二','三','四','五','六','日'];
 function fmtDate(s){var d=parseYmd(s);return (d.getMonth()+1)+'月'+d.getDate()+'日 · 周'+WD[dow(s)]}
 
 /* ---------- state ---------- */
-function defaults(){return {app:APP,version:1,habits:[],logs:{},scorecards:[],reviews:{},identity:{statement:'',items:[],statementAt:'',itemRecs:[]},settings:{},energy:{weeks:{}},shelf:{cards:[],feynman:[],thoughts:[],draft:{}}};}
+function defaults(){return {app:APP,version:1,habits:[],logs:{},scorecards:[],reviews:{},identity:{statement:'',items:[],statementAt:'',itemRecs:[]},settings:{},energy:{weeks:{}},shelf:{cards:[],feynman:[],thoughts:[],draft:{}},knowledge:{cards:[],feynman:[],thoughts:[],projects:[],answers:[],draft:{}}};}
 var didMigrate=false;
 var state=load();
 if(didMigrate){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
@@ -399,7 +402,25 @@ function normalize(o){
   if(o.settings&&typeof o.settings==='object')d.settings=o.settings;
   d.energy=normEnergy(o.energy);
   d.shelf=normShelf(o.shelf);
+  d.knowledge=normKnowledge(o.knowledge, d.shelf);
+  d.shelf.cards=d.knowledge.cards;
+  d.shelf.feynman=d.knowledge.feynman;
+  d.shelf.thoughts=d.knowledge.thoughts;
   return d;
+}
+function normKnowledge(k, shelf){
+  k=k&&typeof k==='object'?k:{};
+  function list(a){return Array.isArray(a)?a.filter(function(x){return x&&x.id;}):[];}
+  var out={cards:list(k.cards), feynman:list(k.feynman), thoughts:list(k.thoughts), projects:list(k.projects), answers:list(k.answers), draft:(k.draft&&typeof k.draft==='object')?k.draft:{}};
+  function take(dest, src){
+    var ids={}; dest.forEach(function(r){ids[r.id]=1;});
+    (src||[]).forEach(function(r){if(r&&r.id&&!ids[r.id]){dest.push(r); ids[r.id]=1; didMigrate=true;}});
+  }
+  shelf=shelf||{};
+  take(out.cards, shelf.cards);
+  take(out.feynman, shelf.feynman);
+  take(out.thoughts, shelf.thoughts);
+  return out;
 }
 function normEnergy(e){
   var out={weeks:{}};
@@ -571,8 +592,7 @@ var TABS=[
  {id:'score',label:'计分卡',icon:'<svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h1M4 12h1M4 18h1"/></svg>'},
  {id:'review',label:'复盘',icon:'<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>'},
  {id:'identity',label:'身份',icon:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"/></svg>'},
- {id:'energy',label:'精力',icon:'<svg viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7z"/></svg>'},
- {id:'shelf',label:'书架',icon:'<svg viewBox="0 0 24 24"><path d="M5 4.5h4.2v15H5zM14.8 4.5H19v15h-4.2z"/><path d="M4 19.5h16"/></svg>'}
+ {id:'energy',label:'精力',icon:'<svg viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7z"/></svg>'}
 ];
 var route='today';
 function renderNav(){
@@ -582,7 +602,7 @@ function renderNav(){
 document.addEventListener('click',function(e){
   var g=e.target.closest('[data-go]'); if(g){go(g.getAttribute('data-go'));}
 });
-function go(r){route=r;if(location.hash!=='#'+r)history.replaceState(null,'','#'+r);render();window.scrollTo(0,0)}
+function go(r){if(r==='shelf'){location.href='knowledge/';return;}route=r;if(location.hash!=='#'+r)history.replaceState(null,'','#'+r);render();window.scrollTo(0,0)}
 window.addEventListener('hashchange',function(){var r=location.hash.slice(1);if(r&&r!==route){route=r;render();}});
 $('#gear').addEventListener('click',function(){go('settings')});
 
@@ -1026,166 +1046,9 @@ function stampShelf(now){
   });
 }
 
-function toDoc(st){
-  var doc={schemaVersion:1, app:'habitbook', habits:[], logs:[], scorecards:[], reviews:[], identity:{statement:'', statementAt:'', items:[]}, energyCells:[], energyAlloc:[], shelf:{cards:[], feynman:[], thoughts:[]}};
-  (st.habits||[]).forEach(function(h){var o=cloneState(h); o.updatedAt=o.updatedAt||''; o.deletedAt=o.deletedAt||null; doc.habits.push(o);});
-  Object.keys(st.logs||{}).sort().forEach(function(day){
-    Object.keys(st.logs[day]||{}).sort().forEach(function(hid){
-      var v=st.logs[day][hid]; if(!v)return;
-      var status=typeof v==='string'?v:(v.deletedAt?'':(v.status||''));
-      var deletedAt=typeof v==='string'?null:(v.deletedAt||null);
-      var updatedAt=typeof v==='string'?(day+'T12:00:00.000Z'):(v.updatedAt||'');
-      if(!status&&!deletedAt)return;
-      doc.logs.push({id:day+'|'+hid, day:day, habitId:hid, status:status, updatedAt:updatedAt, deletedAt:deletedAt});
-    });
-  });
-  (st.scorecards||[]).forEach(function(sc){doc.scorecards.push(cloneState(sc));});
-  Object.keys(st.reviews||{}).sort().forEach(function(wk){
-    var rv=st.reviews[wk]; if(!rv)return;
-    var has=rv.deletedAt||rv.diag;
-    Object.keys(rv.answers||{}).forEach(function(k){if(rv.answers[k])has=1;});
-    if(!has)return;
-    doc.reviews.push({id:wk, week:wk, answers:rv.answers||{}, answerAt:rv.answerAt||{}, diag:rv.diag||'', diagAt:rv.diagAt||'', updated:rv.updated||'', updatedAt:rv.updatedAt||'', deletedAt:rv.deletedAt||null});
-  });
-  var idn=st.identity||{};
-  doc.identity={statement:idn.statement||'', statementAt:idn.statementAt||'', items:(idn.itemRecs||[]).map(function(r){return {id:r.id, text:r.text, updatedAt:r.updatedAt||'', deletedAt:r.deletedAt||null};})};
-  var weeks=(st.energy&&st.energy.weeks)||{};
-  Object.keys(weeks).sort().forEach(function(wk){
-    var w=weeks[wk];
-    Object.keys(w.cells||{}).sort().forEach(function(k){
-      var c=w.cells[k]; if(!c)return;
-      if(!c.e&&!c.w&&!c.deletedAt)return;
-      doc.energyCells.push({id:wk+'|'+k, week:wk, slot:k, w:c.w||'', e:c.e||'', updatedAt:c.updatedAt||'', deletedAt:c.deletedAt||null});
-    });
-    var a=w.alloc||{}, at=a.at||{};
-    ['main','occupy','wantBest','wantRest'].forEach(function(f){
-      if((a[f]||'')===''&&!at[f])return;
-      doc.energyAlloc.push({id:wk+'|'+f, week:wk, field:f, text:a[f]||'', updatedAt:at[f]||''});
-    });
-  });
-  ['cards','feynman','thoughts'].forEach(function(kind){
-    ((st.shelf&&st.shelf[kind])||[]).forEach(function(r){var o=cloneState(r); o.updatedAt=o.updatedAt||''; o.deletedAt=o.deletedAt||null; doc.shelf[kind].push(o);});
-  });
-  return doc;
-}
-function fromDoc(doc){
-  var st=defaults();
-  st.habits=Array.isArray(doc.habits)?doc.habits.map(function(h){return cloneState(h);}):[];
-  st.logs={};
-  (doc.logs||[]).forEach(function(r){
-    if(!r||!r.day||!r.habitId)return;
-    if(!st.logs[r.day])st.logs[r.day]={};
-    st.logs[r.day][r.habitId]={status:r.deletedAt?'':(r.status||''), updatedAt:r.updatedAt||'', deletedAt:r.deletedAt||null};
-  });
-  st.scorecards=Array.isArray(doc.scorecards)?doc.scorecards.map(cloneState):[];
-  st.reviews={};
-  (doc.reviews||[]).forEach(function(rv){
-    var wk=rv.week||rv.id; if(!wk)return;
-    st.reviews[wk]={answers:rv.answers||{}, answerAt:rv.answerAt||{}, diag:rv.diag||'', diagAt:rv.diagAt||'', updated:rv.updated||'', updatedAt:rv.updatedAt||'', deletedAt:rv.deletedAt||null};
-  });
-  var idn=doc.identity||{};
-  st.identity.statement=idn.statement||'';
-  st.identity.statementAt=idn.statementAt||'';
-  st.identity.itemRecs=Array.isArray(idn.items)?idn.items.map(function(r){return {id:String(r.id||stableId('item',r.text||'')), text:String(r.text||''), updatedAt:r.updatedAt||'', deletedAt:r.deletedAt||null};}):[];
-  st.identity.items=st.identity.itemRecs.filter(function(r){return !r.deletedAt&&r.text;}).map(function(r){return r.text;});
-  st.energy={weeks:{}};
-  (doc.energyCells||[]).forEach(function(c){
-    if(!c.week||!c.slot)return;
-    if(!st.energy.weeks[c.week])st.energy.weeks[c.week]={cells:{},alloc:{main:'',occupy:'',wantBest:'',wantRest:'',at:{}}};
-    st.energy.weeks[c.week].cells[c.slot]={w:c.w||'', e:c.e||'', updatedAt:c.updatedAt||'', deletedAt:c.deletedAt||null};
-  });
-  (doc.energyAlloc||[]).forEach(function(a){
-    if(!a.week||!a.field)return;
-    if(!st.energy.weeks[a.week])st.energy.weeks[a.week]={cells:{},alloc:{main:'',occupy:'',wantBest:'',wantRest:'',at:{}}};
-    var w=st.energy.weeks[a.week];
-    if(!w.alloc.at)w.alloc.at={};
-    w.alloc[a.field]=a.text||'';
-    w.alloc.at[a.field]=a.updatedAt||'';
-  });
-  st.shelf.cards=(doc.shelf&&doc.shelf.cards||[]).map(cloneState);
-  st.shelf.feynman=(doc.shelf&&doc.shelf.feynman||[]).map(cloneState);
-  st.shelf.thoughts=(doc.shelf&&doc.shelf.thoughts||[]).map(cloneState);
-  return st;
-}
-function timeOf(r){return (r&&(r.updatedAt||r.deletedAt))||'';}
-function prefer(a,b){
-  if(!a)return b?cloneState(b):b;
-  if(!b)return cloneState(a);
-  var ta=timeOf(a), tb=timeOf(b);
-  if(ta>tb)return cloneState(a);
-  if(tb>ta)return cloneState(b);
-  if(!!a.deletedAt!==!!b.deletedAt)return cloneState(a.deletedAt?a:b);
-  return JSON.stringify(a)>=JSON.stringify(b)?cloneState(a):cloneState(b);
-}
-function mergeList(a,b){
-  var map={};
-  (a||[]).forEach(function(r){if(r&&r.id)map[r.id]=r;});
-  (b||[]).forEach(function(r){if(!r||!r.id)return; map[r.id]=map[r.id]?prefer(map[r.id], r):r;});
-  return Object.keys(map).map(function(k){return prefer(map[k], null);});
-}
-function mergeScorecards(a,b){
-  var map={};
-  (a||[]).forEach(function(sc){if(sc&&sc.id)map[sc.id]=sc;});
-  (b||[]).forEach(function(sc){
-    if(!sc||!sc.id)return;
-    if(!map[sc.id]){map[sc.id]=sc; return;}
-    var win=prefer(map[sc.id], sc);
-    win.rows=mergeList(map[sc.id].rows, sc.rows);
-    map[sc.id]=win;
-  });
-  return Object.keys(map).map(function(k){return map[k];});
-}
-function mergeReviews(a,b){
-  var out=[], keys={};
-  (a||[]).forEach(function(r){keys[r.id||r.week]=r;});
-  var other={}; (b||[]).forEach(function(r){other[r.id||r.week]=r;});
-  Object.keys(keys).forEach(function(k){if(!other[k])other[k]=null;});
-  Object.keys(other).forEach(function(k){
-    var A=keys[k], B=other[k];
-    if(!A){out.push(cloneState(B)); return;}
-    if(!B){out.push(cloneState(A)); return;}
-    var answers={}, answerAt={};
-    var ak={}; Object.keys(A.answers||{}).concat(Object.keys(B.answers||{})).forEach(function(x){ak[x]=1;});
-    Object.keys(ak).forEach(function(x){
-      var ta=(A.answerAt&&A.answerAt[x])||A.updatedAt||'';
-      var tb=(B.answerAt&&B.answerAt[x])||B.updatedAt||'';
-      if(ta>=tb){if((A.answers||{})[x]!=null){answers[x]=A.answers[x]; answerAt[x]=ta;}}
-      else if((B.answers||{})[x]!=null){answers[x]=B.answers[x]; answerAt[x]=tb;}
-    });
-    var da=A.diagAt||A.updatedAt||'', db=B.diagAt||B.updatedAt||'';
-    var diag=da>=db?(A.diag||''):(B.diag||''), diagAt=da>=db?da:db;
-    var del= (A.deletedAt||'')>(B.deletedAt||'')?(A.deletedAt||''):(B.deletedAt||'');
-    var contentT=[diagAt].concat(Object.keys(answerAt).map(function(x){return answerAt[x]||'';})).sort().pop()||'';
-    out.push({id:k, week:A.week||B.week||k, answers:answers, answerAt:answerAt, diag:diag, diagAt:diagAt, updated:(A.updated||'')>(B.updated||'')?A.updated:B.updated, updatedAt:[contentT, A.updatedAt||'', B.updatedAt||'', del].sort().pop()||'', deletedAt:del&&del>=contentT?del:null});
-  });
-  return out;
-}
-function mergeIdentity(a,b){
-  a=a||{statement:'',statementAt:'',items:[]}; b=b||{statement:'',statementAt:'',items:[]};
-  var statement=(a.statementAt||'')>=(b.statementAt||'')?a.statement:b.statement;
-  var statementAt=(a.statementAt||'')>=(b.statementAt||'')?a.statementAt:b.statementAt;
-  return {statement:statement||'', statementAt:statementAt||'', items:mergeList(a.items, b.items)};
-}
-function mergeDocs(localDoc, remoteDoc){
-  remoteDoc=remoteDoc||{};
-  return {
-    schemaVersion:1,
-    app:'habitbook',
-    habits:mergeList(localDoc.habits, remoteDoc.habits),
-    logs:mergeList(localDoc.logs, remoteDoc.logs),
-    scorecards:mergeScorecards(localDoc.scorecards, remoteDoc.scorecards),
-    reviews:mergeReviews(localDoc.reviews, remoteDoc.reviews),
-    identity:mergeIdentity(localDoc.identity, remoteDoc.identity),
-    energyCells:mergeList(localDoc.energyCells, remoteDoc.energyCells),
-    energyAlloc:mergeList(localDoc.energyAlloc, remoteDoc.energyAlloc),
-    shelf:{
-      cards:mergeList(localDoc.shelf&&localDoc.shelf.cards, remoteDoc.shelf&&remoteDoc.shelf.cards),
-      feynman:mergeList(localDoc.shelf&&localDoc.shelf.feynman, remoteDoc.shelf&&remoteDoc.shelf.feynman),
-      thoughts:mergeList(localDoc.shelf&&localDoc.shelf.thoughts, remoteDoc.shelf&&remoteDoc.shelf.thoughts)
-    }
-  };
-}
-
+function toDoc(st){return HabitDoc.toDoc(st);}
+function fromDoc(doc){return HabitDoc.fromDoc(doc);}
+function mergeDocs(a,b){return HabitDoc.mergeDocs(a,b);}
 var SYNC_KEY='lhtl.habitbook.sync';
 var SYNC_DELAY=10000;
 var syncTimer=null, syncing=false, syncAgain=false;
@@ -1229,9 +1092,11 @@ function contentsPath(){
   return '/repos/'+encodeURIComponent(repo.owner)+'/'+encodeURIComponent(repo.repo)+'/contents/habitbook.json';
 }
 function applyMerged(merged){
-  var drafts=state.shelf&&state.shelf.draft;
+  var keepSettings=state.settings, keepDraft=state.shelf&&state.shelf.draft, keepKDraft=state.knowledge&&state.knowledge.draft;
   state=normalize(fromDoc(merged));
-  if(drafts)state.shelf.draft=drafts;
+  if(keepSettings)state.settings=keepSettings;
+  if(keepDraft)state.shelf.draft=keepDraft;
+  if(keepKDraft)state.knowledge.draft=keepKDraft;
   lastSnap=cloneState(state);
   persist();
   render();
@@ -1346,7 +1211,8 @@ function viewSettings(){
   var archived=state.habits.filter(function(h){return h.archived&&!h.deletedAt});
   var html='<p class="eyebrow">设置与数据</p><h1 class="page">记录在这台设备</h1><p class="sub">默认同现在一样，只存在这台设备。云同步会把记录写到你自己的私有仓库，令牌不会进那个文件，也不会出现在页面明文里。导出仍可作为备份。</p>';
   html+=syncSettingsHtml();
-  html+='<div class="card"><button class="list-btn" data-act="export"><span>导出备份（JSON）<small>含打卡、精力、书架。换设备前先导出</small></span><span class="arr">›</span></button>'+
+  html+='<div class="card"><a class="list-btn" href="knowledge/"><span>知识区<small>学习项目、工具和书的图解。习惯仍留在这里</small></span><span class="arr">›</span></a>'+
+    '<button class="list-btn" data-act="export"><span>导出备份（JSON）<small>含打卡、精力和知识区记录。换设备前先导出</small></span><span class="arr">›</span></button>'+
     '<button class="list-btn" data-act="import"><span>导入备份（JSON）<small>会替换当前记录，导入前会请你确认</small></span><span class="arr">›</span></button>'+
     '<button class="list-btn" data-act="templates"><span>从学习模板添加习惯<small>每天读 10 页 · 每天回顾一张学习卡片 · 每周写一篇学习笔记</small></span><span class="arr">›</span></button>'+
     '<button class="list-btn" data-act="reset"><span style="color:#8a3d2a">清空全部记录<small>删除所有习惯、打卡、计分卡和复盘，无法撤销</small></span><span class="arr">›</span></button></div>'+
@@ -1930,7 +1796,7 @@ function doImport(file){
 }
 
 /* ---------- start ---------- */
-var initRoute=location.hash.slice(1);if(initRoute)route=initRoute;
+var initRoute=location.hash.slice(1);if(initRoute==='shelf'){location.href='knowledge/'}else if(initRoute)route=initRoute;
 render();
 paintSync();
 startupSync();
