@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<meta name="color-scheme" content="light">
+<meta name="description" content="把《原子习惯》的练习变成每天能用的小工具：打卡、习惯设计、计分卡、身份与每周复盘。数据只存在本机。">
+<title>学会学习 · 习惯本</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="习惯本">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+:root{
+--bg:#f6f4ef;--paper:#fffdf9;--card:#ffffff;--ink:#1c1917;--ink2:#46403a;--muted:#625b54;--line:#e7e2d9;--line2:#d9d2c6;
+--accent:#2f6b4f;--accent-d:#245640;--accent-soft:#e4efe7;--accent-mid:#bcd8c6;
+--ochre:#8a581c;--ochre-soft:#f6ecdc;--miss:#a8503a;--miss-soft:#f6e6e0;--min:#7fa88c;
+--r-lg:18px;--r-md:13px;
+--serif:"Noto Serif SC","Noto Serif CJK SC","Source Han Serif SC","Songti SC",STSong,"SimSun",serif;
+--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;
+--ease:cubic-bezier(.22,1,.36,1);
+--shadow:0 1px 2px rgba(60,45,25,.04),0 8px 24px -12px rgba(60,45,25,.14);
+--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background-image:var(--grain);opacity:.5;pointer-events:none;z-index:0}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,.serif{font-family:var(--serif);letter-spacing:.01em}
+:focus-visible{outline:3px solid rgba(47,107,79,.45);outline-offset:2px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:rgba(246,244,239,.72);backdrop-filter:saturate(1.4) blur(18px);-webkit-backdrop-filter:saturate(1.4) blur(18px);border-bottom:1px solid rgba(217,210,198,.55)}
+.top-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand img{width:30px;height:30px;border-radius:9px}
+.brand b{font-family:var(--serif);font-size:18px;font-weight:700;white-space:nowrap}
+.brand span{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topnav{display:none;margin-left:auto;gap:4px}
+.topnav button{border:0;background:transparent;padding:10px 14px;border-radius:999px;min-height:44px;color:var(--ink2);font-size:15px}
+.topnav button[aria-current=page]{background:var(--accent-soft);color:var(--accent-d);font-weight:600}
+.gear{margin-left:auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.7);display:grid;place-items:center;color:var(--ink2)}
+@media(min-width:900px){.topnav{display:flex}.gear{margin-left:8px}}
+
+main{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:22px 16px calc(110px + env(safe-area-inset-bottom))}
+.view{animation:fade .28s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.eyebrow{display:flex;align-items:center;gap:10px;color:var(--accent-d);font-size:13px;letter-spacing:.08em;margin:0 0 6px}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--accent);border-radius:2px}
+h1.page{font-size:clamp(28px,6.4vw,40px);line-height:1.2;margin:0 0 6px;font-weight:700}
+.sub{color:var(--ink2);margin:0 0 18px;font-size:15px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow)}
+.pad{padding:18px}
+.section-title{font-family:var(--serif);font-size:20px;margin:28px 0 12px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.section-title small{font-family:var(--sans);font-size:13px;color:var(--muted);font-weight:400}
+
+/* summary strip */
+.summary{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px;margin:16px 0 20px}
+.sum{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 12px 10px;min-width:0}
+.sum .n{font-family:var(--serif);font-size:26px;line-height:1.1;font-weight:700}
+.sum .n small{font-size:14px;color:var(--muted);font-weight:400;margin-left:2px}
+.sum .l{font-size:12.5px;color:var(--muted);margin-top:3px}
+.sum.accent{background:linear-gradient(160deg,#f3f8f4,#e6f0e9);border-color:#d3e4d8}
+.sum.accent .n{color:var(--accent-d)}
+.progress{height:6px;border-radius:6px;background:#ece7dd;overflow:hidden;margin-top:8px}
+.progress i{display:block;height:100%;background:var(--accent);border-radius:6px;transition:width .45s var(--ease)}
+
+/* habit cards */
+.habit{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:16px 16px 14px;margin-bottom:14px;overflow:hidden}
+.habit::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--line2)}
+.habit.s-done::before{background:var(--accent)}
+.habit.s-min::before{background:var(--min)}
+.habit.s-skip::before{background:#d8cfc0}
+.habit.brk::before{background:var(--ochre)}
+.habit.brk.s-done::before,.habit.brk.s-min::before{background:var(--ochre)}
+.h-head{display:flex;align-items:flex-start;gap:10px}
+.h-title{flex:1;min-width:0}
+.h-title h3{margin:0;font-size:19px;line-height:1.35;font-weight:700;overflow-wrap:anywhere}
+.h-meta{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:5px;color:var(--muted);font-size:13px}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;background:#f3efe7;color:var(--ink2);font-size:12.5px;line-height:1.6}
+.chip.green{background:var(--accent-soft);color:var(--accent-d)}
+.chip.ochre{background:var(--ochre-soft);color:var(--ochre)}
+.chip.warn{background:var(--miss-soft);color:#8a3d2a}
+.iconbtn{width:44px;height:44px;border-radius:12px;border:1px solid transparent;background:transparent;display:grid;place-items:center;color:var(--muted);flex:none}
+.iconbtn:hover{background:#f3efe7}
+.minline{margin:10px 0 0;padding:9px 12px;border-radius:11px;background:#f7f5ef;color:var(--ink2);font-size:14px;display:flex;gap:8px;align-items:flex-start}
+.minline b{color:var(--accent-d);font-weight:600;flex:none}
+.nudge{margin:10px 0 0;padding:10px 12px;border-radius:11px;background:var(--ochre-soft);color:#6f4716;font-size:14px;display:flex;gap:8px}
+.nudge.bad{background:var(--miss-soft);color:#833824}
+
+.seg{display:grid;grid-template-columns:1.25fr 1fr .8fr;gap:8px;margin-top:12px}
+.seg button{min-height:50px;border-radius:14px;border:1.5px solid var(--line2);background:#fff;display:flex;align-items:center;justify-content:center;gap:7px;font-size:15.5px;font-weight:600;color:var(--ink2);transition:transform .12s var(--ease),background .2s,border-color .2s,color .2s;position:relative}
+.seg button:active{transform:scale(.96)}
+.seg .tick{width:22px;height:22px;border-radius:50%;border:2px solid #cfc7b9;display:grid;place-items:center;flex:none;transition:background .2s,border-color .2s}
+.seg .tick svg{width:14px;height:14px;stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .35s .05s var(--ease)}
+.seg button[aria-pressed=true][data-s=done]{background:var(--accent);border-color:var(--accent);color:#fff}
+.seg button[aria-pressed=true][data-s=done] .tick{background:rgba(255,255,255,.18);border-color:#fff}
+.seg button[aria-pressed=true][data-s=done] .tick svg{stroke-dashoffset:0}
+.seg button[aria-pressed=true][data-s=min]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-d)}
+.seg button[aria-pressed=true][data-s=min] .tick{border-color:var(--accent);background:linear-gradient(90deg,var(--accent) 50%,transparent 50%)}
+.seg button[aria-pressed=true][data-s=skip]{background:#efebe3;border-color:#cfc7b9;color:var(--ink2)}
+.habit.pop .seg button[aria-pressed=true]{animation:pop .42s var(--ease)}
+@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.05)}100%{transform:scale(1)}}
+.habit .burst{position:absolute;pointer-events:none;width:10px;height:10px;border-radius:50%;background:var(--accent);opacity:0}
+.habit.bursting .burst{animation:burst .6s var(--ease)}
+@keyframes burst{0%{opacity:.55;transform:scale(1)}100%{opacity:0;transform:scale(16)}}
+
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+.week div{text-align:center;font-size:11.5px;color:var(--muted)}
+.dot{display:block;width:100%;max-width:30px;aspect-ratio:1;margin:3px auto 0;border-radius:50%;background:#efebe3;border:1.5px solid #e3dccf}
+.dot.done{background:var(--accent);border-color:var(--accent)}
+.dot.min{background:var(--accent-mid);border-color:var(--accent)}
+.dot.skip,.dot.miss{background:#fff;border-color:var(--miss);box-shadow:inset 0 0 0 3px #fff, inset 0 0 0 20px #f1d9d1}
+.dot.today{outline:2px solid var(--ochre);outline-offset:2px}
+.dot.future{opacity:.45}
+
+/* empty */
+.empty{padding:28px 20px;text-align:center}
+.empty .rings{width:96px;height:96px;margin:0 auto 10px;display:block}
+.empty h2{margin:4px 0 6px;font-size:22px}
+.empty p{color:var(--ink2);margin:0 auto 18px;max-width:34em;font-size:15px}
+.tpl{display:grid;gap:10px;text-align:left}
+.tpl button{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--paper);text-align:left}
+.tpl button:active{transform:scale(.99)}
+.tpl .ic{width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent-d);display:grid;place-items:center;flex:none;font-family:var(--serif);font-weight:700}
+.tpl b{display:block;font-size:16px}
+.tpl small{display:block;color:var(--muted);font-size:13px;line-height:1.45}
+.tpl .plus{margin-left:auto;color:var(--accent);font-size:24px;line-height:1}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:13px;border:1px solid var(--line2);background:#fff;color:var(--ink);font-weight:600;font-size:15px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 6px 16px -8px rgba(47,107,79,.6)}
+.btn.danger{color:#8a3d2a;border-color:#e2c3b9}
+.btn.block{width:100%}
+.btn:active{transform:scale(.98)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+
+/* forms */
+.field{margin:0 0 14px}
+.field label,.lbl{display:block;font-size:14px;color:var(--ink2);margin:0 0 6px;font-weight:600}
+.field .hint{display:block;font-weight:400;color:var(--muted);font-size:12.5px;margin-top:1px}
+input[type=text],input[type=date],textarea,select{width:100%;min-height:46px;border:1px solid var(--line2);border-radius:12px;background:#fff;padding:10px 12px;font-size:16px;color:var(--ink)}
+textarea{min-height:84px;resize:vertical;line-height:1.55}
+input::placeholder,textarea::placeholder{color:#8a827a}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:380px){.two{grid-template-columns:1fr}}
+.law{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);margin:0 0 14px;overflow:hidden}
+.law>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:16px;min-height:64px}
+.law>summary::-webkit-details-marker{display:none}
+.law .no{width:38px;height:38px;border-radius:12px;background:var(--accent-soft);color:var(--accent-d);display:grid;place-items:center;font-family:var(--serif);font-weight:700;flex:none}
+.law.brk .no{background:var(--ochre-soft);color:var(--ochre)}
+.law .t{flex:1;min-width:0}
+.law .t b{display:block;font-family:var(--serif);font-size:18px}
+.law .t small{color:var(--muted);font-size:13px}
+.law .chev{color:var(--muted);transition:transform .25s var(--ease)}
+.law[open] .chev{transform:rotate(180deg)}
+.law .body{padding:2px 16px 16px;border-top:1px dashed var(--line)}
+.law .filled{font-size:12px;color:var(--accent-d);background:var(--accent-soft);border-radius:999px;padding:1px 8px}
+.sentence{background:#f7f5ef;border-radius:12px;padding:10px 12px;color:var(--ink2);font-size:14.5px;margin:12px 0}
+.sentence b{color:var(--accent-d)}
+
+.habitpick{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
+.habitpick::-webkit-scrollbar{display:none}
+.habitpick button{flex:none;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line2);background:#fff;color:var(--ink2);font-size:15px;white-space:nowrap}
+.habitpick button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.segline{display:inline-flex;background:#efebe3;border-radius:12px;padding:3px;gap:3px}
+.segline button{border:0;background:transparent;min-height:44px;padding:6px 14px;border-radius:10px;color:var(--ink2);font-size:14.5px}
+.segline button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08);font-weight:600}
+
+/* scorecard */
+.sc-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.sc-row:last-child{border-bottom:0}
+.sc-row input.act{min-height:44px}
+.rate{display:flex;gap:5px}
+.rate button{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line2);background:#fff;font-weight:700;font-size:18px;color:var(--ink2)}
+.rate button[aria-pressed=true][data-r="+"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.rate button[aria-pressed=true][data-r="="]{background:#e9e4da;border-color:#cfc7b9;color:var(--ink)}
+.rate button[aria-pressed=true][data-r="-"]{background:var(--miss);border-color:var(--miss);color:#fff}
+.sc-row .why{grid-column:1/-1}
+.sc-row .why input{min-height:42px;font-size:14.5px;background:#faf8f3}
+.sc-row .del{grid-column:1/-1;justify-self:end;border:0;background:transparent;color:var(--muted);min-height:44px;font-size:13px;padding:4px 8px}
+.tally{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 0}
+.tally span{padding:4px 11px;border-radius:999px;font-size:13.5px;background:#f3efe7}
+.tally .p{background:var(--accent-soft);color:var(--accent-d)}
+.tally .m{background:var(--miss-soft);color:#8a3d2a}
+
+/* review */
+.bars{display:flex;align-items:flex-end;gap:6px;height:90px;margin:8px 0 4px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px}
+.bars i{display:block;width:100%;max-width:26px;border-radius:6px 6px 3px 3px;background:var(--accent-mid);min-height:3px}
+.bars i.full{background:var(--accent)}
+.bars small{font-size:11px;color:var(--muted)}
+.diag{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:350px){.diag{grid-template-columns:1fr}}
+.diag button{min-height:64px;text-align:left;padding:10px 12px;border-radius:13px;border:1.5px solid var(--line2);background:#fff}
+.diag button b{display:block;font-size:15px}
+.diag button small{color:var(--muted);font-size:12.5px;line-height:1.4;display:block}
+.diag button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}
+.advice{margin-top:10px;padding:12px;border-radius:12px;background:#f7f5ef;color:var(--ink2);font-size:14.5px}
+
+/* identity */
+.idcard{position:relative;border-radius:22px;padding:26px 22px 22px;background:linear-gradient(155deg,#fffdf9 0%,#f4efe3 100%);border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
+.idcard::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 13px,rgba(47,107,79,.10) 13px 15px);pointer-events:none}
+.idcard .pre{color:var(--muted);font-size:15px}
+.idcard .who{font-family:var(--serif);font-size:clamp(26px,7vw,36px);line-height:1.3;margin:4px 0 6px;font-weight:700;overflow-wrap:anywhere}
+.idcard .who em{font-style:normal;color:var(--accent-d)}
+.votes{display:flex;gap:18px;margin-top:14px;flex-wrap:wrap}
+.votes div b{display:block;font-family:var(--serif);font-size:28px;line-height:1.1}
+.votes div span{font-size:12.5px;color:var(--muted)}
+.votebar{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px;min-height:12px}
+.votebar i{width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.votebar i.m{background:var(--accent-mid)}
+.votebar i.more{width:auto;padding:0 6px;border-radius:8px;background:transparent;color:var(--muted);font-style:normal;font-size:12px;line-height:12px}
+.wk-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.wk-head b{font-size:16px}
+.wk-stat{font-size:12.5px;color:var(--muted)}
+.diag button b{font-family:var(--serif)}
+
+/* month grid */
+.month{display:grid;gap:4px;--lbl:76px}
+.mrow{display:grid;grid-template-columns:var(--lbl) repeat(var(--days),minmax(0,1fr));gap:2px;align-items:center}
+.mrow .nm{font-size:11.5px;line-height:1.25;color:var(--ink2);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;padding-right:5px;overflow-wrap:anywhere}
+.mrow i{display:block;aspect-ratio:1;border-radius:3px;background:#efebe3}
+.mrow i.done{background:var(--accent)}.mrow i.min{background:var(--accent-mid)}.mrow i.skip,.mrow i.miss{background:#f1d9d1}
+.mrow.head i{background:transparent;font-size:9px;color:var(--muted);font-style:normal;text-align:center;line-height:1}
+
+/* settings */
+.list-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:56px;padding:10px 14px;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:left;font-size:15.5px}
+.list-btn:last-child{border-bottom:0}
+.list-btn small{display:block;color:var(--muted);font-size:12.5px}
+.list-btn .arr{color:var(--muted)}
+footer.site{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:10px 18px calc(120px + env(safe-area-inset-bottom));color:var(--muted);font-size:12.5px;text-align:center;line-height:1.7}
+
+/* bottom nav */
+.tabbar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:6px;border-radius:22px;background:rgba(255,253,249,.78);backdrop-filter:saturate(1.5) blur(20px);-webkit-backdrop-filter:saturate(1.5) blur(20px);border:1px solid rgba(255,255,255,.8);box-shadow:0 10px 30px -10px rgba(60,45,25,.28),inset 0 1px 0 rgba(255,255,255,.9)}
+.tabbar button{border:0;background:transparent;min-height:54px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);font-size:11.5px;padding:4px 0}
+.tabbar button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabbar button[aria-current=page]{color:var(--accent-d);background:var(--accent-soft);font-weight:600}
+@media(min-width:900px){.tabbar{display:none}main{padding-bottom:60px}footer.site{padding-bottom:40px}}
+@media(min-width:900px){main,footer.site{max-width:820px}}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,10px);background:rgba(28,25,23,.92);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60;max-width:88vw}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center;background:rgba(28,25,23,.38)}
+.modal.open{display:flex}
+.sheet{width:100%;max-width:560px;background:var(--paper);border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto}
+@media(min-width:700px){.modal{align-items:center}.sheet{border-radius:22px}}
+.sheet h2{margin:0 0 6px;font-size:22px}
+.muted{color:var(--muted)}
+.small{font-size:13.5px}
+.stack>*+*{margin-top:10px}
+hr.sep{border:0;border-top:1px solid var(--line);margin:18px 0}
+
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><img src="icon-192.png" alt=""><b>习惯本</b><span>· 学会学习</span></div>
+    <nav class="topnav" aria-label="主导航" id="topnav"></nav>
+    <button class="gear" id="gear" aria-label="设置与数据"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"></main>
+
+<footer class="site">基于 James Clear《原子习惯》及其 Workbook 的练习结构整理，个人学习用途<br>所有记录只保存在这台设备的浏览器里，不会上传。</footer>
+
+<nav class="tabbar" id="tabbar" aria-label="主导航"></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+<noscript><p style="padding:20px">这个习惯本需要开启 JavaScript 才能记录。</p></noscript>
+<script>
+(function(){
+'use strict';
+var KEY='lhtl.habitbook.v1';
+var APP='habitbook';
+
+/* ---------- utils ---------- */
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function pad(n){return (n<10?'0':'')+n}
+function ymd(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function parseYmd(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+function addDays(s,n){var d=parseYmd(s);d.setDate(d.getDate()+n);return ymd(d)}
+function today(){return ymd(new Date())}
+function dow(s){return (parseYmd(s).getDay()+6)%7} /* 0=Mon */
+function weekStart(s){return addDays(s,-dow(s))}
+var WD=['一','二','三','四','五','六','日'];
+function fmtDate(s){var d=parseYmd(s);return (d.getMonth()+1)+'月'+d.getDate()+'日 · 周'+WD[dow(s)]}
+
+/* ---------- state ---------- */
+function defaults(){return {app:APP,version:1,habits:[],logs:{},scorecards:[],reviews:{},identity:{statement:'',items:[]},settings:{}};}
+var state=load();
+function load(){
+  try{var raw=localStorage.getItem(KEY);if(!raw)return defaults();var o=JSON.parse(raw);return normalize(o);}catch(e){return defaults();}
+}
+function normalize(o){
+  var d=defaults(); if(!o||typeof o!=='object')return d;
+  d.habits=Array.isArray(o.habits)?o.habits.filter(function(h){return h&&h.id&&h.name}).map(normHabit):[];
+  d.logs=(o.logs&&typeof o.logs==='object')?o.logs:{};
+  d.scorecards=Array.isArray(o.scorecards)?o.scorecards:[];
+  d.reviews=(o.reviews&&typeof o.reviews==='object')?o.reviews:{};
+  if(o.identity&&typeof o.identity==='object'){d.identity.statement=String(o.identity.statement||'');d.identity.items=Array.isArray(o.identity.items)?o.identity.items.map(String):[];}
+  return d;
+}
+function normHabit(h){
+  h.type=h.type==='break'?'break':'build';
+  h.freq=h.freq==='weekly'?'weekly':'daily';
+  h.design=h.design&&typeof h.design==='object'?h.design:{};
+  h.created=h.created||today();
+  h.min=h.min||'';
+  return h;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){toast('保存失败：浏览器存储空间不足或被禁用');}}
+
+/* ---------- habit helpers ---------- */
+function habitById(id){for(var i=0;i<state.habits.length;i++)if(state.habits[i].id===id)return state.habits[i];return null}
+function activeHabits(){return state.habits.filter(function(h){return !h.archived})}
+function statusOn(hid,day){var l=state.logs[day];return l&&l[hid]||''}
+function setStatus(hid,day,s){
+  if(!state.logs[day])state.logs[day]={};
+  if(!s||state.logs[day][hid]===s)delete state.logs[day][hid]; else state.logs[day][hid]=s;
+  if(!Object.keys(state.logs[day]).length)delete state.logs[day];
+  save();
+}
+function kept(s){return s==='done'||s==='min'}
+/* streak for daily habit ending today (today unrecorded doesn't break) */
+function streak(h,ref){
+  var n=0;
+  if(h.freq==='weekly'){
+    var w=weekStart(ref);
+    if(weekKept(h,w))n++;
+    w=addDays(w,-7);
+    while(weekKept(h,w)&&w>=weekStart(h.created)){n++;w=addDays(w,-7)}
+    return n;
+  }
+  var d=ref;
+  if(!kept(statusOn(h.id,d)))d=addDays(d,-1);
+  while(kept(statusOn(h.id,d))){n++;d=addDays(d,-1)}
+  return n;
+}
+function weekKept(h,ws){for(var i=0;i<7;i++){if(kept(statusOn(h.id,addDays(ws,i))))return true}return false}
+function totalVotes(h){var n=0;for(var day in state.logs){if(kept(state.logs[day][h.id]))n++}return n}
+
+/* templates: learning-oriented examples */
+var TEMPLATES=[
+ {key:'read',icon:'读',name:'每天读 10 页',type:'build',freq:'daily',min:'只读 1 页',identity:'一个每天阅读的人',
+  design:{stackAnchor:'晚饭后收拾好桌子',stackPos:'after',stackAction:'坐下读 10 页',twoFull:'每天读 10 页',twoMin:'只读 1 页',envPlace:'书桌',envMore:'把书摊开放在书桌正中，手机放到另一个房间充电',reward:'读完在追踪格里点一下“完成”，并写一句这页说了什么'}},
+ {key:'card',icon:'卡',name:'每天回顾一张学习卡片',type:'build',freq:'daily',min:'只看题目，回想 30 秒',identity:'一个会主动回想的人',
+  design:{iiTime:'早上刷牙后',iiPlace:'书桌前',iiAction:'回顾一张学习卡片',twoFull:'回顾三张卡片并核对',twoMin:'只看题目，回想 30 秒',reward:'答出来就在卡片角上记一个小勾'}},
+ {key:'note',icon:'写',name:'每周写一篇学习笔记',type:'build',freq:'weekly',min:'只写三句话：问题、我的解释、下次先答什么',identity:'一个能把学到的东西讲清楚的人',
+  design:{iiTime:'周日晚上',iiPlace:'书桌',iiAction:'写一篇学习笔记',twoFull:'写一篇完整的学习笔记',twoMin:'只写三句话：问题、我的解释、下次先答什么',shape:['只写三句话','写清问题、解释和一个例子','加上核对后的修正','接上一条旧笔记并写明关系','写一篇完整的学习笔记']}}
+];
+
+/* ---------- toast / modal ---------- */
+var toastT;
+function toast(msg){var t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('show')},2200)}
+function openModal(html){var m=$('#modal');m.innerHTML='<div class="sheet">'+html+'</div>';m.classList.add('open');var f=m.querySelector('input,button,textarea');if(f)f.focus();}
+function closeModal(){var m=$('#modal');m.classList.remove('open');m.innerHTML='';}
+$('#modal').addEventListener('click',function(e){if(e.target===this)closeModal()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});
+
+/* ---------- nav ---------- */
+var TABS=[
+ {id:'today',label:'今日',icon:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>'},
+ {id:'design',label:'设计',icon:'<svg viewBox="0 0 24 24"><path d="M4 20h4l10-10-4-4L4 16v4z"/><path d="m12.5 7.5 4 4"/></svg>'},
+ {id:'score',label:'计分卡',icon:'<svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h1M4 12h1M4 18h1"/></svg>'},
+ {id:'review',label:'复盘',icon:'<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>'},
+ {id:'identity',label:'身份',icon:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"/></svg>'}
+];
+var route='today';
+function renderNav(){
+  $('#tabbar').innerHTML=TABS.map(function(t){return '<button data-go="'+t.id+'"'+(route===t.id?' aria-current="page"':'')+'>'+t.icon+'<span>'+t.label+'</span></button>'}).join('');
+  $('#topnav').innerHTML=TABS.map(function(t){return '<button data-go="'+t.id+'"'+(route===t.id?' aria-current="page"':'')+'>'+t.label+'</button>'}).join('')+'<button data-go="settings"'+(route==='settings'?' aria-current="page"':'')+'>设置</button>';
+}
+document.addEventListener('click',function(e){
+  var g=e.target.closest('[data-go]'); if(g){go(g.getAttribute('data-go'));}
+});
+function go(r){route=r;if(location.hash!=='#'+r)history.replaceState(null,'','#'+r);render();window.scrollTo(0,0)}
+window.addEventListener('hashchange',function(){var r=location.hash.slice(1);if(r&&r!==route){route=r;render();}});
+$('#gear').addEventListener('click',function(){go('settings')});
+
+/* ---------- render ---------- */
+function render(){
+  renderNav();
+  var m=$('#main');
+  var fn={today:viewToday,design:viewDesign,score:viewScore,review:viewReview,identity:viewIdentity,settings:viewSettings}[route]||viewToday;
+  m.innerHTML='<div class="view">'+fn()+'</div>';
+}
+
+/* ================= 今日 ================= */
+function viewToday(){
+  var t=today(),hs=activeHabits();
+  var html='<p class="eyebrow">'+esc(fmtDate(t))+'</p><h1 class="page">今天，投一票</h1>';
+  if(!hs.length){
+    html+='<p class="sub">先选一个你真正在意的习惯。状态差的日子，做最小版本也算数。</p>';
+    html+=emptyStart();
+    return html;
+  }
+  var due=hs.filter(function(h){return h.freq==='daily'||true});
+  var doneN=hs.filter(function(h){return kept(statusOn(h.id,t))}).length;
+  var votes=0;hs.forEach(function(h){votes+=totalVotes(h)});
+  var best=0;hs.forEach(function(h){best=Math.max(best,streak(h,t))});
+  html+='<p class="sub">每一次完成，都是给想成为的自己投一票。最小版本也算。</p>';
+  html+='<div class="summary"><div class="sum accent"><div class="n">'+doneN+'<small>/ '+hs.length+'</small></div><div class="l">今天已完成</div><div class="progress"><i style="width:'+(hs.length?Math.round(doneN/hs.length*100):0)+'%"></i></div></div>'+
+    '<div class="sum"><div class="n">'+best+'<small>'+(hs.length&&hs.every(function(h){return h.freq==='weekly'})?' 周':' 天')+'</small></div><div class="l">最长连续</div></div>'+
+    '<div class="sum"><div class="n">'+votes+'<small> 票</small></div><div class="l">累计投票</div></div></div>';
+  hs.forEach(function(h){html+=habitCard(h,t)});
+  html+='<div class="row" style="margin-top:6px"><button class="btn" data-act="newhabit">＋ 新习惯</button><button class="btn" data-act="templates">从学习模板添加</button></div>';
+  html+=monthBlock(t);
+  return html;
+}
+function emptyStart(){
+  return '<div class="card empty"><svg class="rings" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#2f6b4f" stroke-width="2.2">'+
+   '<ellipse cx="50" cy="52" rx="40" ry="37" opacity=".35"/><ellipse cx="50" cy="52" rx="31" ry="29" opacity=".55"/><ellipse cx="50" cy="52" rx="22" ry="20" opacity=".75"/><ellipse cx="50" cy="52" rx="13" ry="12"/></g><circle cx="50" cy="52" r="5" fill="#2f6b4f"/><path d="M50 20c-2-7-8-10-13-10 1 6 6 10 13 10z" fill="#2f6b4f"/></svg>'+
+   '<h2>从第一个小习惯开始</h2><p>习惯本按 H0 基线 → H1 设计 → H2 打卡 → H3 第 7 天复查 → H4 第 14 天回顾来走。先挑一个模板试试，之后随时能改。</p>'+
+   '<div class="tpl">'+TEMPLATES.map(tplBtn).join('')+'</div>'+
+   '<div style="margin-top:14px"><button class="btn primary block" data-act="newhabit">自己新建一个习惯</button></div></div>';
+}
+function tplBtn(tp){return '<button data-tpl="'+tp.key+'"><span class="ic">'+tp.icon+'</span><span><b>'+esc(tp.name)+'</b><small>最小版：'+esc(tp.min)+(tp.freq==='weekly'?' · 每周一次':' · 每天')+'</small></span><span class="plus" aria-hidden="true">＋</span></button>'}
+
+function habitCard(h,t){
+  var s=statusOn(h.id,t);
+  var y=addDays(t,-1);
+  var st=streak(h,t);
+  var cls='habit'+(h.type==='break'?' brk':'')+(s?' s-'+s:'');
+  var chips='';
+  chips+='<span class="chip'+(h.type==='break'?' ochre':' green')+'">'+(h.type==='break'?'戒除':'养成')+(h.freq==='weekly'?' · 每周':'')+'</span>';
+  chips+='<span class="chip">连续 '+st+(h.freq==='weekly'?' 周':' 天')+'</span>';
+  var html='<article class="'+cls+'" data-habit="'+h.id+'"><span class="burst" aria-hidden="true"></span><div class="h-head"><div class="h-title"><h3>'+esc(h.name)+'</h3><div class="h-meta">'+chips+'</div></div>'+
+    '<button class="iconbtn" data-edit="'+h.id+'" aria-label="编辑'+esc(h.name)+'的设计卡"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10-10-4-4L4 16v4z"/><path d="m12.5 7.5 4 4"/></svg></button></div>';
+  if(h.min)html+='<p class="minline"><b>最小版</b><span>'+esc(h.min)+'</span></p>';
+  /* never miss twice */
+  if(h.freq==='daily'&&y>=h.created){
+    var ys=statusOn(h.id,y), dby=addDays(t,-2), bys=statusOn(h.id,dby);
+    var yMissed=!kept(ys), beforeMissed=(dby>=h.created)&&!kept(bys);
+    if(yMissed&&!kept(s)){
+      if(beforeMissed)html+='<p class="nudge bad">前两天都没有记录到完成。别把它看成失败：今天只做最小版本，就算回来了。</p>';
+      else html+='<p class="nudge">昨天没有完成。今天别连续错过两次'+(h.min?'——做最小版本「'+esc(h.min)+'」也算':'——做一点点也算')+'。</p>';
+    }
+  }
+  var lblDone=h.type==='break'?'做到了':'完成', lblMin='最小版';
+  html+='<div class="seg" role="group" aria-label="'+esc(h.name)+'今天的记录">'+
+    segBtn(h,'done',lblDone,s)+segBtn(h,'min',lblMin,s)+segBtn(h,'skip','跳过',s)+'</div>';
+  html+=weekStrip(h,t);
+  return html+'</article>';
+}
+function segBtn(h,v,label,cur){
+  var tick=v==='skip'?'<span class="tick" aria-hidden="true"></span>':'<span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
+  return '<button data-mark="'+v+'" data-id="'+h.id+'" data-s="'+v+'" aria-pressed="'+(cur===v)+'">'+(v==='skip'?'':tick)+'<span>'+label+'</span></button>';
+}
+function weekStrip(h,t){
+  var ws=weekStart(t),html='<div class="week" aria-label="本周记录">';
+  for(var i=0;i<7;i++){
+    var d=addDays(ws,i),s=statusOn(h.id,d),c='dot';
+    if(s==='done')c+=' done';else if(s==='min')c+=' min';else if(s==='skip')c+=' skip';
+    else if(d<t&&d>=h.created&&h.freq==='daily')c+=' miss';
+    if(d===t)c+=' today'; if(d>t)c+=' future';
+    html+='<div>'+WD[i]+'<i class="'+c+'" title="'+d+'"></i></div>';
+  }
+  return html+'</div>';
+}
+function monthBlock(t){
+  var d=parseYmd(t),y=d.getFullYear(),m=d.getMonth(),days=new Date(y,m+1,0).getDate(),hs=activeHabits();
+  var html='<h2 class="section-title">'+(m+1)+'月追踪 <small>深色＝完成 · 浅色＝最小版 · 红＝跳过</small></h2><div class="card pad" style="overflow:hidden"><div class="month" style="--days:'+days+'">';
+  html+='<div class="mrow head"><span class="nm"></span>';
+  for(var i=1;i<=days;i++)html+='<i>'+(i===1||i%5===0?i:'')+'</i>';
+  html+='</div>';
+  hs.forEach(function(h){
+    html+='<div class="mrow"><span class="nm">'+esc(h.name)+'</span>';
+    for(var k=1;k<=days;k++){
+      var ds=y+'-'+pad(m+1)+'-'+pad(k),s=statusOn(h.id,ds),c='';
+      if(s)c=s; else if(ds<t&&ds>=h.created&&h.freq==='daily')c='miss';
+      html+='<i class="'+c+'"></i>';
+    }
+    html+='</div>';
+  });
+  return html+'</div></div>';
+}
+
+/* ================= 设计 ================= */
+var designSel=null, designBreak=null;
+function viewDesign(){
+  var hs=activeHabits();
+  var html='<p class="eyebrow">习惯设计卡</p><h1 class="page">把习惯设计好，再开始</h1><p class="sub">对应仓库里的 H1 设计：一句执行意图或习惯叠加、一个两分钟版本、一处环境调整。四条定律各放一个杠杆。</p>';
+  if(!hs.length){return html+emptyStart()}
+  if(!designSel||!habitById(designSel))designSel=hs[0].id;
+  var h=habitById(designSel);
+  html+='<div class="habitpick" role="group" aria-label="选择习惯">'+hs.map(function(x){return '<button data-pick="'+x.id+'" aria-pressed="'+(x.id===designSel)+'">'+esc(x.name)+'</button>'}).join('')+'<button data-act="newhabit">＋ 新习惯</button></div>';
+  var brk=designBreak==null?(h.type==='break'):designBreak;
+  html+='<div class="card pad" style="margin-bottom:14px"><div class="row" style="justify-content:space-between;align-items:center"><div><div class="lbl" style="margin:0">设计方向</div><div class="small muted">养成好习惯，或戒除坏习惯（四条定律反过来用）</div></div>'+
+    '<div class="segline"><button data-dir="build" aria-pressed="'+(!brk)+'">养成</button><button data-dir="break" aria-pressed="'+(brk)+'">戒除</button></div></div></div>';
+  var D=h.design;
+  html+=positionCard(h);
+  if(!brk){
+    html+=law(1,'让它显而易见','提示：让你想起来','一眼就看到、按时出现',
+      '<div class="sentence">执行意图：我会在 <b>［时间］</b>，在 <b>［地点］</b>，做 <b>［行为］</b>。</div>'+
+      fld(h,'iiTime','时间','例如：早上 7 点')+fld(h,'iiPlace','地点','例如：书桌前')+fld(h,'iiAction','行为','例如：读 10 页')+
+      '<div class="sentence">习惯叠加：在 <b>［当前习惯］</b> <b>之后</b>，我会 <b>［新习惯］</b>。</div>'+
+      fld(h,'stackAnchor','当前习惯（每天都会发生的那件事）','例如：晚饭后收拾好桌子')+
+      '<div class="field"><span class="lbl">新习惯放在它的</span><div class="segline"><button data-pos="before" data-id="'+h.id+'" aria-pressed="'+(D.stackPos==='before')+'">之前</button><button data-pos="after" data-id="'+h.id+'" aria-pressed="'+(D.stackPos!=='before')+'">之后</button></div></div>'+
+      fld(h,'stackAction','新习惯','例如：坐下读 10 页')+
+      fld(h,'cueNote','提示写得够具体吗','别人读了也知道什么时候、在哪里开始',true),true);
+    html+=law(2,'让它有吸引力','渴求：让你想做','把需要做的事和喜欢的事绑在一起',
+      fld(h,'bundleNeed','需要做的习惯','例如：回顾学习卡片')+fld(h,'bundleWant','喜欢做的事','例如：听喜欢的播客')+fld(h,'bundlePlan','打算怎样绑在一起','例如：只在回顾卡片时听这档播客',true)+
+      fld(h,'fun','怎样让它更有趣','如果它很好玩，会是什么样？',true));
+    html+=law(3,'让它简便易行','回应：让你做得动','先求开始，再求做好',
+      '<div class="two">'+fld(h,'twoFull','理想版本','例如：每天读 10 页')+fld(h,'twoMin','两分钟版本','例如：只读 1 页')+'</div>'+
+      fld(h,'envPlace','环境／空间','例如：书桌')+'<div class="two">'+fld(h,'envMore','让它更容易：减少步骤','例如：书提前摊开放好')+fld(h,'envLess','提前布置下一步','例如：睡前把卡片放在桌上')+'</div>'+
+      '<div class="field"><span class="lbl">习惯塑形：从最小版本逐级走向理想版本<span class="hint">阶段 1 写最简单的版本，阶段 5 写理想版本</span></span>'+
+      [1,2,3,4,5].map(function(n){var v=(D.shape&&D.shape[n-1])||'';return '<input type="text" style="margin-bottom:6px" data-shape="'+(n-1)+'" data-id="'+h.id+'" value="'+esc(v)+'" placeholder="阶段 '+n+'" aria-label="阶段 '+n+'">'}).join('')+'</div>');
+    html+=law(4,'让它令人愉悦','奖赏：让你下次还来','做完马上有一点满足感',
+      fld(h,'reward','完成后马上给自己的小奖赏','例如：在追踪格里点“完成”，写一句收获',true)+fld(h,'trackWay','怎样让进展看得见','例如：月历格子、累计票数'));
+  }else{
+    html+=law(1,'让它无从显现','提示：让你想不起来','把坏习惯的提示移出视线',
+      fld(h,'bCue','这个坏习惯通常被什么触发','时间、地点、前一件事、情绪或某个人',true)+fld(h,'bCueHide','怎样让提示看不见或换掉它','例如：手机放进抽屉，或把触发后的动作换成别的',true),true,true);
+    html+=law(2,'让它缺乏吸引力','渴求：看清你真正想要什么','坏习惯背后常有别的需要',
+      fld(h,'bCraveSurface','表层渴求','当时以为自己想要什么')+fld(h,'bCraveDeep','深层渴求','真正想要的是什么，例如休息、放松')+
+      '<div class="sentence">替代：用一个能回应同一渴求的好习惯，替换坏习惯。</div>'+fld(h,'bReplace','替代习惯','例如：起来倒杯水，走两分钟',true),false,true);
+    html+=law(3,'让它难以施行','回应：让你做起来费劲','多加几步，提前锁住',
+      fld(h,'bFriction','怎样增加步骤或距离','例如：退出登录、把设备放到另一个房间',true)+fld(h,'bCommit','承诺机制','提前做一个让自己难以反悔的安排'),false,true);
+    html+=law(4,'让它令人厌恶','后果：让代价马上出现','让坏习惯的代价当场被看见',
+      fld(h,'bCost','让后果立刻出现的办法','例如：告诉一位朋友，或在计分卡上如实记一笔',true)+fld(h,'bRewardAvoid','成功避开后给自己的小奖赏','例如：把省下的时间留给喜欢的事'),false,true);
+    html+='<div class="card pad"><div class="lbl">为挫折做好准备</div>'+fld(h,'obstacle','可能遇到的障碍','什么情况最容易让你破功')+fld(h,'obstaclePlan','克服障碍的计划','提前想好那时怎么做',true)+'</div>';
+  }
+  if(!brk)html+='<div class="card pad"><div class="lbl">为挫折做好准备</div>'+fld(h,'obstacle','可能遇到的障碍','什么情况最容易让你中断')+fld(h,'obstaclePlan','克服障碍的计划','提前想好那时怎么做，例如第二天只做最小版本',true)+'</div>';
+  html+='<div class="card pad" style="margin-top:14px"><div class="lbl">习惯设置</div><div class="two"><div class="field"><label for="hname">名称</label><input id="hname" type="text" data-hfield="name" data-id="'+h.id+'" value="'+esc(h.name)+'"></div>'+
+    '<div class="field"><label for="hmin">最小版本（显示在今日）</label><input id="hmin" type="text" data-hfield="min" data-id="'+h.id+'" value="'+esc(h.min)+'"></div></div>'+
+    '<div class="field"><span class="lbl">频率</span><div class="segline"><button data-freq="daily" data-id="'+h.id+'" aria-pressed="'+(h.freq==='daily')+'">每天</button><button data-freq="weekly" data-id="'+h.id+'" aria-pressed="'+(h.freq==='weekly')+'">每周</button></div></div>'+
+    '<div class="row"><button class="btn" data-archive="'+h.id+'">归档这个习惯</button><button class="btn danger" data-delhabit="'+h.id+'">删除</button></div></div>';
+  return html;
+}
+function positionCard(h){
+  var D=h.design;
+  return '<details class="law"><summary><span class="no">◎</span><span class="t"><b>习惯定位</b><small>它解决的是根源问题吗？适合你现在的生活吗？</small></span><span class="chev">⌄</span></summary><div class="body">'+
+   fld(h,'problem','它要解决的问题','例如：读过的内容很快就忘',true)+
+   '<div class="field"><span class="lbl">解决的是枝节还是根源</span><div class="segline"><button data-root="root" data-id="'+h.id+'" aria-pressed="'+(D.root==='root')+'">根源</button><button data-root="branch" data-id="'+h.id+'" aria-pressed="'+(D.root==='branch')+'">枝节</button></div></div>'+
+   fld(h,'fits','它怎样顾及你现在的生活','时间、精力、责任是否允许',true)+'</div></details>';
+}
+function law(n,title,sub,extra,body,open,brk){
+  return '<details class="law'+(brk?' brk':'')+'"'+(open?' open':'')+'><summary><span class="no">'+n+'</span><span class="t"><b>'+title+'</b><small>'+sub+' · '+extra+'</small></span><span class="chev">⌄</span></summary><div class="body">'+body+'</div></details>';
+}
+function fld(h,key,label,ph,area){
+  var v=h.design[key]||'';var id='f_'+key;
+  return '<div class="field"><label for="'+id+'">'+label+'</label>'+(area?'<textarea id="'+id+'" data-d="'+key+'" data-id="'+h.id+'" placeholder="'+esc(ph)+'">'+esc(v)+'</textarea>':'<input id="'+id+'" type="text" data-d="'+key+'" data-id="'+h.id+'" value="'+esc(v)+'" placeholder="'+esc(ph)+'">')+'</div>';
+}
+
+/* ================= 计分卡 ================= */
+var scSlot='morning';
+function scGet(slot){var s=state.scorecards.filter(function(x){return x.slot===slot})[0];if(!s){s={id:uid(),slot:slot,timeLabel:'',rows:[],insight:'',updated:today()};state.scorecards.push(s)}return s}
+var SLOTS=[['morning','晨间'],['evening','晚间'],['other','其他时段']];
+function viewScore(){
+  var s=scGet(scSlot);
+  var html='<p class="eyebrow">习惯计分卡 · H0 基线</p><h1 class="page">先看清，再改变</h1><p class="sub">按时段列出你实际会做的事，逐项标 ＋、＝ 或 －。先不急着改，只是看见。</p>';
+  html+='<div class="habitpick">'+SLOTS.map(function(x){return '<button data-slot="'+x[0]+'" aria-pressed="'+(scSlot===x[0])+'">'+x[1]+'计分卡</button>'}).join('')+'</div>';
+  var c={'+':0,'=':0,'-':0};s.rows.forEach(function(r){if(c[r.rating]!=null)c[r.rating]++});
+  html+='<div class="card pad">';
+  if(scSlot==='other')html+='<div class="field"><label for="tl">这个时段是</label><input id="tl" type="text" data-sc-time value="'+esc(s.timeLabel)+'" placeholder="例如：下班到家后"></div>';
+  html+='<div class="tally"><span class="p">＋ 有帮助 '+c['+']+'</span><span>＝ 不好不坏 '+c['=']+'</span><span class="m">－ 拖后腿 '+c['-']+'</span></div>';
+  if(!s.rows.length)html+='<p class="muted small" style="margin:14px 0 4px">从醒来（或这个时段开始）按顺序写下实际做的事。判断标准：它有没有帮你成为想成为的人？</p>';
+  s.rows.forEach(function(r,i){
+    html+='<div class="sc-row" data-row="'+i+'"><input class="act" type="text" data-sc-act="'+i+'" value="'+esc(r.action)+'" placeholder="第 '+(i+1)+' 件事" aria-label="第 '+(i+1)+' 件事">'+
+      '<div class="rate" role="group" aria-label="评分">'+['+','=','-'].map(function(v){return '<button data-rate="'+v+'" data-i="'+i+'" aria-pressed="'+(r.rating===v)+'" aria-label="'+({'=':'不好不坏','+':'有帮助','-':'拖后腿'}[v])+'">'+(v==='-'?'−':v)+'</button>'}).join('')+'</div>'+
+      '<div class="why"><input type="text" data-sc-why="'+i+'" value="'+esc(r.reason||'')+'" placeholder="评分理由（可不填）" aria-label="评分理由"></div>'+
+      '<button class="del" data-sc-del="'+i+'">删除这一行</button></div>';
+  });
+  html+='<div class="row" style="margin-top:12px"><button class="btn" data-act="scadd">＋ 加一件事</button></div>';
+  html+='<hr class="sep"><div class="field" style="margin:0"><label for="sci">看到了什么？<span class="hint">有没有想去掉、改变或增加的习惯？</span></label><textarea id="sci" data-sc-insight placeholder="写下你的发现">'+esc(s.insight||'')+'</textarea></div>';
+  html+='</div>';
+  return html;
+}
+
+/* ================= 复盘 ================= */
+var reviewWeek=null;
+var DIAG=[
+ ['cue','没想起来','提示不明显或不稳定','把提示接到每天必然发生的事之后，或把要用的东西放进视线里。（第一定律）'],
+ ['crave','想起来了，但不想做','吸引力不够','回到“为什么在意”，或试试喜好绑定、让它更有趣。（第二定律）'],
+ ['hard','一开始就觉得重','太难、步骤太多','缩到两分钟版本，提前把东西备好。（第三定律）'],
+ ['reward','做了，但做完没感觉','缺少即时满足','当场记录一下，或换一个看得见的进展指标。（第四定律）'],
+ ['giveup','断了一两天就想放弃','把不完美当成失败','第二天只做最小版本，别连续错过两次。'],
+ ['life','很累、事情太多','现实条件','先照顾休息和安排，降低频率或暂停，留好回来的入口。']
+];
+var REVIEW_Q=[
+ ['progress','这一周进展如何？整体怎么评价？'],
+ ['identity','这些习惯还在强化你想成为的人吗？'],
+ ['win','这一周至少有哪一个小小的胜利？'],
+ ['goodbad','哪些顺利，哪些不顺利？'],
+ ['learn','你学到了什么？'],
+ ['recover','漏做的那天，你是怎么应对的？下次怎样更快回来？'],
+ ['next','下一轮只改哪一处？']
+];
+function weekStats(h,ws){
+  var keptN=0,doneN=0,minN=0,missN=0,end=today();
+  for(var i=0;i<7;i++){var d=addDays(ws,i);if(d>end)break;if(d<h.created)continue;var s=statusOn(h.id,d);if(s==='done'){doneN++;keptN++}else if(s==='min'){minN++;keptN++}else if(h.freq==='daily')missN++;}
+  return {kept:keptN,done:doneN,min:minN,miss:missN};
+}
+function viewReview(){
+  var t=today();if(!reviewWeek)reviewWeek=weekStart(t);
+  var ws=reviewWeek,we=addDays(ws,6);
+  var rv=state.reviews[ws]||(state.reviews[ws]={answers:{},diag:'',updated:''});
+  var hs=activeHabits();
+  var html='<p class="eyebrow">每周复盘 · H3／H4</p><h1 class="page">回头看一眼，只改一处</h1>';
+  html+='<div class="row" style="align-items:center;margin-bottom:14px"><button class="btn" data-week="-1" aria-label="上一周">‹ 上一周</button><b class="serif" style="font-size:17px">'+(parseYmd(ws).getMonth()+1)+'/'+parseYmd(ws).getDate()+' – '+(parseYmd(we).getMonth()+1)+'/'+parseYmd(we).getDate()+'</b><button class="btn" data-week="1" aria-label="下一周"'+(weekStart(t)===ws?' disabled':'')+'>下一周 ›</button></div>';
+  if(!hs.length)return html+'<div class="card empty"><p>还没有习惯。先到「今日」添加一个，这里会自动汇总。</p></div>';
+  var phase=hs.map(function(h){return Math.floor((parseYmd(t)-parseYmd(h.created))/86400000)}).sort(function(a,b){return b-a})[0]||0;
+  html+='<p class="sub">第 7 天左右做 H3 复查：找出最常见的断点。第 14 天左右做 H4 回顾：用实际次数决定继续、缩小还是调整。写“还在观察”也算完成。</p>';
+  html+='<div class="card pad"><div class="lbl">本周记录</div>';
+  hs.forEach(function(h){
+    var s=weekStats(h,ws);
+    html+='<div style="padding:10px 0;border-bottom:1px solid var(--line)"><div class="wk-head"><b>'+esc(h.name)+'</b><span class="wk-stat">完成 '+s.done+' · 最小版 '+s.min+(h.freq==='daily'?' · 未完成 '+s.miss:' · 每周一次')+'</span></div>'+weekStrip(h, we<t?we:t).replace('class="week"','class="week"')+'</div>';
+  });
+  /* 7-day bars: kept count per day across habits */
+  html+='<div class="bars" aria-hidden="true">';
+  for(var i=0;i<7;i++){var d=addDays(ws,i),n=0;hs.forEach(function(h){if(kept(statusOn(h.id,d)))n++});var pct=hs.length?n/hs.length:0;
+    html+='<div><i class="'+(pct>=1?'full':'')+'" style="height:'+Math.max(4,Math.round(pct*64))+'px"></i><small>'+WD[i]+'</small></div>';}
+  html+='</div><p class="small muted" style="margin:0">柱子越高，当天完成的习惯越多。</p></div>';
+  html+='<h2 class="section-title">断点诊断 <small>这一周多半断在哪一环？</small></h2><div class="card pad"><div class="diag">'+
+    DIAG.map(function(x){return '<button data-diag="'+x[0]+'" aria-pressed="'+(rv.diag===x[0])+'"><b>'+x[1]+'</b><small>'+x[2]+'</small></button>'}).join('')+'</div>'+
+    (rv.diag?'<div class="advice">下一步只做一件事：'+esc((DIAG.filter(function(x){return x[0]===rv.diag})[0]||[])[3]||'')+'</div>':'')+'</div>';
+  html+='<h2 class="section-title">回顾与思考</h2><div class="card pad">'+REVIEW_Q.map(function(q){return '<div class="field"><label for="rq_'+q[0]+'">'+q[1]+'</label><textarea id="rq_'+q[0]+'" data-rq="'+q[0]+'" placeholder="写一句也可以">'+esc(rv.answers[q[0]]||'')+'</textarea></div>'}).join('')+'</div>';
+  return html;
+}
+
+/* ================= 身份 ================= */
+function viewIdentity(){
+  var id=state.identity,hs=activeHabits();
+  var total=0,week=0,mins=0,ws=weekStart(today());
+  hs.forEach(function(h){for(var day in state.logs){var s=state.logs[day][h.id];if(kept(s)){total++;if(day>=ws)week++;if(s==='min')mins++;}}});
+  var st=id.statement;
+  var html='<p class="eyebrow">基于身份认同的习惯</p><h1 class="page">你想成为谁？</h1><p class="sub">先决定想成为什么样的人，再靠一次次做到，慢慢证明给自己看。每完成一次，就是投出一票。</p>';
+  html+='<div class="idcard"><div class="pre">我想成为</div><div class="who"><em>'+(st?esc(st.replace(/的人[。.]?$/,'')):'＿＿＿＿＿＿')+'</em></div><div class="pre">的人。</div>'+
+    '<div class="votes"><div><b>'+total+'</b><span>累计投票</span></div><div><b>'+week+'</b><span>本周投票</span></div><div><b>'+mins+'</b><span>其中最小版</span></div></div>'+
+    '<div class="votebar" aria-hidden="true">'+voteDots(hs,total)+'</div></div>';
+  html+='<div class="card pad" style="margin-top:14px"><div class="field"><label for="idst">我想成为＿＿的人</label><input id="idst" type="text" data-identity value="'+esc(st)+'" placeholder="例如：一个每天阅读、能讲清楚所学的人"></div>'+
+    '<div class="field" style="margin:0"><label for="iditems">这样的人会做什么？<span class="hint">一行写一个习惯或行动</span></label><textarea id="iditems" data-iditems placeholder="每天读一点书&#10;学完后用自己的话讲一遍">'+esc(id.items.join('\n'))+'</textarea></div></div>';
+  if(id.items.length){
+    html+='<h2 class="section-title">把它们变成习惯</h2><div class="card">'+id.items.filter(Boolean).map(function(x){
+      var exists=state.habits.some(function(h){return h.name===x});
+      return '<div class="list-btn" style="cursor:default"><span>'+esc(x)+'</span>'+(exists?'<span class="chip green">已在习惯中</span>':'<button class="btn" data-idhabit="'+esc(x)+'">＋ 加成习惯</button>')+'</div>'}).join('')+'</div>';
+  }
+  if(hs.length){
+    html+='<h2 class="section-title">每个习惯的投票</h2><div class="card">'+hs.map(function(h){return '<div class="list-btn" style="cursor:default"><span>'+esc(h.name)+'<small>'+(h.identity?'支持：'+esc(h.identity):'')+'</small></span><b class="serif" style="font-size:20px">'+totalVotes(h)+' 票</b></div>'}).join('')+'</div>';
+  }
+  return html;
+}
+function voteDots(hs,total){
+  var arr=[];for(var day in state.logs){hs.forEach(function(h){var s=state.logs[day][h.id];if(kept(s))arr.push([day,s])})}
+  arr.sort();var show=arr.slice(-60),html=show.map(function(x){return '<i class="'+(x[1]==='min'?'m':'')+'"></i>'}).join('');
+  if(arr.length>60)html='<i class="more">+'+(arr.length-60)+'</i>'+html;
+  return html;
+}
+
+/* ================= 设置 ================= */
+function viewSettings(){
+  var archived=state.habits.filter(function(h){return h.archived});
+  var html='<p class="eyebrow">设置与数据</p><h1 class="page">你的记录，只在这里</h1><p class="sub">所有数据只保存在这台设备的浏览器里，不会上传到任何地方。换手机或清理浏览器前，请先导出备份。</p>';
+  html+='<div class="card"><button class="list-btn" data-act="export"><span>导出备份（JSON）<small>保存一个文件，用来换设备或备份</small></span><span class="arr">›</span></button>'+
+    '<button class="list-btn" data-act="import"><span>导入备份（JSON）<small>会替换当前记录，导入前会请你确认</small></span><span class="arr">›</span></button>'+
+    '<button class="list-btn" data-act="templates"><span>从学习模板添加习惯<small>每天读 10 页 · 每天回顾一张学习卡片 · 每周写一篇学习笔记</small></span><span class="arr">›</span></button>'+
+    '<button class="list-btn" data-act="reset"><span style="color:#8a3d2a">清空全部记录<small>删除所有习惯、打卡、计分卡和复盘，无法撤销</small></span><span class="arr">›</span></button></div>'+
+    '<input type="file" id="importFile" accept="application/json,.json" class="sr" aria-label="选择备份文件">';
+  if(archived.length){html+='<h2 class="section-title">已归档的习惯</h2><div class="card">'+archived.map(function(h){return '<div class="list-btn" style="cursor:default"><span>'+esc(h.name)+'</span><span class="row"><button class="btn" data-unarchive="'+h.id+'">恢复</button><button class="btn danger" data-delhabit="'+h.id+'">删除</button></span></div>'}).join('')+'</div>';}
+  html+='<h2 class="section-title">怎么用</h2><div class="card pad small" style="color:var(--ink2)"><p style="margin-top:0"><b>H0 基线</b>：先在「计分卡」记下实际做了什么。<b>H1 设计</b>：在「设计」里写一句执行意图、一个两分钟版本、一处环境调整。<b>H2 执行</b>：每天在「今日」点一下。<b>H3 复查</b>：第 7 天左右在「复盘」找断点。<b>H4 回顾</b>：第 14 天左右决定继续、缩小或调整。</p><p style="margin-bottom:0">打卡满 14 天不等于学会。如果习惯是学习本身，学会没有还要看能不能回想、解释和做出来。</p></div>';
+  html+='<h2 class="section-title">添加到主屏幕</h2><div class="card pad small" style="color:var(--ink2)"><p style="margin:0">在 iPhone 的 Safari 打开本页，点底部「分享」按钮，选「添加到主屏幕」，就能像 App 一样打开，离线也能用。</p></div>';
+  return html;
+}
+
+/* ---------- actions ---------- */
+function addHabitFromTemplate(key){
+  var tp=TEMPLATES.filter(function(x){return x.key===key})[0];if(!tp)return;
+  if(state.habits.some(function(h){return h.name===tp.name&&!h.archived})){toast('这个模板已经添加过了');return}
+  var h=normHabit({id:uid(),name:tp.name,type:tp.type,freq:tp.freq,min:tp.min,identity:tp.identity,design:JSON.parse(JSON.stringify(tp.design)),created:today()});
+  state.habits.push(h);save();closeModal();toast('已添加「'+tp.name+'」');render();
+}
+function openTemplates(){openModal('<h2>从学习模板添加</h2><p class="muted small">都已经填好了最小版本和设计卡，添加后可以随意修改。</p><div class="tpl">'+TEMPLATES.map(tplBtn).join('')+'</div><div style="margin-top:14px"><button class="btn block" data-act="closemodal">取消</button></div>')}
+function openNewHabit(){
+  openModal('<h2>新习惯</h2><p class="muted small">一次只专注一个习惯更容易坚持。</p>'+
+   '<div class="field"><label for="nn">习惯名称</label><input id="nn" type="text" placeholder="例如：每天读 10 页"></div>'+
+   '<div class="field"><label for="nm">最小版本（可不填）</label><input id="nm" type="text" placeholder="状态差的日子也能做到的那一点"></div>'+
+   '<div class="two"><div class="field"><span class="lbl">方向</span><div class="segline" id="ntype"><button data-nt="build" aria-pressed="true">养成</button><button data-nt="break" aria-pressed="false">戒除</button></div></div>'+
+   '<div class="field"><span class="lbl">频率</span><div class="segline" id="nfreq"><button data-nf="daily" aria-pressed="true">每天</button><button data-nf="weekly" aria-pressed="false">每周</button></div></div></div>'+
+   '<div class="row"><button class="btn primary" data-act="savenew" style="flex:1">保存并去设计</button><button class="btn" data-act="closemodal">取消</button></div>');
+}
+
+var main=$('#main');
+main.addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  var t=today();
+  if(b.dataset.mark){
+    var id=b.dataset.id;setStatus(id,t,b.dataset.mark);
+    render();
+    var card=main.querySelector('[data-habit="'+id+'"]');
+    if(card&&statusOn(id,t)){card.classList.add('pop');if(statusOn(id,t)!=='skip')card.classList.add('bursting');}
+    return;
+  }
+  if(b.dataset.tpl){addHabitFromTemplate(b.dataset.tpl);return}
+  if(b.dataset.edit){designSel=b.dataset.edit;designBreak=null;go('design');return}
+  if(b.dataset.pick){designSel=b.dataset.pick;designBreak=null;render();return}
+  if(b.dataset.dir){designBreak=b.dataset.dir==='break';render();return}
+  if(b.dataset.pos){var h1=habitById(b.dataset.id);h1.design.stackPos=b.dataset.pos;save();render();return}
+  if(b.dataset.root){var h2=habitById(b.dataset.id);h2.design.root=b.dataset.root;save();render();return}
+  if(b.dataset.freq){var h3=habitById(b.dataset.id);h3.freq=b.dataset.freq;save();render();return}
+  if(b.dataset.slot){scSlot=b.dataset.slot;render();return}
+  if(b.dataset.rate){var s=scGet(scSlot),r=s.rows[+b.dataset.i];r.rating=r.rating===b.dataset.rate?'':b.dataset.rate;save();render();return}
+  if(b.dataset.scDel!=null){var s2=scGet(scSlot);s2.rows.splice(+b.dataset.scDel,1);save();render();return}
+  if(b.dataset.week){reviewWeek=addDays(reviewWeek||weekStart(t),7*(+b.dataset.week));render();return}
+  if(b.dataset.diag){var ws=reviewWeek||weekStart(t);var rv=state.reviews[ws]||(state.reviews[ws]={answers:{},diag:''});rv.diag=rv.diag===b.dataset.diag?'':b.dataset.diag;save();render();return}
+  if(b.dataset.archive){habitById(b.dataset.archive).archived=true;save();designSel=null;toast('已归档，可在设置里恢复');go('today');return}
+  if(b.dataset.unarchive){habitById(b.dataset.unarchive).archived=false;save();render();return}
+  if(b.dataset.delhabit){var hh=habitById(b.dataset.delhabit);openModal('<h2>删除「'+esc(hh.name)+'」？</h2><p class="muted small">这个习惯的所有打卡记录也会一起删除，无法撤销。</p><div class="row"><button class="btn danger" data-confirmdel="'+hh.id+'" style="flex:1">确认删除</button><button class="btn" data-act="closemodal">取消</button></div>');return}
+  if(b.dataset.idhabit){var nm=b.dataset.idhabit;state.habits.push(normHabit({id:uid(),name:nm,created:today(),design:{}}));save();toast('已加成习惯');render();return}
+  var a=b.dataset.act;
+  if(a==='newhabit')openNewHabit();
+  else if(a==='templates')openTemplates();
+  else if(a==='scadd'){scGet(scSlot).rows.push({action:'',rating:'',reason:''});save();render();var ins=$$('[data-sc-act]',main);if(ins.length)ins[ins.length-1].focus();}
+  else if(a==='export')doExport();
+  else if(a==='import')$('#importFile').click();
+  else if(a==='reset')openModal('<h2>清空全部记录？</h2><p class="muted small">所有习惯、打卡、计分卡、复盘和身份都会删除，无法撤销。建议先导出备份。</p><div class="row"><button class="btn danger" data-act="reset2" style="flex:1">确认清空</button><button class="btn" data-act="closemodal">取消</button></div>');
+});
+main.addEventListener('change',function(e){ if(e.target.id==='importFile')doImport(e.target.files[0]); });
+$('#modal').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.tpl){addHabitFromTemplate(b.dataset.tpl);return}
+  if(b.dataset.nt){$$('#ntype button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});return}
+  if(b.dataset.nf){$$('#nfreq button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});return}
+  if(b.dataset.confirmdel){var id=b.dataset.confirmdel;state.habits=state.habits.filter(function(h){return h.id!==id});for(var d in state.logs){delete state.logs[d][id];if(!Object.keys(state.logs[d]).length)delete state.logs[d]}save();closeModal();designSel=null;toast('已删除');render();return}
+  var a=b.dataset.act;
+  if(a==='closemodal')closeModal();
+  else if(a==='savenew'){
+    var name=$('#nn').value.trim();if(!name){toast('请先写习惯名称');return}
+    var type=($('#ntype button[aria-pressed=true]')||{}).dataset;var freq=($('#nfreq button[aria-pressed=true]')||{}).dataset;
+    var h=normHabit({id:uid(),name:name,min:$('#nm').value.trim(),type:type&&type.nt,freq:freq&&freq.nf,created:today(),design:{}});
+    state.habits.push(h);save();closeModal();designSel=h.id;designBreak=h.type==='break';go('design');
+  }
+  else if(a==='reset2'){state=defaults();try{localStorage.removeItem(KEY)}catch(x){}save();closeModal();designSel=null;reviewWeek=null;toast('已清空');go('today')}
+  else if(a==='importok'){if(pendingImport){state=pendingImport;pendingImport=null;save();closeModal();designSel=null;toast('导入成功');go('today')}}
+});
+/* inputs: save without re-render to keep focus */
+main.addEventListener('input',function(e){
+  var el=e.target;
+  if(el.dataset.d){habitById(el.dataset.id).design[el.dataset.d]=el.value;save();
+    if(el.dataset.d==='twoMin'){var h=habitById(el.dataset.id);if(!h.min){h.min=el.value;var mi=main.querySelector('[data-hfield=min]');if(mi)mi.value=el.value;save()}}
+    return}
+  if(el.dataset.shape!=null){var hh=habitById(el.dataset.id);if(!hh.design.shape)hh.design.shape=['','','','',''];hh.design.shape[+el.dataset.shape]=el.value;save();return}
+  if(el.dataset.hfield){var hx=habitById(el.dataset.id);if(el.dataset.hfield==='name'&&!el.value.trim())return;hx[el.dataset.hfield]=el.value;save();return}
+  if(el.dataset.scAct!=null){scGet(scSlot).rows[+el.dataset.scAct].action=el.value;save();return}
+  if(el.dataset.scWhy!=null){scGet(scSlot).rows[+el.dataset.scWhy].reason=el.value;save();return}
+  if(el.dataset.scInsight!=null){scGet(scSlot).insight=el.value;save();return}
+  if(el.dataset.scTime!=null){scGet(scSlot).timeLabel=el.value;save();return}
+  if(el.dataset.rq){var ws=reviewWeek||weekStart(today());var rv=state.reviews[ws]||(state.reviews[ws]={answers:{},diag:''});rv.answers[el.dataset.rq]=el.value;rv.updated=today();save();return}
+  if(el.dataset.identity!=null){state.identity.statement=el.value;save();var w=$('.idcard .who em');if(w)w.textContent=el.value.replace(/的人[。.]?$/,'')||'＿＿＿＿＿＿';return}
+  if(el.dataset.iditems!=null){state.identity.items=el.value.split('\n');save();return}
+});
+main.addEventListener('focusout',function(e){ if(e.target.dataset&&e.target.dataset.iditems!=null){state.identity.items=state.identity.items.map(function(s){return s.trim()}).filter(Boolean);save();} });
+
+/* ---------- export / import ---------- */
+var pendingImport=null;
+function doExport(){
+  var data=JSON.stringify(Object.assign({exportedAt:new Date().toISOString()},state),null,2);
+  var blob=new Blob([data],{type:'application/json'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='habitbook-'+today()+'.json';document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000);
+  toast('已导出备份');
+}
+function doImport(file){
+  if(!file)return;
+  var fr=new FileReader();
+  fr.onload=function(){
+    try{var o=JSON.parse(fr.result);if(!o||typeof o!=='object'||!Array.isArray(o.habits))throw new Error('bad');
+      pendingImport=normalize(o);
+      openModal('<h2>导入这份备份？</h2><p class="muted small">文件里有 '+pendingImport.habits.length+' 个习惯。导入会替换当前所有记录。</p><div class="row"><button class="btn primary" data-act="importok" style="flex:1">确认导入</button><button class="btn" data-act="closemodal">取消</button></div>');
+    }catch(err){toast('这个文件不是有效的习惯本备份')}
+  };
+  fr.readAsText(file);
+}
+
+/* ---------- start ---------- */
+var initRoute=location.hash.slice(1);if(initRoute)route=initRoute;
+render();
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+})();
+</script>
+</body>
+</html>
